@@ -215,7 +215,7 @@
       <div class="flex items-center gap-4">
         <!-- Contenedor de Logos procesados por Canvas -->
         <div class="flex items-center gap-2 shrink-0">
-          <div id="mainLogoBox" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-950 p-1.5 flex items-center justify-center shadow-md border border-white/30 overflow-hidden transition-colors">
+          <div id="mainLogoBox" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-950 p-1 flex items-center justify-center shadow-md border border-white/20 overflow-hidden transition-colors">
             <img id="activeHeaderLogo" alt="Logo Activo" class="max-w-full max-h-full object-contain" />
           </div>
           <div id="secondaryNrBadge" class="hidden w-12 h-12 rounded-xl bg-zinc-950 p-1 items-center justify-center shadow-sm border border-white/30" title="Club Nissim - Rod">
@@ -966,7 +966,7 @@
     // SVG de respaldo elegante en caso de que algún archivo no exista con ese nombre en el repositorio
     function createFallbackSVG(type) {
       const svgs = {
-        general: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" rx="18" fill="#09090b"/><text x="80" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="54" font-weight="900" fill="none" stroke="#ffffff" stroke-width="4">NR</text><text x="80" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="800" letter-spacing="3.5" fill="#ffffff">NISSIM-ROD</text></svg>`,
+        general: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" rx="18" fill="#09090b"/><text x="80" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="56" font-weight="900" fill="#ffffff">NR</text><text x="80" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="800" letter-spacing="3.5" fill="#ffffff">NISSIM-ROD</text></svg>`,
         aventureros: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140"><path d="M70 8 C116 8, 134 48, 128 84 C122 114, 96 132, 70 134 C44 132, 18 114, 12 84 C6 48, 24 8, 70 8 Z" fill="#1d4ed8" stroke="#450a0a" stroke-width="4"/><ellipse cx="70" cy="72" rx="44" ry="34" fill="#22d3ee"/><path d="M28 82 Q70 54 112 82 L110 98 Q70 112 30 98 Z" fill="#84cc16"/><path d="M70 43v24M59 51h22" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><text x="70" y="31" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="900" fill="#ffffff">AVENTUREROS</text><text x="70" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#ffffff">CLUB</text></svg>`,
         conquistadores: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="10,15 110,15 60,110" fill="#dc2626" stroke="#f59e0b" stroke-width="6"/><polygon points="34,34 86,34 60,84" fill="#ffffff"/><path d="M35 66L85 38" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/></svg>`,
         guias: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="36,8 84,8 112,36 112,84 84,112 36,112 8,84 8,36" fill="#0f295c" stroke="#eab308" stroke-width="6"/><ellipse cx="60" cy="60" rx="40" ry="22" fill="#0ea5e9" stroke="#eab308" stroke-width="3"/></svg>`
@@ -1019,41 +1019,251 @@
         const data = imgData.data;
 
         if (mode === "enhanceNRDark") {
+          const totalPx = w * h;
+          const lumArr = new Float32Array(totalPx);
+          for (let idx = 0; idx < totalPx; idx++) {
+            const p = idx * 4;
+            const a = data[p + 3];
+            lumArr[idx] = a < 20 ? 255 : (0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]);
+          }
+
+          // Detectar si la imagen ya viene sobre fondo oscuro o sobre fondo blanco con contorno
+          const cornerLum = (
+            lumArr[0] +
+            lumArr[w - 1] +
+            lumArr[(h - 1) * w] +
+            lumArr[totalPx - 1]
+          ) / 4;
+
           let minX = w, minY = h, maxX = 0, maxY = 0;
-          let foundStroke = false;
+          let foundWhite = false;
 
-          for (let y = 0; y < h; y++) {
+          if (cornerLum < 65) {
+            // Si ya tiene fondo oscuro, normalizar el fondo a negro puro (#09090b) y letras blancas sólidas
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                const idx = y * w + x;
+                const p = idx * 4;
+                const t = Math.min(1, Math.max(0, (lumArr[idx] - 35) / 180));
+                const alpha = t * t * (3 - 2 * t);
+                data[p] = Math.round(9 + 246 * alpha);
+                data[p + 1] = Math.round(9 + 246 * alpha);
+                data[p + 2] = Math.round(11 + 244 * alpha);
+                data[p + 3] = 255;
+                if (alpha > 0.08) {
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                  if (y < minY) minY = y;
+                  if (y > maxY) maxY = y;
+                  foundWhite = true;
+                }
+              }
+            }
+          } else {
+            // Reconstrucción topológica para Logo NR PNG.png:
+            // Diferencia el fondo blanco exterior y los calados internos (negros) del relleno sólido de NR y NISSIM-ROD (blancos).
+            const WALL_LUM = 218;
+            const compId = new Int32Array(totalPx).fill(-1);
+            const bfsQ = new Int32Array(totalPx);
+            let qHead = 0, qTail = 0;
+
+            const enqueueComp = (idx, cid) => {
+              if (compId[idx] === -1 && lumArr[idx] >= WALL_LUM) {
+                compId[idx] = cid;
+                bfsQ[qTail++] = idx;
+              }
+            };
+
+            // Componente 0: fondo blanco exterior conectado a los bordes
             for (let x = 0; x < w; x++) {
-              const i = (y * w + x) * 4;
-              const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
-              const lum = a < 20 ? 255 : (0.299 * r + 0.587 * g + 0.114 * b);
+              enqueueComp(x, 0);
+              enqueueComp((h - 1) * w + x, 0);
+            }
+            for (let y = 0; y < h; y++) {
+              enqueueComp(y * w, 0);
+              enqueueComp(y * w + (w - 1), 0);
+            }
+            while (qHead < qTail) {
+              const curr = bfsQ[qHead++];
+              const cx = curr % w;
+              const cy = (curr - cx) / w;
+              if (cx > 0) enqueueComp(curr - 1, 0);
+              if (cx < w - 1) enqueueComp(curr + 1, 0);
+              if (cy > 0) enqueueComp(curr - w, 0);
+              if (cy < h - 1) enqueueComp(curr + w, 0);
+            }
 
-              if (lum < 242) {
-                // Trazo del logo -> blanco brillante sobre fondo negro
-                const intensity = Math.min(1, Math.max(0.35, (246 - lum) / 95));
-                const v = Math.round(9 + 246 * intensity);
-                data[i] = v;
-                data[i + 1] = v;
-                data[i + 2] = v;
-                data[i + 3] = 255;
-                if (x < minX) minX = x;
-                if (x > maxX) maxX = x;
-                if (y < minY) minY = y;
-                if (y > maxY) maxY = y;
-                foundStroke = true;
+            // Componentes 1..K: interiores de NR, cuerpos de letras y huecos/calados internos
+            const compSizes = [0];
+            let numComps = 1;
+            for (let i = 0; i < totalPx; i++) {
+              if (compId[i] === -1 && lumArr[i] >= WALL_LUM) {
+                const cid = numComps++;
+                let sz = 0;
+                qHead = 0;
+                qTail = 0;
+                compId[i] = cid;
+                bfsQ[qTail++] = i;
+                while (qHead < qTail) {
+                  const curr = bfsQ[qHead++];
+                  sz++;
+                  const cx = curr % w;
+                  const cy = (curr - cx) / w;
+                  if (cx > 0 && compId[curr - 1] === -1 && lumArr[curr - 1] >= WALL_LUM) { compId[curr - 1] = cid; bfsQ[qTail++] = curr - 1; }
+                  if (cx < w - 1 && compId[curr + 1] === -1 && lumArr[curr + 1] >= WALL_LUM) { compId[curr + 1] = cid; bfsQ[qTail++] = curr + 1; }
+                  if (cy > 0 && compId[curr - w] === -1 && lumArr[curr - w] >= WALL_LUM) { compId[curr - w] = cid; bfsQ[qTail++] = curr - w; }
+                  if (cy < h - 1 && compId[curr + w] === -1 && lumArr[curr + w] >= WALL_LUM) { compId[curr + w] = cid; bfsQ[qTail++] = curr + w; }
+                }
+                compSizes.push(sz);
+              }
+            }
+
+            // Clasificar qué componentes colindan con el fondo exterior (cuerpo sólido blanco)
+            // frente a los calados internos encerrados dentro del cuerpo (permanecen negros)
+            const extHits = new Int32Array(numComps);
+            const intHits = new Int32Array(numComps);
+            const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+            const MAX_STEP = Math.max(12, Math.round(Math.max(w, h) * 0.018));
+
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                const cid = compId[y * w + x];
+                if (cid <= 0) continue;
+                for (let d = 0; d < 4; d++) {
+                  const dx = dirs[d][0], dy = dirs[d][1];
+                  const nx1 = x + dx, ny1 = y + dy;
+                  if (nx1 < 0 || nx1 >= w || ny1 < 0 || ny1 >= h) continue;
+                  if (compId[ny1 * w + nx1] !== -1) continue;
+
+                  for (let step = 2; step <= MAX_STEP; step++) {
+                    const sx = x + dx * step, sy = y + dy * step;
+                    if (sx < 0 || sx >= w || sy < 0 || sy >= h) {
+                      extHits[cid]++;
+                      break;
+                    }
+                    const targetComp = compId[sy * w + sx];
+                    if (targetComp !== -1) {
+                      if (targetComp === 0) extHits[cid]++;
+                      else if (targetComp !== cid) intHits[cid]++;
+                      break;
+                    }
+                  }
+                }
+              }
+            }
+
+            const isWhiteFill = new Uint8Array(numComps);
+            for (let c = 1; c < numComps; c++) {
+              const tot = extHits[c] + intHits[c];
+              if (compSizes[c] >= 5 && tot > 0 && (extHits[c] / tot) >= 0.12) {
+                isWhiteFill[c] = 1;
+              }
+            }
+
+            // Transformada de distancia Chamfer (3, 4) para bordes suaves y sin efecto hueco
+            const INF = 1000000;
+            const dWhite = new Int32Array(totalPx);
+            const dBlack = new Int32Array(totalPx);
+            for (let i = 0; i < totalPx; i++) {
+              const cid = compId[i];
+              if (cid > 0 && isWhiteFill[cid] === 1) {
+                dWhite[i] = 0;
+                dBlack[i] = INF;
+              } else if (cid >= 0) {
+                dWhite[i] = INF;
+                dBlack[i] = 0;
               } else {
-                // Fondo blanco -> negro sólido (#09090b)
-                data[i] = 9;
-                data[i + 1] = 9;
-                data[i + 2] = 11;
-                data[i + 3] = 255;
+                dWhite[i] = INF;
+                dBlack[i] = INF;
+              }
+            }
+
+            for (let y = 0; y < h; y++) {
+              const row = y * w;
+              for (let x = 0; x < w; x++) {
+                const i = row + x;
+                let dw = dWhite[i], db = dBlack[i];
+                if (x > 0) {
+                  if (dWhite[i - 1] + 3 < dw) dw = dWhite[i - 1] + 3;
+                  if (dBlack[i - 1] + 3 < db) db = dBlack[i - 1] + 3;
+                }
+                if (y > 0) {
+                  const up = i - w;
+                  if (dWhite[up] + 3 < dw) dw = dWhite[up] + 3;
+                  if (dBlack[up] + 3 < db) db = dBlack[up] + 3;
+                  if (x > 0) {
+                    if (dWhite[up - 1] + 4 < dw) dw = dWhite[up - 1] + 4;
+                    if (dBlack[up - 1] + 4 < db) db = dBlack[up - 1] + 4;
+                  }
+                  if (x < w - 1) {
+                    if (dWhite[up + 1] + 4 < dw) dw = dWhite[up + 1] + 4;
+                    if (dBlack[up + 1] + 4 < db) db = dBlack[up + 1] + 4;
+                  }
+                }
+                dWhite[i] = dw;
+                dBlack[i] = db;
+              }
+            }
+
+            for (let y = h - 1; y >= 0; y--) {
+              const row = y * w;
+              for (let x = w - 1; x >= 0; x--) {
+                const i = row + x;
+                let dw = dWhite[i], db = dBlack[i];
+                if (x < w - 1) {
+                  if (dWhite[i + 1] + 3 < dw) dw = dWhite[i + 1] + 3;
+                  if (dBlack[i + 1] + 3 < db) db = dBlack[i + 1] + 3;
+                }
+                if (y < h - 1) {
+                  const dn = i + w;
+                  if (dWhite[dn] + 3 < dw) dw = dWhite[dn] + 3;
+                  if (dBlack[dn] + 3 < db) db = dBlack[dn] + 3;
+                  if (x < w - 1) {
+                    if (dWhite[dn + 1] + 4 < dw) dw = dWhite[dn + 1] + 4;
+                    if (dBlack[dn + 1] + 4 < db) db = dBlack[dn + 1] + 4;
+                  }
+                  if (x > 0) {
+                    if (dWhite[dn - 1] + 4 < dw) dw = dWhite[dn - 1] + 4;
+                    if (dBlack[dn - 1] + 4 < db) db = dBlack[dn - 1] + 4;
+                  }
+                }
+                dWhite[i] = dw;
+                dBlack[i] = db;
+              }
+            }
+
+            for (let y = 0; y < h; y++) {
+              const row = y * w;
+              for (let x = 0; x < w; x++) {
+                const i = row + x;
+                const p = i * 4;
+                const dw = dWhite[i];
+                const db = dBlack[i];
+                const sum = dw + db;
+                const ratio = sum > 0 ? (db / sum) : 0;
+                const u = Math.min(1, Math.max(0, (ratio - 0.28) / 0.36));
+                const alpha = u * u * (3 - 2 * u);
+
+                data[p] = Math.round(9 + 246 * alpha);
+                data[p + 1] = Math.round(9 + 246 * alpha);
+                data[p + 2] = Math.round(11 + 244 * alpha);
+                data[p + 3] = 255;
+
+                if (alpha > 0.08) {
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                  if (y < minY) minY = y;
+                  if (y > maxY) maxY = y;
+                  foundWhite = true;
+                }
               }
             }
           }
+
           ctx.putImageData(imgData, 0, 0);
 
-          if (foundStroke) {
-            const pad = Math.round(Math.max(w, h) * 0.06);
+          if (foundWhite) {
+            const pad = Math.round(Math.max(w, h) * 0.045);
             const sx = Math.max(0, minX - pad);
             const sy = Math.max(0, minY - pad);
             const sw = Math.min(w - sx, (maxX - minX) + pad * 2);
@@ -1924,7 +2134,14 @@
       const subEl = document.getElementById("headerSubtitle");
 
       if (activeTab === "general") {
-        mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-950 p-1.5 flex items-center justify-center shadow-md border border-white/30 overflow-hidden transition-colors";
+        mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-950 p-1 flex items-center justify-center shadow-md border border-white/20 overflow-hidden transition-colors";
+        logoImg.src = PROCESSED_LOGOS.general;
+        secondaryNr.classList.add("hidden");
+        secondaryNr.classList.remove("flex");
+        titleEl.textContent = "Club JA Nissim - Rod — Sección General";
+        subEl.textContent = "Requisitos Generales, Objetivo Mínimo 85%, Conexión Bíblica y Calendario 2027 (Págs. 1–20)";
+      } else if (activeTab === "embajadores") {
+        mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-950 p-1 flex items-center justify-center shadow-md border border-amber-400/50 overflow-hidden transition-colors";
         logoImg.src = PROCESSED_LOGOS.general;
         secondaryNr.classList.add("hidden");
         secondaryNr.classList.remove("flex");
