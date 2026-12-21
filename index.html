@@ -1,0 +1,3090 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club JA Nissim - Rod | Control Club de Honor 2027 (UMN)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Variables dinámicas por tema de pestaña */
+    :root, [data-theme="general"] {
+      --bg-page: #f4f4f5;
+      --bg-surface: #ffffff;
+      --bg-header: #09090b;
+      --bg-subheader: #18181b;
+      --bg-accent-soft: #f4f4f5;
+      --bg-accent-hover: #e4e4e7;
+      --primary: #18181b;
+      --primary-strong: #09090b;
+      --primary-light: #52525b;
+      --border-main: #d4d4d8;
+      --border-strong: #18181b;
+      --text-main: #09090b;
+      --text-muted: #52525b;
+      --badge-bg: #18181b;
+      --badge-text: #ffffff;
+      --table-head: #18181b;
+      --table-head-text: #ffffff;
+      --progress-fill: #09090b;
+    }
+
+    [data-theme="aventureros"] {
+      --bg-page: #eff6ff;
+      --bg-surface: #ffffff;
+      --bg-header: #1e3a8a;
+      --bg-subheader: #1d4ed8;
+      --bg-accent-soft: #dbeafe;
+      --bg-accent-hover: #bfdbfe;
+      --primary: #1d4ed8;
+      --primary-strong: #1e3a8a;
+      --primary-light: #3b82f6;
+      --border-main: #bfdbfe;
+      --border-strong: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --badge-bg: #1d4ed8;
+      --badge-text: #ffffff;
+      --table-head: #1e3a8a;
+      --table-head-text: #ffffff;
+      --progress-fill: #2563eb;
+    }
+
+    [data-theme="conquistadores"] {
+      --bg-page: #fffbeb;
+      --bg-surface: #ffffff;
+      --bg-header: #c2410c;
+      --bg-subheader: #ea580c;
+      --bg-accent-soft: #fef3c7;
+      --bg-accent-hover: #fde68a;
+      --primary: #ea580c;
+      --primary-strong: #9a3412;
+      --primary-light: #f59e0b;
+      --border-main: #fcd34d;
+      --border-strong: #ea580c;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --badge-bg: #ea580c;
+      --badge-text: #ffffff;
+      --table-head: #c2410c;
+      --table-head-text: #fef3c7;
+      --progress-fill: #f59e0b;
+    }
+
+    [data-theme="guias"] {
+      --bg-page: #f4f7ee;
+      --bg-surface: #ffffff;
+      --bg-header: #3f4d22;
+      --bg-subheader: #4d5d2b;
+      --bg-accent-soft: #e4ebd6;
+      --bg-accent-hover: #d3dfba;
+      --primary: #4d5d2b;
+      --primary-strong: #3f4d22;
+      --primary-light: #6b8e23;
+      --border-main: #c5d4a7;
+      --border-strong: #4d5d2b;
+      --text-main: #1a220b;
+      --text-muted: #465428;
+      --badge-bg: #4d5d2b;
+      --badge-text: #ffffff;
+      --table-head: #3f4d22;
+      --table-head-text: #f4f7ee;
+      --progress-fill: #6b8e23;
+    }
+
+    [data-theme="embajadores"] {
+      --bg-page: #fafaf9;
+      --bg-surface: #ffffff;
+      --bg-header: #18181b;
+      --bg-subheader: #92400e;
+      --bg-accent-soft: #fef3c7;
+      --bg-accent-hover: #fde68a;
+      --primary: #b45309;
+      --primary-strong: #78350f;
+      --primary-light: #d97706;
+      --border-main: #fde68a;
+      --border-strong: #b45309;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --badge-bg: #b45309;
+      --badge-text: #ffffff;
+      --table-head: #18181b;
+      --table-head-text: #fef3c7;
+      --progress-fill: #d97706;
+    }
+
+    .theme-page { background-color: var(--bg-page); color: var(--text-main); }
+    .theme-header { background-color: var(--bg-header); }
+    .theme-subheader { background-color: var(--bg-subheader); }
+    .theme-surface { background-color: var(--bg-surface); border-color: var(--border-main); }
+    .theme-soft { background-color: var(--bg-accent-soft); border-color: var(--border-main); }
+    .theme-btn { background-color: var(--primary); color: #fff; }
+    .theme-btn:hover { background-color: var(--primary-strong); }
+    .theme-table-head { background-color: var(--table-head); color: var(--table-head-text); }
+    .theme-progress { background-color: var(--progress-fill); }
+    .theme-border-strong { border-color: var(--border-strong); }
+    .theme-text-primary { color: var(--primary-strong); }
+
+    /* Personalización de casillas estilo hoja de control */
+    .sheet-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.35rem;
+      height: 1.35rem;
+      border: 2px solid var(--primary-strong);
+      border-radius: 0.35rem;
+      background-color: #fff;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sheet-checkbox:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    .sheet-checkbox:checked::before {
+      content: "";
+      width: 0.7rem;
+      height: 0.7rem;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      background-color: #ffffff;
+    }
+    .sheet-checkbox.partial {
+      background-color: var(--bg-accent-soft);
+      border-color: var(--primary);
+    }
+    .sheet-checkbox.partial::before {
+      content: "";
+      width: 0.65rem;
+      height: 0.2rem;
+      background-color: var(--primary-strong);
+      border-radius: 2px;
+    }
+
+    /* Estilos de impresión limpios */
+    @media print {
+      .no-print { display: none !important; }
+      body, .theme-page { background: #ffffff !important; color: #000000 !important; }
+      .print-expand { display: block !important; }
+      .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="theme-page min-h-screen flex flex-col" data-theme="general">
+
+  <!-- Notificación flotante sin usar alert() -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Modal de confirmación para reinicio o acciones importantes -->
+  <div id="confirmModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-zinc-200">
+      <h3 id="modalTitle" class="text-lg font-bold text-zinc-900 mb-2">Confirmar acción</h3>
+      <p id="modalMessage" class="text-sm text-zinc-600 mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modalCancelBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-zinc-100 hover:bg-zinc-200 text-zinc-800 transition">Cancelar</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO PRINCIPAL DINÁMICO -->
+  <header class="theme-header text-white shadow-md transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <!-- Contenedor de Logos procesados por Canvas -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="mainLogoBox" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/95 p-1.5 flex items-center justify-center shadow-md border border-white/30 overflow-hidden">
+            <img id="activeHeaderLogo" alt="Logo Activo" class="max-w-full max-h-full object-contain" />
+          </div>
+          <div id="secondaryNrBadge" class="hidden w-12 h-12 rounded-xl bg-white/95 p-1 items-center justify-center shadow-sm border border-white/30" title="Club Nissim - Rod">
+            <img id="smallNrLogo" alt="NR" class="max-w-full max-h-full object-contain" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] uppercase tracking-widest font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/20">
+              Unión Mexicana del Norte • MCH 2027
+            </span>
+            <span class="text-[11px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white/90">
+              Club Regular
+            </span>
+          </div>
+          <h1 id="headerTitle" class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight mt-1">
+            Club JA Nissim - Rod — Requisitos Generales
+          </h1>
+          <p id="headerSubtitle" class="text-xs sm:text-sm text-white/80">
+            Sistema Directivo Colaborativo de Control y Seguimiento • Págs. 1–20 Manual Club de Honor 2027
+          </p>
+        </div>
+      </div>
+
+      <!-- Estado de Sincronización en la Nube y Acciones -->
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <div id="syncBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/25 border border-white/15 text-xs font-medium">
+          <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="syncText">Conectando nube...</span>
+        </div>
+        <button onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer" title="Descargar avance completo para respaldar o compartir en GitHub Pages">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+          Guardar (.json)
+        </button>
+        <label class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer" title="Cargar archivo .json de avance del club">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5m0 0L7 8m5-5v12"/></svg>
+          Cargar (.json)
+          <input type="file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
+        </label>
+        <button onclick="exportCurrentViewCSV()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-8m0 8l-3-3m3 3l3-3M4 20h16"/></svg>
+          CSV
+        </button>
+        <button onclick="window.print()" class="px-3 py-2 rounded-xl bg-white text-zinc-900 hover:bg-zinc-100 text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+          Imprimir
+        </button>
+      </div>
+    </div>
+
+    <!-- BARRA DE PESTAÑAS (ESTILO HOJAS DE CÁLCULO MODERNAS) -->
+    <nav class="bg-black/20 border-t border-white/15 no-print">
+      <div class="max-w-7xl mx-auto px-2 sm:px-6 flex overflow-x-auto no-scrollbar py-2 gap-2">
+        <button onclick="switchTab('general')" id="tabBtn-general" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer">
+          <img id="tabIcon-general" alt="NR" class="w-6 h-6 object-contain rounded bg-white p-0.5" />
+          <span>Requisitos Generales</span>
+        </button>
+        <button onclick="switchTab('aventureros')" id="tabBtn-aventureros" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer">
+          <img id="tabIcon-aventureros" alt="Aventureros" class="w-6 h-6 object-contain" />
+          <span>Aventureros</span>
+          <span id="tabScore-aventureros" class="text-[11px] px-2 py-0.5 rounded-full bg-black/25">0%</span>
+        </button>
+        <button onclick="switchTab('conquistadores')" id="tabBtn-conquistadores" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer">
+          <img id="tabIcon-conquistadores" alt="Conquistadores" class="w-6 h-6 object-contain" />
+          <span>Conquistadores</span>
+          <span id="tabScore-conquistadores" class="text-[11px] px-2 py-0.5 rounded-full bg-black/25">0%</span>
+        </button>
+        <button onclick="switchTab('guias')" id="tabBtn-guias" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer">
+          <img id="tabIcon-guias" alt="Guías Mayores" class="w-6 h-6 object-contain" />
+          <span>Guías Mayores</span>
+          <span id="tabScore-guias" class="text-[11px] px-2 py-0.5 rounded-full bg-black/25">0%</span>
+        </button>
+        <button onclick="switchTab('embajadores')" id="tabBtn-embajadores" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-amber-400/40">
+          <span class="w-6 h-6 rounded-full bg-amber-400 text-zinc-950 font-black text-xs flex items-center justify-center shadow-xs">★</span>
+          <span>Embajadores de Esperanza</span>
+          <span id="tabScore-embajadores" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-100 font-extrabold">0/3</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ========================================================== -->
+    <!-- VISTA 1: SECCIÓN GENERAL (ESTRICTAMENTE BLANCO Y NEGRO)    -->
+    <!-- ========================================================== -->
+    <section id="view-general" class="space-y-8">
+
+      <!-- 1. TABLERO CONSOLIDADO NISSIM - ROD -->
+      <div class="bg-white border-2 border-zinc-900 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-zinc-200">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl border-2 border-zinc-900 bg-white p-1.5 flex items-center justify-center shrink-0">
+              <img id="heroNrLogo" alt="Logo Nissim - Rod" class="max-w-full max-h-full object-contain" />
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-zinc-500">Tablero Directivo Consolidado</span>
+              <h2 class="text-2xl font-black text-zinc-950">Club Regular "Nissim - Rod" — Avance 2027</h2>
+              <p class="text-sm text-zinc-600">Resumen en tiempo real de nuestras 3 divisiones hacia el reconocimiento de Club de Honor (mínimo 85% + requisitos obligatorios + Camporee).</p>
+            </div>
+          </div>
+          <div class="text-left md:text-right bg-zinc-100 border border-zinc-300 rounded-xl px-4 py-2.5 shrink-0">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">ID Sesión Colaborativa</div>
+            <div id="userSessionDisplay" class="text-xs font-mono font-semibold text-zinc-900 break-all">Iniciando...</div>
+          </div>
+        </div>
+
+        <!-- Tarjetas comparativas de las 3 divisiones (en monocromático elegante) -->
+        <div id="consolidatedCardsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-6">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+      </div>
+
+      <!-- 2. GUÍA RÁPIDA PARA DIRECTORES Y TRES MOMENTOS DE SEGUIMIENTO (Págs. 4, 5 y 7) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Ruta Club Regular -->
+        <div class="lg:col-span-5 bg-zinc-950 text-white rounded-2xl p-6 border-2 border-zinc-950 flex flex-col justify-between">
+          <div>
+            <div class="inline-block px-3 py-1 rounded-full bg-white text-zinc-950 text-xs font-black uppercase tracking-wider mb-3">
+              Guía Rápida • Pág. 4 y 7
+            </div>
+            <h3 class="text-xl font-extrabold mb-2">Ruta Oficial: Club Regular</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+              Como <strong class="text-white">Club Regular</strong>, Nissim - Rod debe acreditar los siguientes criterios fundamentales para obtener el reconocimiento de <strong class="text-white">Club de Honor 2027</strong>:
+            </p>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-white text-zinc-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span><strong>Puntaje mínimo del 85%:</strong> Aventureros y Conquistadores requieren <strong>6,018 / 7,080 pts</strong>. Guías Mayores requiere <strong>5,508 / 6,480 pts</strong> (EBV es de apoyo sin puntaje independiente).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-white text-zinc-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span><strong>Requisitos 01 al 13 obligatorios:</strong> Todos son prioritarios y obligatorios según su aplicabilidad a cada nivel, independientemente del puntaje acumulado.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-white text-zinc-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span><strong>Participación en el Camporee Local:</strong> Es fundamental participar en el camporee de la Asociación o Misión.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-zinc-700 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">+</span>
+                <span><strong>Distinción Especial "Embajadores de Esperanza":</strong> Se contabiliza por separado (1,200 pts adicionales de Una Voz 27: Discípulos Creativos + Cortometraje) tras obtener Club de Honor.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-5 pt-4 border-t border-zinc-800 text-xs text-zinc-400">
+            Nota: Los requisitos A–D (pág. 21) son exclusivos para clubes de nueva creación y los lineamientos de pág. 23 para clubes misioneros.
+          </div>
+        </div>
+
+        <!-- Tres momentos de seguimiento + Tabla de puntajes mínimos -->
+        <div class="lg:col-span-7 bg-white border-2 border-zinc-900 rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div>
+            <h3 class="text-lg font-black text-zinc-950 uppercase tracking-tight mb-3">Tres Momentos Oficiales de Seguimiento (Pág. 4 y 7)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-zinc-100 border border-zinc-300">
+                <div class="text-xs font-black uppercase text-zinc-500">Momento 1</div>
+                <div class="font-extrabold text-zinc-950 mt-0.5">Antes del Camporee</div>
+                <p class="text-xs text-zinc-700 mt-1.5">Revisión de actividades prioritarias cuyo plazo ya venció, según las fechas del campo local.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-zinc-100 border border-zinc-300">
+                <div class="text-xs font-black uppercase text-zinc-500">Momento 2 • Preliminar</div>
+                <div class="font-extrabold text-zinc-950 mt-0.5">30 de Septiembre 2027</div>
+                <p class="text-xs text-zinc-700 mt-1.5">Evaluación preliminar para verificar avances e identificar requisitos pendientes. No es cierre anual.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-zinc-900 text-white border border-zinc-950">
+                <div class="text-xs font-black uppercase text-zinc-400">Momento 3 • Definitiva</div>
+                <div class="font-extrabold text-white mt-0.5">31 de Diciembre 2027</div>
+                <p class="text-xs text-zinc-300 mt-1.5">Cierre anual de actividades. Entrega final de informes y evidencias hasta el <strong>5 de enero de 2028</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabla oficial de puntajes por categoría -->
+          <div>
+            <h4 class="text-sm font-black text-zinc-950 uppercase tracking-wider mb-2">Puntaje Oficial por Categoría — Club Regular (Pág. 5)</h4>
+            <div class="overflow-x-auto rounded-xl border border-zinc-900">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-zinc-900 text-white">
+                  <tr>
+                    <th class="py-2.5 px-3 font-bold">División (Club Regular)</th>
+                    <th class="py-2.5 px-3 font-bold text-center">Puntaje Máximo</th>
+                    <th class="py-2.5 px-3 font-bold text-center">Mínimo 85% (Club de Honor)</th>
+                    <th class="py-2.5 px-3 font-bold text-center">Embajadores de Esperanza</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 bg-white">
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-zinc-900">Aventureros</td>
+                    <td class="py-2.5 px-3 text-center font-semibold">7,080 pts</td>
+                    <td class="py-2.5 px-3 text-center font-black bg-zinc-100">6,018 pts</td>
+                    <td class="py-2.5 px-3 text-center text-zinc-600">+1,200 pts (separado)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-zinc-900">Conquistadores</td>
+                    <td class="py-2.5 px-3 text-center font-semibold">7,080 pts</td>
+                    <td class="py-2.5 px-3 text-center font-black bg-zinc-100">6,018 pts</td>
+                    <td class="py-2.5 px-3 text-center text-zinc-600">+1,200 pts (separado)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-zinc-900">Guías Mayores <span class="font-normal text-xs text-zinc-500">(EBV apoyo sin pts)</span></td>
+                    <td class="py-2.5 px-3 text-center font-semibold">6,480 pts</td>
+                    <td class="py-2.5 px-3 text-center font-black bg-zinc-100">5,508 pts</td>
+                    <td class="py-2.5 px-3 text-center text-zinc-600">+1,200 pts (separado)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. MANUAL INTERACTIVO DE REQUISITOS 01-13 Y EMBAJADORES DE ESPERANZA (Págs. 7-20) -->
+      <div class="bg-white border-2 border-zinc-900 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-zinc-500">Consulta Oficial • Págs. 7 a 20</span>
+            <h3 class="text-xl font-black text-zinc-950">Explicación y Desglose de Requisitos Prioritarios (01–13) + Distinción Especial</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="manualSearchInput" type="text" oninput="renderGeneralManualAccordion()" placeholder="Buscar requisito, fecha, libro..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border-2 border-zinc-900 text-sm focus:outline-none bg-zinc-50" />
+            <button onclick="toggleAllManualItems()" class="px-3 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 shrink-0 cursor-pointer">
+              Expandir / Contraer
+            </button>
+          </div>
+        </div>
+
+        <div id="manualAccordionContainer" class="space-y-3">
+          <!-- Renderizado por JS -->
+        </div>
+
+        <!-- Tablas Comparativas Especiales: Conexión Bíblica 2027 (Pág. 11) y Cursos Bíblicos (Pág. 12-13) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-8 pt-6 border-t-2 border-zinc-900">
+          <!-- Conexión Bíblica 2027 -->
+          <div class="lg:col-span-8">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-base font-black text-zinc-950 uppercase">Temáticas Conexión Bíblica 2027 — División Interamericana (Pág. 11)</h4>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-900 text-white text-xs font-bold">Versión Oficial: Reina-Valera 1995</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border-2 border-zinc-900">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-zinc-950 text-white">
+                  <tr>
+                    <th class="p-3 font-bold w-36">División</th>
+                    <th class="p-3 font-bold w-44">Apocalipsis (RV 1995)</th>
+                    <th class="p-3 font-bold">El Conflicto de los Siglos (Capítulos asignados)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-300 bg-white">
+                  <tr>
+                    <td class="p-3 font-black text-zinc-950 align-top">AVENTUREROS<div class="font-normal text-[11px] text-zinc-600 mt-1">8 encuentros (Feb–Ago) con apoyo de padres</div></td>
+                    <td class="p-3 font-semibold align-top">Capítulos: 1, 12, 14, 21 y 22</td>
+                    <td class="p-3 text-zinc-800 align-top leading-relaxed">
+                      <strong>6 capítulos:</strong> Cap. 24 <em>"El templo de Dios"</em>, Cap. 25 <em>"Jesucristo nuestro abogado"</em>, Cap. 32 <em>"¿Quiénes son los ángeles?"</em>, Cap. 39 <em>"El mensaje final de Dios"</em>, Cap. 41 <em>"La liberación del pueblo de Dios"</em>, Cap. 43 <em>"El fin del conflicto"</em>.
+                    </td>
+                  </tr>
+                  <tr class="bg-zinc-50">
+                    <td class="p-3 font-black text-zinc-950 align-top">CONQUISTADORES<div class="font-normal text-[11px] text-zinc-600 mt-1">8 encuentros (Feb–Ago)</div></td>
+                    <td class="p-3 font-semibold align-top">Capítulos: 1–5, 10–14, 19–22</td>
+                    <td class="p-3 text-zinc-800 align-top leading-relaxed">
+                      <strong>11 capítulos:</strong> Caps. 24, 25, 26 (<em>"Los Estados Unidos en la profecía"</em>), 29 (<em>"El juicio investigador"</em>), 32, 36 (<em>"La libertad de conciencia amenazada"</em>), 37 (<em>"El conflicto inminente"</em>), 38 (<em>"Nuestra única salvaguardia"</em>), 39, 41 y 43.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-black text-zinc-950 align-top">GUÍAS MAYORES<div class="font-normal text-[11px] text-zinc-600 mt-1">Categoría Jóvenes (Final UMN: 19 jun 2027)</div></td>
+                    <td class="p-3 font-semibold align-top">Capítulos: 1 al 22 (Libro completo)</td>
+                    <td class="p-3 text-zinc-800 align-top leading-relaxed">
+                      <strong>20 capítulos (24 al 43):</strong> Caps. 24, 25, 26, 27 (<em>"Una obra de reforma"</em>), 28 (<em>"La verdadera conversión es esencial"</em>), 29, 30 (<em>"El origen del mal y del dolor"</em>), 31 (<em>"El peor enemigo del hombre"</em>), 32, 33 (<em>"Las asechanzas del enemigo"</em>), 34 (<em>"El misterio de la inmortalidad"</em>), 35 (<em>"¿Pueden hablarnos nuestros muertos?"</em>), 36, 37, 38, 39, 40 (<em>"El tiempo de angustia"</em>), 41, 42 (<em>"La desolación de la tierra"</em>) y 43.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Cursos Bíblicos por División -->
+          <div class="lg:col-span-4">
+            <h4 class="text-base font-black text-zinc-950 uppercase mb-3">Cursos Bíblicos Sugeridos (Pág. 12–13)</h4>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl border-2 border-zinc-900 bg-zinc-50">
+                <div class="text-xs font-black uppercase text-zinc-500">Aventureros</div>
+                <div class="font-bold text-sm text-zinc-950 mt-0.5">• Aprendí de la Biblia</div>
+                <p class="text-xs text-zinc-600 mt-1">Para todos los integrantes del club, estén bautizados o no.</p>
+              </div>
+              <div class="p-3.5 rounded-xl border-2 border-zinc-900 bg-white">
+                <div class="text-xs font-black uppercase text-zinc-500">Conquistadores</div>
+                <div class="font-bold text-sm text-zinc-950 mt-0.5">• Menores (10–12 años): <span class="font-semibold">Campamento con el Creador</span></div>
+                <div class="font-bold text-sm text-zinc-950 mt-1">• Juniors (13–15 años): <span class="font-semibold">Jesús: El Carpintero que cambió la historia (menores)</span> o <span class="font-semibold">Conectados</span></div>
+              </div>
+              <div class="p-3.5 rounded-xl border-2 border-zinc-900 bg-zinc-900 text-white">
+                <div class="text-xs font-black uppercase text-zinc-400">Guías Mayores</div>
+                <div class="font-bold text-sm mt-0.5">• Jesús: El Carpintero que cambió la historia <span class="font-normal text-zinc-300">o</span> El sentido de la fe</div>
+                <p class="text-xs text-zinc-300 mt-1">Participan además como <strong>instructores bíblicos</strong> apoyando a los clubes o personas interesadas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. CALENDARIO DE TRABAJO 2027 (Pág. 6) -->
+      <div class="bg-white border-2 border-zinc-900 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-zinc-500">Planificación Anual • Pág. 6</span>
+            <h3 class="text-xl font-black text-zinc-950">Calendario Oficial de Trabajo 2027</h3>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-zinc-950 text-white text-xs font-bold">
+            Recordatorio: Enviar informe mensual dentro de los primeros 5 días del mes siguiente
+          </div>
+        </div>
+        <div id="calendar2027Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- VISTA 2: PLANTILLA DINÁMICA DE DIVISIÓN                    -->
+    <!-- (Aventureros / Conquistadores / Guías Mayores)             -->
+    <!-- ========================================================== -->
+    <section id="view-division" class="hidden space-y-6">
+
+      <!-- BANNER PRINCIPAL DE PORCENTAJE Y OBJETIVO MÍNIMO OBLIGATORIO DEL 85% -->
+      <div class="theme-surface border-2 theme-border-strong rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full theme-btn">
+                Meta Mínima Oficial: 85.0%
+              </span>
+              <span id="divHonorGlobalBadge" class="text-xs font-extrabold px-3 py-0.5 rounded-full bg-zinc-200 text-zinc-800">
+                En progreso hacia Club de Honor
+              </span>
+            </div>
+            <h2 id="divHeroGoalTitle" class="text-xl sm:text-2xl font-black">
+              Seguimiento de Objetivo 85% — Club de Honor 2027
+            </h2>
+            <p id="divHeroGoalDesc" class="text-xs sm:text-sm text-zinc-600">
+              Para acreditar Club de Honor se requiere alcanzar como mínimo el 85% del puntaje aplicable, cumplir los requisitos prioritarios 01–13 y participar en el Camporee local.
+            </p>
+          </div>
+
+          <!-- Indicador grande de Porcentaje Actual vs 85% -->
+          <div class="flex items-center gap-4 theme-soft border theme-border-strong rounded-2xl px-5 py-3.5 shrink-0">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-wider opacity-75">Porcentaje Actual</div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="divBigPercent" class="text-3xl sm:text-4xl font-black theme-text-primary">0.0%</span>
+                <span class="text-xs font-extrabold opacity-75">/ 85.0% mín.</span>
+              </div>
+            </div>
+            <div class="h-10 w-px bg-zinc-400/50"></div>
+            <div class="text-right">
+              <div class="text-[11px] font-black uppercase tracking-wider opacity-75">Balance Meta 85%</div>
+              <div id="divBigDelta85" class="text-sm sm:text-base font-black">Faltan 6,018 pts</div>
+              <div id="divBigMinPtsLabel" class="text-[11px] font-semibold opacity-80">Objetivo: 6,018 / 7,080 pts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de progreso ancha con marcador fijo y etiquetado exactamente en el 85% -->
+        <div class="mt-6 pt-2">
+          <div class="relative h-6 bg-zinc-200/90 rounded-full overflow-visible border border-zinc-300 shadow-inner">
+            <div class="h-full w-full rounded-full overflow-hidden">
+              <div id="divMain85BarFill" class="h-full theme-progress transition-all duration-500 rounded-full" style="width: 0%"></div>
+            </div>
+            <!-- Línea divisoria fija en el 85% -->
+            <div class="absolute -top-2.5 -bottom-2.5 w-1 bg-zinc-950 z-10 rounded-full shadow" style="left: 85%">
+              <div id="div85MarkerTag" class="absolute -top-7 -translate-x-1/2 px-2.5 py-0.5 rounded-md bg-zinc-950 text-white text-[11px] font-black whitespace-nowrap shadow">
+                ▼ Meta mínima 85% (6,018 pts)
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-between items-center text-[11px] font-bold text-zinc-500 mt-2.5">
+            <span>0% (0 pts)</span>
+            <span id="divMidScaleLabel">50%</span>
+            <span class="text-zinc-950 font-black">85% Mínimo Club de Honor</span>
+            <span id="divMaxScaleLabel">100% (7,080 pts)</span>
+          </div>
+        </div>
+
+        <!-- Validador en vivo de las 3 condiciones obligatorias para Club de Honor (Pág. 7) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5 pt-4 border-t border-zinc-200">
+          <div id="condCard85" class="p-3 rounded-xl border bg-zinc-50 flex items-center gap-3">
+            <span id="condIcon85" class="w-7 h-7 rounded-full bg-zinc-200 text-zinc-700 font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <div>
+              <div class="text-xs font-black">Condición 1: Puntaje ≥ 85%</div>
+              <div id="condText85" class="text-[11px] text-zinc-600">Pendiente (0.0% de 85.0%)</div>
+            </div>
+          </div>
+          <div id="condCardReq" class="p-3 rounded-xl border bg-zinc-50 flex items-center gap-3">
+            <span id="condIconReq" class="w-7 h-7 rounded-full bg-zinc-200 text-zinc-700 font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <div>
+              <div class="text-xs font-black">Condición 2: Requisitos 01–13</div>
+              <div id="condTextReq" class="text-[11px] text-zinc-600">0 de 13 prioritarios acreditados</div>
+            </div>
+          </div>
+          <div id="condCardCamp" class="p-3 rounded-xl border bg-zinc-50 flex items-center gap-3">
+            <span id="condIconCamp" class="w-7 h-7 rounded-full bg-zinc-200 text-zinc-700 font-black text-xs flex items-center justify-center shrink-0">3</span>
+            <div>
+              <div class="text-xs font-black">Condición 3: Camporee Local</div>
+              <div id="condTextCamp" class="text-[11px] text-zinc-600">Participación pendiente (Req. 08)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETAS DE RESUMEN SUPERIOR (INSPIRADO EN EL RESUMEN DEL EXCEL) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Puntos Generales -->
+        <div class="theme-surface border-2 theme-border-strong rounded-2xl p-4 shadow-xs">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-75">Puntos Generales Netos</div>
+          <div class="flex items-baseline gap-1.5 mt-1">
+            <span id="divTotalPoints" class="text-3xl font-black theme-text-primary">0</span>
+            <span id="divMaxPoints" class="text-sm font-bold opacity-70">/ 7,080</span>
+          </div>
+          <div class="mt-2.5 w-full h-2.5 bg-zinc-200 rounded-full overflow-hidden relative">
+            <div id="divProgressBar" class="h-full theme-progress transition-all duration-300" style="width: 0%"></div>
+            <!-- Marca del 85% -->
+            <div class="absolute top-0 bottom-0 w-0.5 bg-black/80" style="left: 85%" title="Meta 85%"></div>
+          </div>
+          <div id="divPercentText" class="text-xs font-bold mt-1.5">0.0% / 85.0% mín.</div>
+        </div>
+
+        <!-- Meta 85% Club de Honor -->
+        <div class="theme-surface border rounded-2xl p-4 shadow-xs">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-75">Meta Mínima 85%</div>
+          <div id="divTargetPoints" class="text-2xl font-black mt-1">6,018 pts</div>
+          <div id="divRemainingBadge" class="inline-block mt-2 px-2.5 py-1 rounded-lg text-xs font-bold theme-soft">
+            Faltan 6,018 pts
+          </div>
+        </div>
+
+        <!-- Requisitos Obligatorios & Camporee -->
+        <div class="theme-surface border rounded-2xl p-4 shadow-xs">
+          <div class="text-xs font-extrabold uppercase tracking-wider opacity-75">Requisitos Obligatorios</div>
+          <div id="divMandatoryCount" class="text-2xl font-black mt-1">0 / 13</div>
+          <div id="divCamporeeStatus" class="text-xs font-semibold mt-2">
+            Camporee local: Pendiente
+          </div>
+        </div>
+
+        <!-- Penalizaciones -->
+        <div class="theme-surface border rounded-2xl p-4 shadow-xs">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-red-700">Penalizaciones</div>
+          <div id="divPenaltiesPoints" class="text-2xl font-black text-red-600 mt-1">0 pts</div>
+          <div class="text-xs text-zinc-600 mt-1.5">
+            -10 pts por informe fuera de plazo + ajustes manuales
+          </div>
+        </div>
+
+        <!-- Distinción Especial: Embajadores de Esperanza -->
+        <div class="theme-surface border-2 border-amber-400 rounded-2xl p-4 shadow-xs bg-amber-50/40">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">★ Embajadores Esp.</div>
+            <button onclick="switchTab('embajadores')" class="no-print text-[11px] font-black underline text-amber-800 hover:text-amber-950 cursor-pointer">Ir a sección →</button>
+          </div>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span id="divEmbajadoresPoints" class="text-2xl font-black text-amber-900">0</span>
+            <span class="text-xs font-bold text-amber-800/80">/ 1,200 pts</span>
+          </div>
+          <div id="divEmbajadoresMiniPct" class="text-xs font-bold text-amber-800 mt-1.5">
+            0.0% • Puntaje separado
+          </div>
+        </div>
+      </div>
+
+      <!-- DISEÑO TIPO HOJA DE CONTROL: TABLA PRINCIPAL (IZQUIERDA) + PANELES RÁPIDOS (DERECHA, COMO COLUMNAS E Y F DEL EXCEL) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- COLUMNA PRINCIPAL (8/12): TABLA DE REQUISITOS PRIORITARIOS 01-13 + EMBAJADORES -->
+        <div class="xl:col-span-8 space-y-6">
+          <div class="theme-surface border-2 theme-border-strong rounded-2xl overflow-hidden shadow-sm">
+            <div class="theme-table-head px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 id="divTableTitle" class="text-base sm:text-lg font-extrabold">Hoja de Control Anual — Requisitos Prioritarios (01 al 13)</h2>
+                <p class="text-xs opacity-85">Haz clic en la casilla para marcar completo o despliega cada requisito para acreditar sub-rubros parciales y guardar enlaces de evidencias.</p>
+              </div>
+              <button onclick="promptResetDivision()" class="no-print text-xs px-3 py-1.5 rounded-lg bg-black/25 hover:bg-black/40 text-white font-semibold transition cursor-pointer">
+                Reiniciar división
+              </button>
+            </div>
+
+            <!-- Encabezado tipo Excel con % de avance por requisito -->
+            <div class="grid grid-cols-12 gap-2 px-4 py-2.5 text-xs font-black uppercase tracking-wider theme-soft border-b">
+              <div class="col-span-1">N.°</div>
+              <div class="col-span-5">Requisito Prioritario</div>
+              <div class="col-span-2 text-center">Cumplido</div>
+              <div class="col-span-2 text-center">% Avance</div>
+              <div class="col-span-2 text-right">Puntos</div>
+            </div>
+
+            <!-- Filas de Requisitos 01 al 13 -->
+            <div id="divisionRequirementsList" class="divide-y divide-zinc-200">
+              <!-- Renderizado por JS -->
+            </div>
+          </div>
+
+          <!-- BLOQUE SEPARADO EN DIVISIÓN: DISTINCIÓN ESPECIAL EMBAJADORES DE ESPERANZA (Págs. 19-20) -->
+          <div id="divisionEmbajadoresCard" class="theme-surface border-2 border-amber-500 rounded-2xl overflow-hidden shadow-sm">
+            <div class="bg-gradient-to-r from-zinc-900 via-amber-950 to-amber-800 text-white px-4 sm:px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-amber-400 text-zinc-950">★ Distinción Especial • Págs. 19–20</span>
+                  <span class="text-[11px] font-semibold text-amber-200">Se contabiliza por separado (1,200 pts máx.)</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold mt-1">Club de Honor — Embajadores de Esperanza</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <div id="embajadoresEligibilityBadge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-black/35 border border-white/15">
+                  Requiere Club de Honor + Req. 1 y 2
+                </div>
+                <button onclick="switchTab('embajadores')" class="no-print px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-black transition cursor-pointer">
+                  Vista Completa ★
+                </button>
+              </div>
+            </div>
+
+            <div id="embajadoresList" class="divide-y divide-zinc-200">
+              <!-- Renderizado por JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- PANELES LATERALES RÁPIDOS (4/12): BALANCE 85% + INFORME MENSUAL + SERVICIO + EMBAJADORES -->
+        <div class="xl:col-span-4 space-y-5">
+
+          <!-- PANEL RÁPIDO: BALANCE FINAL, PENALIZACIONES Y META 85% (ESTILO COLUMNA F DEL EXCEL) -->
+          <div class="theme-surface border-2 theme-border-strong rounded-2xl overflow-hidden shadow-sm">
+            <div class="theme-table-head px-4 py-3 flex items-center justify-between">
+              <h3 class="text-sm font-extrabold uppercase tracking-wide">Balance Final vs Meta 85%</h3>
+              <span id="sidePercentPill" class="text-xs font-black px-2.5 py-0.5 rounded-full bg-black/25">0.0%</span>
+            </div>
+            <div class="p-4 space-y-3 text-sm">
+              <div class="flex justify-between items-center py-1 border-b border-zinc-200">
+                <span class="font-semibold text-zinc-700">Puntos brutos requisitos:</span>
+                <span id="summaryGrossPoints" class="font-bold">0 pts</span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-zinc-200 text-red-700">
+                <span class="font-semibold">Penalización informes tardíos:</span>
+                <span id="summaryLatePenalty" class="font-bold">0 pts</span>
+              </div>
+              <div class="py-1.5 border-b border-zinc-200">
+                <div class="flex justify-between items-center mb-1.5">
+                  <label for="extraPenaltyInput" class="font-semibold text-red-700 text-xs">Otra penalización / ajuste (pts):</label>
+                  <input id="extraPenaltyInput" type="number" min="0" max="5000" step="10" onchange="updateExtraPenalty(this.value)" class="w-24 px-2.5 py-1 text-right font-bold text-red-700 border border-red-300 rounded-lg bg-red-50 focus:outline-none" value="0" />
+                </div>
+                <input id="extraPenaltyNote" type="text" onchange="updateExtraPenaltyNote(this.value)" placeholder="Motivo de penalización (opcional)..." class="w-full px-2.5 py-1.5 text-xs border border-zinc-300 rounded-lg bg-zinc-50 focus:outline-none" />
+              </div>
+              <div class="flex justify-between items-center pt-1 text-base">
+                <span class="font-black">Puntos Generales Netos:</span>
+                <span id="summaryNetPoints" class="text-xl font-black theme-text-primary">0 pts</span>
+              </div>
+              <div class="p-3 rounded-xl theme-soft border theme-border-strong space-y-1 text-xs">
+                <div class="flex justify-between font-bold">
+                  <span>Objetivo mínimo (85%):</span>
+                  <span id="sideTarget85Pts">6,018 pts</span>
+                </div>
+                <div class="flex justify-between font-black text-sm pt-0.5">
+                  <span>Estado objetivo 85%:</span>
+                  <span id="sideDelta85Text">Faltan 6,018 pts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL RÁPIDO 1: INFORME MENSUAL (Req. 03 - 480 pts) -->
+          <div class="theme-surface border-2 theme-border-strong rounded-2xl overflow-hidden shadow-sm">
+            <div class="theme-table-head px-4 py-3 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wide">03 | Informe Mensual</h3>
+                <p class="text-[11px] opacity-85">Primeros 5 días del mes siguiente (40 pts c/u)</p>
+              </div>
+              <span id="quickMonthlyScore" class="text-sm font-black px-2.5 py-1 rounded-lg bg-black/25">0 / 480</span>
+            </div>
+            <div class="p-3.5">
+              <div class="flex items-center justify-between text-[11px] text-zinc-600 mb-2.5 px-1">
+                <span>Clic para alternar estado:</span>
+                <span class="font-semibold">⬜ 0 | ✅ 40 | ⚠️ 30 (-10 pen.)</span>
+              </div>
+              <div id="monthlyQuickGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-2 gap-2">
+                <!-- 12 meses renderizados por JS -->
+              </div>
+              <p class="text-[11px] text-zinc-500 mt-3 leading-snug">
+                * Mín. 5 fotos reales sin posar, membresía, bautismos (o 0) y cursos bíblicos. Si repite info del mes anterior = 0 pts.
+              </p>
+            </div>
+          </div>
+
+          <!-- PANEL RÁPIDO 2: SERVICIO A LA COMUNIDAD "MANOS QUE AYUDAN" (Req. 11 - 1,200 pts) -->
+          <div class="theme-surface border-2 theme-border-strong rounded-2xl overflow-hidden shadow-sm">
+            <div class="theme-table-head px-4 py-3 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wide">11 | Servicio a la Comunidad</h3>
+                <p class="text-[11px] opacity-85">Manos que ayudan (máx. 1,200 pts)</p>
+              </div>
+              <span id="quickServiceScore" class="text-sm font-black px-2.5 py-1 rounded-lg bg-black/25">0 / 1,200</span>
+            </div>
+            <div id="serviceQuickList" class="p-3.5 space-y-2">
+              <!-- Renderizado por JS -->
+            </div>
+          </div>
+
+          <!-- PANEL RÁPIDO 4: ESTADO DE EMBAJADORES DE ESPERANZA DE ESTA DIVISIÓN -->
+          <div class="rounded-2xl border-2 border-amber-500 bg-amber-50/70 overflow-hidden shadow-sm">
+            <div class="bg-zinc-900 text-amber-300 px-4 py-3 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold uppercase tracking-wide">★ Embajadores de Esperanza</h3>
+                <p class="text-[11px] text-amber-100/80">Puntaje independiente (Una Voz 27)</p>
+              </div>
+              <span id="sideEmbScorePill" class="text-xs font-black px-2.5 py-1 rounded-lg bg-amber-400 text-zinc-950">0 / 1,200</span>
+            </div>
+            <div class="p-4 space-y-3 text-xs">
+              <div id="sideEmbPrereqBox" class="p-2.5 rounded-xl border border-amber-300 bg-white font-semibold text-zinc-800">
+                Prerrequisito Club de Honor: Pendiente
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-bold text-zinc-800">
+                  <span>1. Discípulos Creativos:</span>
+                  <span id="sideEmb1Pts">0 / 600 pts</span>
+                </div>
+                <div class="flex justify-between font-bold text-zinc-800">
+                  <span>2. Cortometraje (18 jul):</span>
+                  <span id="sideEmb2Pts">0 / 600 pts</span>
+                </div>
+              </div>
+              <div class="w-full h-2.5 bg-amber-200 rounded-full overflow-hidden">
+                <div id="sideEmbBar" class="h-full bg-amber-600 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="flex gap-2 pt-1 no-print">
+                <button onclick="document.getElementById('divisionEmbajadoresCard').scrollIntoView({behavior:'smooth'})" class="flex-1 py-2 px-3 rounded-xl bg-white border border-amber-400 hover:bg-amber-100 font-bold text-zinc-900 transition cursor-pointer">
+                  Editar aquí ↓
+                </button>
+                <button onclick="switchTab('embajadores')" class="flex-1 py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-amber-300 font-extrabold transition cursor-pointer">
+                  Panel Especial →
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- VISTA 3: SECCIÓN DEDICADA "EMBAJADORES DE ESPERANZA"       -->
+    <!-- (Páginas 4, 5, 7, 19 y 20 del Manual Club de Honor 2027)   -->
+    <!-- ========================================================== -->
+    <section id="view-embajadores" class="hidden space-y-8">
+
+      <!-- Encabezado y Explicación Oficial de la Distinción Especial -->
+      <div class="bg-white border-2 border-zinc-900 rounded-2xl overflow-hidden shadow-sm">
+        <div class="bg-gradient-to-r from-zinc-950 via-zinc-900 to-amber-950 text-white p-6 sm:p-7">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-2 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400 text-zinc-950 text-xs font-black uppercase tracking-wider">
+                <span>★ Distinción Especial 2027</span>
+                <span>•</span>
+                <span>Páginas 4, 5, 7, 19 y 20</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black tracking-tight">
+                Club de Honor — Embajadores de Esperanza
+              </h2>
+              <p class="text-sm text-zinc-200 leading-relaxed">
+                Reconocimiento otorgado a los clubes que, <strong>además de alcanzar la distinción de Club de Honor 2027 (mínimo 85% + requisitos 01–13 + Camporee)</strong>, acrediten los <strong>dos requisitos adicionales vinculados con Una Voz 27</strong> (1,200 puntos contabilizados <strong>por separado</strong>), demostrando creatividad, intencionalidad y compromiso misionero bajo el lema <em>«All Things New – Jesus Forever»</em>.
+              </p>
+            </div>
+            <div class="bg-white/10 border border-amber-400/40 rounded-2xl p-4 shrink-0 text-left lg:text-right">
+              <div class="text-[11px] uppercase tracking-widest font-bold text-amber-300">Puntaje Especial Separado</div>
+              <div class="text-3xl font-black text-white mt-0.5">1,200 pts</div>
+              <div class="text-xs text-amber-200 mt-1">600 pts Discípulos Creativos + 600 pts Cortometraje</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen de reglas clave de las páginas 19 y 20 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-200 bg-zinc-50 text-xs">
+          <div class="p-4">
+            <div class="font-black text-zinc-950 uppercase mb-1">1. Prerrequisito Obligatorio (Pág. 4 y 19)</div>
+            <p class="text-zinc-700 leading-relaxed">Obtener primero <strong>Club de Honor 2027</strong> (alcanzar ≥ 85% del puntaje de su categoría: 6,018 en Avent./Conquis. o 5,508 en Guías Mayores, cumplir 01–13 y Camporee).</p>
+          </div>
+          <div class="p-4">
+            <div class="font-black text-zinc-950 uppercase mb-1">2. Discípulos Creativos (600 pts • Pág. 19)</div>
+            <p class="text-zinc-700 leading-relaxed">Capacitación UMN + coordinador, <strong>4 retos creativos mensuales</strong> (ene–nov), contenidos para campañas de <strong>septiembre y noviembre</strong>, participación individual e informe con permisos paternos.</p>
+          </div>
+          <div class="p-4">
+            <div class="font-black text-zinc-950 uppercase mb-1">3. Cortometraje Evangelístico (600 pts • Pág. 20)</div>
+            <p class="text-zinc-700 leading-relaxed">Guion y producción <em>«Nuevas todas las cosas – Jesús por siempre»</em>. <strong>Entrega límite al campo: 18 de julio de 2027</strong> (etapa DIA: 18–23 ago). Puntaje por cumplimiento y participación, no por ganar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas Comparativas Rápidas de las 3 Divisiones rumbo a Embajadores de Esperanza -->
+      <div id="embajadoresOverviewCards" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Renderizado por JS con los logos procesados y colores distintivos de cada división -->
+      </div>
+
+      <!-- Paneles Interactivos Detallados por División (Sincronizados en Tiempo Real) -->
+      <div id="embajadoresDetailedWorkspaces" class="space-y-8">
+        <!-- Renderizado por JS para Aventureros, Conquistadores y Guías Mayores -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="mt-12 border-t border-zinc-300/80 bg-white/70 py-5 px-4 text-center text-xs text-zinc-600 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div><strong>Club JA Nissim - Rod</strong> • Unión Mexicana del Norte • Basado en el Manual de Lineamientos 2027 (Págs. 1–20)</div>
+      <div>#JóvenesEnMisión • Aventureros • Conquistadores • Guías Mayores</div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PROCESAMIENTO DE LOGOS EN CANVAS (BFS FLOOD-FILL) + LÓGICA Y FIREBASE -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+       1. PROCESADOR DE LOGOS CON HTML5 CANVAS Y BFS FLOOD-FILL EXTERIOR
+       ========================================================================= */
+    const RAW_LOGOS = {
+      general: "Logo NR PNG.png",
+      aventureros: "LOGO_AVENTUREROS-removebg-preview.jpg",
+      conquistadores: "LOGO CONQUIS.jpg",
+      guias: "LOGO_GUIAS-removebg-preview.png"
+    };
+
+    const PROCESSED_LOGOS = {
+      general: "",
+      aventureros: "",
+      conquistadores: "",
+      guias: ""
+    };
+
+    // SVG de respaldo elegante en caso de que algún archivo no cargue en vista previa aislada
+    function createFallbackSVG(type) {
+      const svgs = {
+        general: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="none"/><text x="80" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="54" font-weight="900" fill="none" stroke="#09090b" stroke-width="4">NR</text><text x="80" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="800" letter-spacing="4" fill="#09090b">NISSIM-ROD</text></svg>`,
+        aventureros: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="5"/><path d="M60 25v45M43 40h34" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text x="60" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="900" fill="#fff">AVENTUREROS</text></svg>`,
+        conquistadores: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="10,15 110,15 60,110" fill="#dc2626" stroke="#f59e0b" stroke-width="6"/><polygon points="34,34 86,34 60,84" fill="#ffffff"/><path d="M35 66L85 38" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/></svg>`,
+        guias: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="36,8 84,8 112,36 112,84 84,112 36,112 8,84 8,36" fill="#0f295c" stroke="#eab308" stroke-width="6"/><ellipse cx="60" cy="60" rx="40" ry="22" fill="#0ea5e9" stroke="#eab308" stroke-width="3"/></svg>`
+      };
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgs[type]);
+    }
+
+    /**
+     * Procesa una imagen usando BFS Flood-Fill desde las 4 esquinas y todos los bordes exteriores.
+     * - En Conquistadores ("removeWhiteExterior"): elimina únicamente el blanco conectado al exterior,
+     *   preservando al 100% el escudo blanco interior detrás de la espada azul.
+     * - En Aventureros ("removeBlackExterior"): elimina el fondo negro JPG exterior, preservando colores internos.
+     * - En Logo NR ("enhanceNR"): vuelve transparente el fondo blanco y oscurece los trazos finos de "NR / NISSIM-ROD" para nitidez total.
+     */
+    function processLogoWithCanvas(src, mode, fallbackKey) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0);
+
+            if (mode === "passthrough") {
+              resolve(canvas.toDataURL("image/png"));
+              return;
+            }
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const data = imgData.data;
+
+            if (mode === "enhanceNR") {
+              // Limpia el fondo blanco y refuerza las líneas geométricas grises/negras del logo NR
+              for (let i = 0; i < data.length; i += 4) {
+                const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+                if (a < 15) continue;
+                const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                if (lum > 242) {
+                  data[i + 3] = 0; // Fondo blanco -> transparente
+                } else {
+                  // Aumenta contraste de las líneas geométricas para máxima nitidez
+                  const darkness = Math.min(255, Math.max(0, (245 - lum) * 2.4));
+                  data[i] = 12;
+                  data[i + 1] = 12;
+                  data[i + 2] = 14;
+                  data[i + 3] = Math.round(darkness);
+                }
+              }
+              ctx.putImageData(imgData, 0, 0);
+              resolve(canvas.toDataURL("image/png"));
+              return;
+            }
+
+            // BFS Flood-Fill iniciando desde todos los píxeles del perímetro exterior
+            const totalPixels = w * h;
+            const visited = new Uint8Array(totalPixels);
+            const queue = new Int32Array(totalPixels);
+            let head = 0, tail = 0;
+
+            const isExteriorTarget = (idx) => {
+              const p = idx * 4;
+              const r = data[p], g = data[p + 1], b = data[p + 2], a = data[p + 3];
+              if (a === 0) return true;
+              if (mode === "removeWhiteExterior") {
+                return r > 222 && g > 222 && b > 222;
+              }
+              if (mode === "removeBlackExterior") {
+                return r < 34 && g < 34 && b < 34;
+              }
+              return false;
+            };
+
+            const tryEnqueue = (x, y) => {
+              const idx = y * w + x;
+              if (!visited[idx] && isExteriorTarget(idx)) {
+                visited[idx] = 1;
+                queue[tail++] = idx;
+              }
+            };
+
+            // Semillas en los 4 bordes exteriores (incluyendo las 4 esquinas)
+            for (let x = 0; x < w; x++) {
+              tryEnqueue(x, 0);
+              tryEnqueue(x, h - 1);
+            }
+            for (let y = 0; y < h; y++) {
+              tryEnqueue(0, y);
+              tryEnqueue(w - 1, y);
+            }
+
+            while (head < tail) {
+              const curr = queue[head++];
+              const p = curr * 4;
+              data[p + 3] = 0; // Hacer transparente píxel exterior
+
+              const cx = curr % w;
+              const cy = (curr - cx) / w;
+
+              if (cx > 0) tryEnqueue(cx - 1, cy);
+              if (cx < w - 1) tryEnqueue(cx + 1, cy);
+              if (cy > 0) tryEnqueue(cx, cy - 1);
+              if (cy < h - 1) tryEnqueue(cx, cy + 1);
+            }
+
+            // Suavizado ligero (anti-aliasing) en los píxeles frontera adyacentes al área eliminada
+            for (let y = 1; y < h - 1; y++) {
+              for (let x = 1; x < w - 1; x++) {
+                const idx = y * w + x;
+                if (visited[idx]) continue;
+                const hasTransparentNeighbor =
+                  visited[idx - 1] || visited[idx + 1] || visited[idx - w] || visited[idx + w];
+                if (hasTransparentNeighbor) {
+                  const p = idx * 4;
+                  const r = data[p], g = data[p + 1], b = data[p + 2];
+                  if (mode === "removeWhiteExterior" && r > 195 && g > 195 && b > 195) {
+                    data[p + 3] = 110;
+                  } else if (mode === "removeBlackExterior" && r < 55 && g < 55 && b < 55) {
+                    data[p + 3] = 110;
+                  }
+                }
+              }
+            }
+
+            ctx.putImageData(imgData, 0, 0);
+            resolve(canvas.toDataURL("image/png"));
+          } catch (err) {
+            resolve(src);
+          }
+        };
+        img.onerror = () => resolve(createFallbackSVG(fallbackKey));
+        img.src = encodeURI(src);
+      });
+    }
+
+    async function initAllLogos() {
+      const [nrUrl, avUrl, cqUrl, gmUrl] = await Promise.all([
+        processLogoWithCanvas(RAW_LOGOS.general, "enhanceNR", "general"),
+        processLogoWithCanvas(RAW_LOGOS.aventureros, "removeBlackExterior", "aventureros"),
+        processLogoWithCanvas(RAW_LOGOS.conquistadores, "removeWhiteExterior", "conquistadores"),
+        processLogoWithCanvas(RAW_LOGOS.guias, "passthrough", "guias")
+      ]);
+
+      PROCESSED_LOGOS.general = nrUrl;
+      PROCESSED_LOGOS.aventureros = avUrl;
+      PROCESSED_LOGOS.conquistadores = cqUrl;
+      PROCESSED_LOGOS.guias = gmUrl;
+
+      // Asignar íconos en pestañas y encabezado
+      document.getElementById("tabIcon-general").src = nrUrl;
+      document.getElementById("tabIcon-aventureros").src = avUrl;
+      document.getElementById("tabIcon-conquistadores").src = cqUrl;
+      document.getElementById("tabIcon-guias").src = gmUrl;
+      document.getElementById("heroNrLogo").src = nrUrl;
+      document.getElementById("smallNrLogo").src = nrUrl;
+      updateHeaderBranding();
+    }
+
+    /* =========================================================================
+       2. CATÁLOGO OFICIAL DEL MANUAL CLUB DE HONOR 2027 (PÁGS. 1–20)
+       ========================================================================= */
+    const MONTHS_2027 = [
+      { key: "ene", name: "Enero", limit: "1–5 feb", plan: "Sábado en tu comunidad (1er sáb); iniciar registro del club y plan de trabajo anual." },
+      { key: "feb", name: "Febrero", limit: "1–5 mar", plan: "Plan de Conexión Bíblica (límite 28 feb); organizar clases y cursos bíblicos." },
+      { key: "mar", name: "Marzo", limit: "1–5 abr", plan: "Cerrar registro en 1er trimestre; organizar unidades y consejeros (31 mar); Mayordomía (tiempo)." },
+      { key: "abr", name: "Abril", limit: "1–5 may", plan: "Sábado en tu comunidad (servicio); encuentros de estudio y discipulado; seguimiento cursos bíblicos." },
+      { key: "may", name: "Mayo", limit: "1–5 jun", plan: "Módulo virtual Viva JA Unión (2 may); experiencia Mayordomía (dones, talentos y servicio)." },
+      { key: "jun", name: "Junio", limit: "1–5 jul", plan: "Final Conexión Bíblica Jóvenes UMN (19 jun); 1ª revisión Rincón de Unidad (antes del 30 jun)." },
+      { key: "jul", name: "Julio", limit: "1–5 ago", plan: "Sábado en tu comunidad (servicio); entrega cortometraje evangelístico al campo (límite 18 jul)." },
+      { key: "ago", name: "Agosto", limit: "1–5 sep", plan: "Cierre encuentros Conexión Bíblica (Avent. y Conquis.); Mayordomía (salud/creación); Cortometraje DIA (18–23 ago)." },
+      { key: "sep", name: "Septiembre", limit: "1–5 oct", plan: "Viva JA División (4 sep); Campaña Nacional Guías Mayores (18–25 sep); Evaluación preliminar (30 sep)." },
+      { key: "oct", name: "Octubre", limit: "1–5 nov", plan: "Sábado en tu comunidad; Mayordomía (recursos/fidelidad); Resumen impacto Manos que ayudan (30 oct)." },
+      { key: "nov", name: "Noviembre", limit: "1–5 dic", plan: "Campaña digital UMN Avent. y Conquis. (13–20 nov); cierre Mayordomía y 2ª revisión unidades (30 nov)." },
+      { key: "dic", name: "Diciembre", limit: "Hasta 5 ene 2028", plan: "Viva JA Unión (5 dic); informe final cursos bíblicos; cierre anual (31 dic) y entrega final (5 ene 2028)." }
+    ];
+
+    const DIVISION_META = {
+      aventureros: {
+        name: "Aventureros",
+        maxPoints: 7080,
+        min85: 6018,
+        mandatoryTotal: 13,
+        colorLabel: "Azul Aventureros",
+        worldDayLabel: "Día Mundial del Aventurero",
+        conexionNote: "Feb–Ago (8 encuentros con apoyo de padres) • RV1995: Apocalipsis 1, 12, 14, 21, 22 | Conflicto de los Siglos caps. 24, 25, 32, 39, 41 y 43.",
+        cursosNote: "Material oficial sugerido: «Aprendí de la Biblia» (para todos los integrantes, bautizados o no).",
+        mayordomiaNote: "4 experiencias prácticas familiares (marzo, mayo, agosto, octubre) + cierre al 30 de noviembre.",
+        unaVozNote: "Campaña de Evangelismo Digital UMN del 13 al 20 de noviembre de 2027 (equipos '7 en misión' con padres y consejeros)."
+      },
+      conquistadores: {
+        name: "Conquistadores",
+        maxPoints: 7080,
+        min85: 6018,
+        mandatoryTotal: 13,
+        colorLabel: "Naranja y Amarillo Conquistadores",
+        worldDayLabel: "Día Mundial del Conquistador",
+        conexionNote: "Feb–Ago (8 encuentros) • RV1995: Apocalipsis 1–5, 10–14, 19–22 | Conflicto de los Siglos caps. 24, 25, 26, 29, 32, 36, 37, 38, 39, 41 y 43.",
+        cursosNote: "Menores (10–12 años): «Campamento con el Creador» | Juniors (13–15 años): «Jesús: El Carpintero que cambió la historia (menores)» o «Conectados».",
+        mayordomiaNote: "4 experiencias prácticas + cumplir la especialidad «Mayordomía JA I: énfasis en el tiempo» (maestría del quinquenio).",
+        unaVozNote: "Campaña de Evangelismo Digital UMN del 13 al 20 de noviembre de 2027 (equipos '7 en misión' con consejeros y padres)."
+      },
+      guias: {
+        name: "Guías Mayores",
+        maxPoints: 6480,
+        min85: 5508,
+        mandatoryTotal: 13,
+        colorLabel: "Verde Oliva Guías Mayores",
+        worldDayLabel: "Liderazgo/acompañamiento Día Mundial Aventurero o Conquistador (1 vez)",
+        conexionNote: "Categoría Jóvenes (Final UMN: 19 de junio de 2027) • RV1995: Apocalipsis 1–22 | Conflicto de los Siglos caps. 24 al 43.",
+        cursosNote: "Material: «Jesús: El Carpintero que cambió la historia» o «El sentido de la fe». Participan además como instructores bíblicos.",
+        mayordomiaNote: "4 experiencias formativas + cumplir la especialidad «Mayordomía JA I: énfasis en el tiempo».",
+        unaVozNote: "Campaña Nacional de Evangelismo Digital del 18 al 25 de septiembre de 2027 (equipos '7 en misión')."
+      }
+    };
+
+    // Constructor de la definición exacta de requisitos 01-13 según la división
+    function getRequirementsSchema(divKey) {
+      const meta = DIVISION_META[divKey];
+      const isGM = divKey === "guias";
+
+      return [
+        {
+          id: "req01",
+          num: "01",
+          title: "Registro del club",
+          maxPoints: 200,
+          page: "Págs. 7–8",
+          summary: "Registro en plataforma oficial UMN en el 1er trimestre + pago de cuota ($70 MXN por persona con seguro anual).",
+          detail: "Incluye todos los miembros y directiva, ubicación, fundación y categoría (regular). Máximo 20% de incremento posterior de miembros. Notificar altas/bajas en informe mensual.",
+          type: "subitems",
+          subitems: [
+            { id: "plataforma", label: "Registro completo de membresía y directiva en plataforma oficial UMN (1er trimestre)", points: 100 },
+            { id: "seguro", label: "Pago y envío de ficha de inscripción/seguro ($70 MXN por integrante, vigencia 12 meses)", points: 100 }
+          ]
+        },
+        {
+          id: "req02",
+          num: "02",
+          title: "Plan de trabajo anual",
+          maxPoints: 200,
+          page: "Pág. 8",
+          summary: "Elaborado en computadora (digital), votado y aprobado por la junta directiva de la iglesia.",
+          detail: "Enviar junto con la hoja de registro y constancia de iglesia que indique fecha de aprobación, número de voto en minuta y firmas del pastor y secretario(a) de iglesia.",
+          type: "subitems",
+          subitems: [
+            { id: "plandigital", label: "Plan de trabajo anual elaborado en formato digital", points: 100 },
+            { id: "votoconstancia", label: "Constancia con fecha, n.° de voto de junta y firmas de pastor y secretario(a)", points: 100 }
+          ]
+        },
+        {
+          id: "req03",
+          num: "03",
+          title: "Informe mensual",
+          maxPoints: 480,
+          page: "Págs. 8–9",
+          summary: "12 informes (40 pts c/u) enviados dentro de los primeros 5 días del mes siguiente con acuse de recibo.",
+          detail: "Incluye membresía, altas/bajas, bautismos del mes (o reportar cero), cursos bíblicos y mínimo 5 fotografías reales en acción (sin posar; con permiso paterno en menores). Si repite información = 0 pts; enviado fuera de plazo pierde 10 pts.",
+          type: "monthly"
+        },
+        {
+          id: "req04",
+          num: "04",
+          title: "Uniforme",
+          maxPoints: 200,
+          page: "Pág. 9",
+          summary: "Uniforme de gala completo según Reglamento DIA 2023 (pañoleta, tubo, banda) + uniforme deportivo.",
+          detail: "Enviar al menos 3 fotografías de todo el club debidamente uniformado desde diferentes ángulos y acercamientos antes de la fecha límite del campo. Emblemas deportivos A4, C4 y G4.",
+          type: "subitems",
+          subitems: [
+            { id: "galaFotos", label: "Uniforme de gala completo DIA 2023 y envío de mínimo 3 fotografías en distintos ángulos", points: 150 },
+            { id: "deportivo", label: "Uniforme de actividades (deportivo) conforme al reglamento DIA 2023", points: 50 }
+          ]
+        },
+        {
+          id: "req05",
+          num: "05",
+          title: "Conexión Bíblica 2027",
+          maxPoints: 500,
+          page: "Págs. 9–11",
+          summary: "Estudio sistemático de Apocalipsis (RV1995) y El Conflicto de los Siglos según la tabla del nivel.",
+          detail: meta.conexionNote,
+          type: "mixed",
+          subitems: [
+            { id: "plan28feb", label: "Plan de estudio organizado y compartido a más tardar el 28 de febrero", points: 100 },
+            { id: "etapaLocal", label: "Participación en etapa local y registro de avances en informes mensuales", points: 120 }
+          ],
+          counter: {
+            id: "encuentros8",
+            label: "Encuentros de estudio y reflexión realizados (mín. 8 encuentros × 35 pts)",
+            maxCount: 8,
+            pointsPerUnit: 35
+          }
+        },
+        {
+          id: "req06",
+          num: "06",
+          title: "Rincón de Unidad: discipulado intencional",
+          maxPoints: 800,
+          page: "Pág. 12",
+          summary: "Espacio de acompañamiento espiritual por unidades/grupos (pilares de Reconectados) de marzo a noviembre.",
+          detail: "Organizar unidades y asignar consejeros antes del 31 de marzo (en Aventureros involucrar padres; en Guías Mayores discipulado entre pares). Programar mínimo 16 fechas y 2 revisiones con el director.",
+          type: "mixed",
+          subitems: [
+            { id: "unidades31mar", label: "Organización de unidades/grupos y asignación de consejeros (antes del 31 mar)", points: 200 },
+            { id: "rev1jun", label: "1ª Revisión de acompañamiento director + consejero (antes del 30 jun)", points: 100 },
+            { id: "rev2nov", label: "2ª Revisión de acompañamiento director + consejero (antes del 30 nov)", points: 100 }
+          ],
+          counter: {
+            id: "encuentros16",
+            label: "Fechas de Rincón de Unidad realizadas mar–nov (16 encuentros × 25 pts)",
+            maxCount: 16,
+            pointsPerUnit: 25
+          }
+        },
+        {
+          id: "req07",
+          num: "07",
+          title: "Cursos bíblicos",
+          maxPoints: 400,
+          page: "Págs. 12–13",
+          summary: "Implementar clase bíblica regular para todos los integrantes; puntuación por acompañamiento, no por bautismos.",
+          detail: meta.cursosNote,
+          type: "subitems",
+          subitems: [
+            { id: "orgClase", label: "Organización de la clase bíblica en programación regular y registro de estudiantes", points: 100 },
+            { id: "seguimientoAnual", label: "Desarrollo del curso durante el año y reporte mensual de lecciones/evidencias", points: 200 },
+            { id: "informeFinalDic", label: "Informe final de avances, cursos concluidos y graduación recomendada (diciembre)", points: 100 }
+          ]
+        },
+        {
+          id: "req08",
+          num: "08",
+          title: "Campamento e integración de clubes",
+          maxPoints: 900,
+          page: "Págs. 13–14",
+          summary: "Campamento local con enfoque espiritual y Rincón de Unidad (600 pts) + Camporee local obligatorio (300 pts).",
+          detail: "Requiere voto de junta de iglesia en minutas, acampantes asegurados, lema y objetivo espiritual, llamado de entrega a Jesús, seguimiento posterior e informe del programa. La participación en el Camporee es fundamental para Club de Honor.",
+          type: "subitems",
+          subitems: [
+            { id: "campLocal", label: "Campamento local informado (voto de iglesia, seguro, lema espiritual, Rincón de Unidad y seguimiento)", points: 600 },
+            { id: "camporee", label: "Participación del club en el Camporee de la Asociación/Misión (Requisito Fundamental)", points: 300 }
+          ]
+        },
+        {
+          id: "req09",
+          num: "09",
+          title: "Mayordomía JA: mayordomos fieles",
+          maxPoints: 500,
+          page: "Págs. 14–15",
+          summary: "4 experiencias prácticas (tiempo, dones, salud/creación, recursos) + evaluación final al 30 de noviembre.",
+          detail: meta.mayordomiaNote + " No se solicitan montos individuales de diezmos u ofrendas.",
+          type: "subitems",
+          subitems: [
+            { id: "expMarzo", label: "Experiencia 1 (Marzo): Administración del tiempo y comunión", points: 100 },
+            { id: "expMayo", label: "Experiencia 2 (Mayo): Dones, talentos y servicio", points: 100 },
+            { id: "expAgosto", label: "Experiencia 3 (Agosto): Salud y cuidado de la creación", points: 100 },
+            { id: "expOctubre", label: "Experiencia 4 (Octubre): Recursos, generosidad y fidelidad", points: 100 },
+            { id: "compromisoNov", label: "Informe especial, testimonio/reflexión y compromiso final" + (divKey !== "aventureros" ? " + Esp. Mayordomía JA I" : "") + " (30 nov)", points: 100 }
+          ]
+        },
+        {
+          id: "req10",
+          num: "10",
+          title: "Viva JA: capacitación y aplicación del liderazgo",
+          maxPoints: 500,
+          page: "Pág. 15",
+          summary: "Cumbres locales (100), módulos virtuales Viva JA 2027 (300) y certificación básica EMC/especializada (100).",
+          detail: "Módulos oficiales: Unión (2 de mayo y 5 de diciembre) y División (4 de septiembre). Anexar constancia y breve plan de acción con 2 mejoras aplicadas en el club.",
+          type: "subitems",
+          subitems: [
+            { id: "cumbreLocal", label: "Participación en cumbres de liderazgo del campo local", points: 100 },
+            { id: "mod1Mayo", label: "Módulo virtual Viva JA Unión — 2 de mayo de 2027", points: 100 },
+            { id: "mod2Sep", label: "Módulo virtual Viva JA División — 4 de septiembre de 2027", points: 100 },
+            { id: "mod3Dic", label: "Módulo virtual Viva JA Unión — 5 de diciembre + Plan de acción con 2 mejoras aplicadas", points: 100 },
+            { id: "emcCert", label: "Capacitación Básica para el Personal del Club (EMC) y certificaciones según función", points: 100 }
+          ]
+        },
+        {
+          id: "req11",
+          num: "11",
+          title: "Manos que ayudan: servicio a la comunidad",
+          maxPoints: 1200,
+          page: "Págs. 15–16",
+          summary: "4 Sábados en tu comunidad (500) + 4 fechas oficiales (500) + Resumen de impacto al 30 de octubre (200).",
+          detail: "Primer sábado de cada trimestre en coordinación con la iglesia local + Día Mundial de la Juventud, " + meta.worldDayLabel + ", Operación Bálsamo y Operación Emanuel.",
+          type: "service",
+          serviceItems: [
+            { id: "sab1", label: "Sábado en tu comunidad — 1er Trimestre (Enero)", points: 125 },
+            { id: "sab2", label: "Sábado en tu comunidad — 2do Trimestre (Abril)", points: 125 },
+            { id: "sab3", label: "Sábado en tu comunidad — 3er Trimestre (Julio)", points: 125 },
+            { id: "sab4", label: "Sábado en tu comunidad — 4to Trimestre (Octubre)", points: 125 },
+            { id: "dmj", label: "Día Mundial de la Juventud (DMJ)", points: 125 },
+            { id: "diaClub", label: meta.worldDayLabel, points: 125 },
+            { id: "balsamo", label: "Operación Bálsamo", points: 125 },
+            { id: "emanuel", label: "Operación Emanuel", points: 125 },
+            { id: "resumenOct", label: "Resumen de impacto y seguimiento a personas atendidas (límite 30 oct)", points: 200 }
+          ]
+        },
+        isGM
+          ? {
+              id: "req12",
+              num: "12",
+              title: "Proyecto de retención EBV: Te presento a mi club",
+              maxPoints: 0,
+              page: "Pág. 17",
+              summary: "Equipo de apoyo a Aventureros, Conquistadores y Ministerio Infantil (sin puntaje independiente en Guías Mayores).",
+              detail: "Conforme a las págs. 5 y 17 del manual, Guías Mayores colaboran como equipo de apoyo en la Experiencia Bíblica de Vacaciones comunitaria, sin sumar puntos independientes a su tope de 6,480 pts.",
+              type: "support_only",
+              subitems: [
+                { id: "apoyoGM", label: "Participación acreditada como equipo de apoyo en EBV comunitaria y programa de retención", points: 0 }
+              ]
+            }
+          : {
+              id: "req12",
+              num: "12",
+              title: "Proyecto de retención EBV: Te presento a mi club",
+              maxPoints: 600,
+              page: "Pág. 17",
+              summary: "EBV fuera del templo (parque, barrio, escuela), clausura con pañoleta, club por un día y seguimiento 30/60 días.",
+              detail: "Coordinar sede comunitaria con al menos 30 días de anticipación junto al Ministerio Infantil y del Adolescente. Domingo posterior: programa Aventurero y Conquistador por un día.",
+              type: "subitems",
+              subitems: [
+                { id: "sede30dias", label: "Planeación y elección de sede comunitaria (con mín. 30 días de anticipación)", points: 100 },
+                { id: "semanaClausura", label: "Participación activa en semana EBV con pañoleta, clausura e invitación/iniciación", points: 200 },
+                { id: "porUnDia", label: "Programa «Aventurero y Conquistador por un día» (domingo posterior a clausura)", points: 100 },
+                { id: "seg30", label: "1er Seguimiento a familias e interesados a los 30 días", points: 100 },
+                { id: "seg60", label: "2do Seguimiento de retención e integrados a los 60 días", points: 100 }
+              ]
+            },
+        {
+          id: "req13",
+          num: "13",
+          title: "Una Voz 27: Embajadores y Clubes de Esperanza",
+          maxPoints: 600,
+          page: "Págs. 17–18",
+          summary: "Establecer puntos de misión en equipos «7 en misión», 8 noches de transmisión, reporte diario e informe global.",
+          detail: meta.unaVozNote,
+          type: "mixed",
+          subitems: [
+            { id: "puntosMision", label: "Planeación y elección con oración de los Centros de Esperanza / puntos de misión", points: 100 },
+            { id: "equipos7", label: "Conformación de equipos misioneros «7 en misión» e invitación de amigos/vecinos", points: 100 },
+            { id: "reporteReal", label: "Reporte diario en tiempo real al director de Ministerios Juveniles del campo", points: 100 },
+            { id: "informeGlobal", label: "Entrega de informe global final y coordinación de seguimiento con iglesia local y pastor", points: 100 }
+          ],
+          counter: {
+            id: "noches8",
+            label: isGM ? "Participación activa en las 8 noches (18–25 sep 2027 • 25 pts/noche)" : "Participación activa en las 8 noches (13–20 nov 2027 • 25 pts/noche)",
+            maxCount: 8,
+            pointsPerUnit: 25
+          }
+        }
+      ];
+    }
+
+    // Esquema para la Distinción Especial: Embajadores de Esperanza (Págs. 19-20)
+    function getEmbajadoresSchema(divKey) {
+      const isAv = divKey === "aventureros";
+      return [
+        {
+          id: "emb01",
+          num: "E1",
+          title: "Una Voz 27: Discípulos Creativos",
+          maxPoints: 600,
+          page: "Págs. 19–20",
+          summary: isAv
+            ? "Actividades creativas (dibujos, mensajes, videos) supervisadas y difundidas por padres y líderes."
+            : "Uso de dones creativos y medios digitales para compartir contenidos bíblicos breves y relevantes.",
+          type: "mixed",
+          subitems: [
+            { id: "capacitacionResp", label: "Participación en capacitaciones de evangelismo digital UMN y designación de responsable", points: 100 },
+            { id: "campSep", label: "Producción y difusión de contenido creativo para la campaña nacional de septiembre", points: 100 },
+            { id: "campNov", label: "Producción y difusión de contenido creativo para la campaña UMN de noviembre", points: 100 },
+            { id: "promoIndiv", label: "Promoción de la participación creativa individual de los miembros (con autorización paterna)", points: 50 },
+            { id: "infFinalDC", label: "Entrega del informe final con evidencias de retos y publicaciones", points: 50 }
+          ],
+          counter: {
+            id: "retos4",
+            label: "Cumplimiento de 4 retos creativos mensuales entre enero y noviembre (50 pts c/u)",
+            maxCount: 4,
+            pointsPerUnit: 50
+          }
+        },
+        {
+          id: "emb02",
+          num: "E2",
+          title: "Una Voz 27: Cortometraje evangelístico «All Things New – Jesus Forever»",
+          maxPoints: 600,
+          page: "Pág. 20",
+          summary: isAv
+            ? "Colaboración supervisada por familias y adultos en un proyecto dirigido por otro club o la iglesia local."
+            : "Desarrollar o colaborar en un cortometraje evangelístico; entrega límite al campo local el 18 de julio de 2027.",
+          type: "subitems",
+          subitems: [
+            { id: "guion", label: "Planeación y elaboración del guion con enfoque bíblico evangelístico", points: 100 },
+            { id: "produccion", label: "Producción del cortometraje con participación activa de los miembros del club", points: 250 },
+            { id: "entrega18Jul", label: "Presentación al Departamento de Ministerios Juveniles del campo (límite 18 jul 2027)", points: 100 },
+            { id: "difusionRedes", label: "Difusión coordinada en canales oficiales (presentaciones DIA: 18–23 ago 2027)", points: 100 },
+            { id: "informePermisos", label: "Informe con evidencias, derechos de música libre y permisos de imagen firmados", points: 50 }
+          ]
+        }
+      ];
+    }
+
+    /* =========================================================================
+       3. ESTADO DE LA APLICACIÓN Y SINCRONIZACIÓN FIREBASE FIRESTORE
+       ========================================================================= */
+    function createEmptyDivisionState() {
+      const months = {};
+      MONTHS_2027.forEach(m => { months[m.key] = 0; }); // 0 = pendiente/repetido (0 pts), 1 = a tiempo (40 pts), 2 = fuera de plazo (30 pts, 10 pen)
+      return {
+        months,
+        checks: {},      // { "req01.plataforma": true, ... }
+        counters: {},    // { "req05.encuentros8": 0, ... }
+        notes: {},       // { "req01": "Voto #24 junta enero...", ... }
+        links: {},       // { "req01": "https://drive.google.com/...", ... }
+        retosDetail: ["", "", "", ""], // Registro opcional de los 4 meses/retos creativos de Embajadores de Esperanza
+        extraPenalty: 0,
+        extraPenaltyNote: ""
+      };
+    }
+
+    let appState = {
+      aventureros: createEmptyDivisionState(),
+      conquistadores: createEmptyDivisionState(),
+      guias: createEmptyDivisionState()
+    };
+
+    // Variables de estado de navegación e interfaz
+    let activeTab = "general";
+    let expandedRows = {};
+    let expandedManualAll = false;
+
+    // Variables de sincronización en la nube
+    // OPCIONAL PARA GITHUB PAGES: Si deseas sincronización automática multi-dispositivo en GitHub Pages,
+    // pega aquí el objeto de configuración web de tu proyecto en la nube en lugar de null.
+    const EXTERNAL_CLOUD_CONFIG = null;
+    const LOCAL_STORAGE_KEY = "nissim_rod_mch2027_backup_v1";
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let saveDebounceTimer = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "nissim-rod-mch2027";
+
+    function setSyncIndicator(status, message) {
+      const dot = document.getElementById("syncDot");
+      const txt = document.getElementById("syncText");
+      if (!dot || !txt) return;
+      txt.textContent = message;
+      dot.className = "w-2.5 h-2.5 rounded-full ";
+      if (status === "online") dot.className += "bg-emerald-400";
+      else if (status === "saving") dot.className += "bg-amber-300 animate-ping";
+      else if (status === "local") dot.className += "bg-zinc-300";
+      else dot.className += "bg-red-400";
+    }
+
+    async function initCloudSync() {
+      try {
+        const hasEnvConfig = typeof __firebase_config !== "undefined" && !!__firebase_config;
+        if (!hasEnvConfig && !EXTERNAL_CLOUD_CONFIG) {
+          try {
+            const savedLocal = localStorage.getItem(LOCAL_STORAGE_KEY);
+            if (savedLocal) {
+              const parsedLocal = JSON.parse(savedLocal);
+              ["aventureros", "conquistadores", "guias"].forEach((div) => {
+                if (parsedLocal[div]) {
+                  appState[div] = {
+                    ...createEmptyDivisionState(),
+                    ...parsedLocal[div],
+                    months: { ...createEmptyDivisionState().months, ...(parsedLocal[div].months || {}) },
+                    checks: { ...(parsedLocal[div].checks || {}) },
+                    counters: { ...(parsedLocal[div].counters || {}) },
+                    notes: { ...(parsedLocal[div].notes || {}) },
+                    links: { ...(parsedLocal[div].links || {}) },
+                    retosDetail: Array.isArray(parsedLocal[div].retosDetail)
+                      ? [
+                          parsedLocal[div].retosDetail[0] || "",
+                          parsedLocal[div].retosDetail[1] || "",
+                          parsedLocal[div].retosDetail[2] || "",
+                          parsedLocal[div].retosDetail[3] || ""
+                        ]
+                      : ["", "", "", ""]
+                  };
+                }
+              });
+              renderAll();
+            }
+          } catch (storageErr) {
+            console.warn("Almacenamiento local no disponible:", storageErr);
+          }
+          setSyncIndicator("local", "GitHub / Local (Auto-guardado activo)");
+          document.getElementById("userSessionDisplay").textContent = "Guardado en navegador + botones .json";
+          return;
+        }
+
+        const firebaseConfig = hasEnvConfig ? JSON.parse(__firebase_config) : EXTERNAL_CLOUD_CONFIG;
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Regla 3: Autenticar primero antes de cualquier operación Firestore
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (user) {
+            document.getElementById("userSessionDisplay").textContent = user.uid;
+            subscribeToClubData();
+          }
+        });
+      } catch (err) {
+        console.error("Error iniciando sincronización:", err);
+        setSyncIndicator("local", "Modo sesión activa");
+        document.getElementById("userSessionDisplay").textContent = "Sesión local";
+      }
+    }
+
+    function subscribeToClubData() {
+      if (!currentUser || !db) return;
+      // Regla 1: Ruta pública estricta para colaboración entre directores del club
+      const clubDocRef = doc(db, "artifacts", appId, "public", "data", "nissim_rod_2027", "control_anual");
+
+      onSnapshot(
+        clubDocRef,
+        (snapshot) => {
+          if (snapshot.exists()) {
+            const remote = snapshot.data();
+            ["aventureros", "conquistadores", "guias"].forEach((div) => {
+              if (remote[div]) {
+                appState[div] = {
+                  ...createEmptyDivisionState(),
+                  ...remote[div],
+                  months: { ...createEmptyDivisionState().months, ...(remote[div].months || {}) },
+                  checks: { ...(remote[div].checks || {}) },
+                  counters: { ...(remote[div].counters || {}) },
+                  notes: { ...(remote[div].notes || {}) },
+                  links: { ...(remote[div].links || {}) },
+                  retosDetail: Array.isArray(remote[div].retosDetail)
+                    ? [
+                        remote[div].retosDetail[0] || "",
+                        remote[div].retosDetail[1] || "",
+                        remote[div].retosDetail[2] || "",
+                        remote[div].retosDetail[3] || ""
+                      ]
+                    : ["", "", "", ""]
+                };
+              }
+            });
+            renderAll();
+          }
+          setSyncIndicator("online", "Sincronizado en tiempo real");
+        },
+        (error) => {
+          console.error("Error en suscripción Firestore:", error);
+          setSyncIndicator("error", "Sin conexión a nube");
+        }
+      );
+    }
+
+    function persistStateToCloud() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+      } catch (storageErr) {
+        // Ignorar si el navegador restringe localStorage
+      }
+      if (!currentUser || !db) return;
+      setSyncIndicator("saving", "Guardando cambios...");
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(async () => {
+        try {
+          const clubDocRef = doc(db, "artifacts", appId, "public", "data", "nissim_rod_2027", "control_anual");
+          await setDoc(clubDocRef, {
+            aventureros: appState.aventureros,
+            conquistadores: appState.conquistadores,
+            guias: appState.guias,
+            updatedAt: Date.now(),
+            updatedBy: currentUser.uid
+          }, { merge: true });
+          setSyncIndicator("online", "Guardado para directores");
+        } catch (err) {
+          console.error("Error guardando cambios:", err);
+          setSyncIndicator("error", "Error al sincronizar");
+        }
+      }, 280);
+    }
+
+    /* =========================================================================
+       4. MOTOR DE CÁLCULO DE PUNTAJES, OBLIGATORIOS Y PENALIZACIONES
+       ========================================================================= */
+    function calculateRequirementScore(divKey, req) {
+      const st = appState[divKey];
+
+      if (req.type === "monthly") {
+        let pts = 0;
+        let lateCount = 0;
+        let submittedCount = 0;
+        MONTHS_2027.forEach((m) => {
+          const val = Number(st.months[m.key] || 0);
+          if (val === 1) { pts += 40; submittedCount++; }
+          else if (val === 2) { pts += 30; lateCount++; submittedCount++; }
+        });
+        return {
+          points: pts,
+          maxPoints: req.maxPoints,
+          isComplete: submittedCount === 12,
+          isPartial: submittedCount > 0 && submittedCount < 12,
+          latePenalties: lateCount * 10
+        };
+      }
+
+      if (req.type === "service") {
+        let pts = 0;
+        let checked = 0;
+        req.serviceItems.forEach((item) => {
+          if (st.checks[`${req.id}.${item.id}`]) {
+            pts += item.points;
+            checked++;
+          }
+        });
+        return {
+          points: pts,
+          maxPoints: req.maxPoints,
+          isComplete: checked === req.serviceItems.length,
+          isPartial: checked > 0 && checked < req.serviceItems.length
+        };
+      }
+
+      if (req.type === "support_only") {
+        const done = !!st.checks[`${req.id}.apoyoGM`];
+        return {
+          points: 0,
+          maxPoints: 0,
+          isComplete: done,
+          isPartial: false
+        };
+      }
+
+      // subitems o mixed
+      let pts = 0;
+      let totalParts = 0;
+      let doneParts = 0;
+
+      if (req.subitems) {
+        req.subitems.forEach((sub) => {
+          totalParts++;
+          if (st.checks[`${req.id}.${sub.id}`]) {
+            pts += sub.points;
+            doneParts++;
+          }
+        });
+      }
+
+      if (req.counter) {
+        totalParts++;
+        const countVal = Math.min(req.counter.maxCount, Math.max(0, Number(st.counters[`${req.id}.${req.counter.id}`] || 0)));
+        pts += countVal * req.counter.pointsPerUnit;
+        if (countVal === req.counter.maxCount) doneParts++;
+        else if (countVal > 0) doneParts += 0.5;
+      }
+
+      return {
+        points: pts,
+        maxPoints: req.maxPoints,
+        isComplete: pts === req.maxPoints && doneParts === totalParts,
+        isPartial: pts > 0 && pts < req.maxPoints
+      };
+    }
+
+    function calculateDivisionTotals(divKey) {
+      const meta = DIVISION_META[divKey];
+      const st = appState[divKey];
+      const schema = getRequirementsSchema(divKey);
+      const embSchema = getEmbajadoresSchema(divKey);
+
+      let grossPoints = 0;
+      let latePenalties = 0;
+      let mandatoryCompleted = 0;
+
+      const reqResults = {};
+      schema.forEach((req) => {
+        const res = calculateRequirementScore(divKey, req);
+        reqResults[req.id] = res;
+        grossPoints += res.points;
+        if (res.latePenalties) latePenalties += res.latePenalties;
+        if (res.isComplete) mandatoryCompleted++;
+      });
+
+      const extraPenalty = Math.max(0, Number(st.extraPenalty || 0));
+      // Nota importante: En informes tardíos, la fila Req 03 ya sumó 30 en lugar de 40 (es decir, ya descontó los 10 pts del máximo de 480).
+      // La penalización adicional manual se resta de los puntos netos.
+      const netPoints = Math.max(0, grossPoints - extraPenalty);
+      const totalDisplayedPenalties = latePenalties + extraPenalty;
+      const percentage = meta.maxPoints > 0 ? (netPoints / meta.maxPoints) * 100 : 0;
+      const camporeeDone = !!st.checks["req08.camporee"];
+      const honorReached = netPoints >= meta.min85 && mandatoryCompleted === meta.mandatoryTotal && camporeeDone;
+
+      let embPoints = 0;
+      let embCompleted = 0;
+      const embResults = {};
+      embSchema.forEach((emb) => {
+        const res = calculateRequirementScore(divKey, emb);
+        embResults[emb.id] = res;
+        embPoints += res.points;
+        if (res.isComplete) embCompleted++;
+      });
+
+      const min85Reached = netPoints >= meta.min85;
+      const allMandatoryReached = mandatoryCompleted === meta.mandatoryTotal;
+      const embPercentage = (embPoints / 1200) * 100;
+      const embDistinctionEarned = honorReached && embCompleted === 2 && embPoints === 1200;
+
+      return {
+        meta,
+        grossPoints,
+        netPoints,
+        latePenalties,
+        extraPenalty,
+        totalDisplayedPenalties,
+        percentage,
+        min85Reached,
+        allMandatoryReached,
+        mandatoryCompleted,
+        camporeeDone,
+        honorReached,
+        embPoints,
+        embPercentage,
+        embCompleted,
+        embDistinctionEarned,
+        reqResults,
+        embResults
+      };
+    }
+
+    /* =========================================================================
+       5. ACCIONES INTERACTIVAS DE USUARIO
+       ========================================================================= */
+    function showToast(msg) {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-semibold shadow-lg border border-white/15 transition-opacity duration-300";
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    window.switchTab = function(tabKey) {
+      activeTab = tabKey;
+      document.body.setAttribute("data-theme", tabKey);
+
+      const genView = document.getElementById("view-general");
+      const divView = document.getElementById("view-division");
+      const embView = document.getElementById("view-embajadores");
+
+      genView.classList.add("hidden");
+      divView.classList.add("hidden");
+      embView.classList.add("hidden");
+
+      if (tabKey === "general") {
+        genView.classList.remove("hidden");
+      } else if (tabKey === "embajadores") {
+        embView.classList.remove("hidden");
+      } else {
+        divView.classList.remove("hidden");
+      }
+
+      updateHeaderBranding();
+      renderAll();
+    };
+
+    function updateHeaderBranding() {
+      const logoImg = document.getElementById("activeHeaderLogo");
+      const secondaryNr = document.getElementById("secondaryNrBadge");
+      const titleEl = document.getElementById("headerTitle");
+      const subEl = document.getElementById("headerSubtitle");
+
+      if (activeTab === "general") {
+        logoImg.src = PROCESSED_LOGOS.general;
+        secondaryNr.classList.add("hidden");
+        secondaryNr.classList.remove("flex");
+        titleEl.textContent = "Club JA Nissim - Rod — Sección General";
+        subEl.textContent = "Requisitos Generales, Objetivo Mínimo 85%, Conexión Bíblica y Calendario 2027 (Págs. 1–20)";
+      } else if (activeTab === "embajadores") {
+        logoImg.src = PROCESSED_LOGOS.general;
+        secondaryNr.classList.add("hidden");
+        secondaryNr.classList.remove("flex");
+        titleEl.textContent = "Nissim - Rod — Embajadores de Esperanza";
+        subEl.textContent = "Distinción Especial Una Voz 27 • 1,200 pts por separado (Págs. 19–20 Manual Club de Honor 2027)";
+      } else {
+        const meta = DIVISION_META[activeTab];
+        logoImg.src = PROCESSED_LOGOS[activeTab];
+        secondaryNr.classList.remove("hidden");
+        secondaryNr.classList.add("flex");
+        titleEl.textContent = `Club Nissim - Rod — ${meta.name}`;
+        subEl.textContent = `Hoja de Control Club de Honor 2027 • Objetivo Mínimo 85%: ${meta.min85.toLocaleString()} de ${meta.maxPoints.toLocaleString()} pts`;
+      }
+
+      // Actualizar estilos activos de pestañas
+      ["general", "aventureros", "conquistadores", "guias", "embajadores"].forEach((t) => {
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (!btn) return;
+        if (t === activeTab) {
+          btn.className = "tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2.5 bg-white text-zinc-950 shadow-sm cursor-pointer";
+        } else {
+          const extraBorder = t === "embajadores" ? " border border-amber-400/40" : "";
+          btn.className = "tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-white/85 hover:bg-white/15 cursor-pointer" + extraBorder;
+        }
+      });
+    }
+
+    // Funciones que aceptan divKey explícito (para editar desde la pestaña Embajadores o desde la División activa)
+    window.toggleMasterRequirementForDiv = function(divKey, reqId, isEmbajador = false) {
+      const list = isEmbajador ? getEmbajadoresSchema(divKey) : getRequirementsSchema(divKey);
+      const req = list.find(r => r.id === reqId);
+      if (!req) return;
+
+      const currentRes = calculateRequirementScore(divKey, req);
+      const targetState = !currentRes.isComplete;
+      const st = appState[divKey];
+
+      if (req.type === "monthly") {
+        MONTHS_2027.forEach(m => { st.months[m.key] = targetState ? 1 : 0; });
+      } else if (req.type === "service") {
+        req.serviceItems.forEach(item => { st.checks[`${req.id}.${item.id}`] = targetState; });
+      } else if (req.type === "support_only") {
+        st.checks[`${req.id}.apoyoGM`] = targetState;
+      } else {
+        if (req.subitems) {
+          req.subitems.forEach(sub => { st.checks[`${req.id}.${sub.id}`] = targetState; });
+        }
+        if (req.counter) {
+          st.counters[`${req.id}.${req.counter.id}`] = targetState ? req.counter.maxCount : 0;
+        }
+      }
+
+      renderAll();
+      persistStateToCloud();
+    };
+
+    window.toggleMasterRequirement = function(reqId, isEmbajador = false) {
+      if (!DIVISION_META[activeTab]) return;
+      window.toggleMasterRequirementForDiv(activeTab, reqId, isEmbajador);
+    };
+
+    window.toggleSubItemForDiv = function(divKey, reqId, subId) {
+      const key = `${reqId}.${subId}`;
+      appState[divKey].checks[key] = !appState[divKey].checks[key];
+      renderAll();
+      persistStateToCloud();
+    };
+
+    window.toggleSubItem = function(reqId, subId) {
+      if (!DIVISION_META[activeTab]) return;
+      window.toggleSubItemForDiv(activeTab, reqId, subId);
+    };
+
+    window.updateCounterValueForDiv = function(divKey, reqId, counterId, maxCount, deltaOrExact, isExact = false) {
+      const key = `${reqId}.${counterId}`;
+      const curr = Number(appState[divKey].counters[key] || 0);
+      const next = isExact ? Number(deltaOrExact) : curr + Number(deltaOrExact);
+      appState[divKey].counters[key] = Math.min(maxCount, Math.max(0, next));
+      renderAll();
+      persistStateToCloud();
+    };
+
+    window.updateCounterValue = function(reqId, counterId, maxCount, deltaOrExact, isExact = false) {
+      if (!DIVISION_META[activeTab]) return;
+      window.updateCounterValueForDiv(activeTab, reqId, counterId, maxCount, deltaOrExact, isExact);
+    };
+
+    window.saveRetoDetailForDiv = function(divKey, idx, value) {
+      if (!Array.isArray(appState[divKey].retosDetail)) {
+        appState[divKey].retosDetail = ["", "", "", ""];
+      }
+      appState[divKey].retosDetail[idx] = value;
+      persistStateToCloud();
+      showToast("Detalle de reto creativo guardado");
+    };
+
+    // Ciclar mes en el panel rápido: 0 (Pendiente 0 pts) -> 1 (A tiempo 40 pts) -> 2 (Fuera de plazo 30 pts / -10 pen) -> 0
+    window.cycleMonthState = function(monthKey) {
+      if (!DIVISION_META[activeTab]) return;
+      const curr = Number(appState[activeTab].months[monthKey] || 0);
+      appState[activeTab].months[monthKey] = (curr + 1) % 3;
+      renderAll();
+      persistStateToCloud();
+    };
+
+    window.setMonthStateDirect = function(monthKey, stateVal) {
+      if (!DIVISION_META[activeTab]) return;
+      appState[activeTab].months[monthKey] = Number(stateVal);
+      renderAll();
+      persistStateToCloud();
+    };
+
+    window.saveRequirementNoteForDiv = function(divKey, reqId, value) {
+      appState[divKey].notes[reqId] = value;
+      persistStateToCloud();
+      showToast("Observación guardada");
+    };
+
+    window.saveRequirementNote = function(reqId, value) {
+      if (!DIVISION_META[activeTab]) return;
+      window.saveRequirementNoteForDiv(activeTab, reqId, value);
+    };
+
+    window.saveRequirementLinkForDiv = function(divKey, reqId, value) {
+      appState[divKey].links[reqId] = value.trim();
+      renderAll();
+      persistStateToCloud();
+      showToast("Enlace de evidencia actualizado");
+    };
+
+    window.saveRequirementLink = function(reqId, value) {
+      if (!DIVISION_META[activeTab]) return;
+      window.saveRequirementLinkForDiv(activeTab, reqId, value);
+    };
+
+    window.updateExtraPenalty = function(val) {
+      if (!DIVISION_META[activeTab]) return;
+      appState[activeTab].extraPenalty = Math.max(0, Number(val || 0));
+      renderAll();
+      persistStateToCloud();
+    };
+
+    window.updateExtraPenaltyNote = function(val) {
+      if (!DIVISION_META[activeTab]) return;
+      appState[activeTab].extraPenaltyNote = val;
+      persistStateToCloud();
+    };
+
+    window.toggleExpandRow = function(rowKey) {
+      expandedRows[rowKey] = !expandedRows[rowKey];
+      renderDivisionView();
+    };
+
+    // Modal de confirmación sin usar confirm()
+    window.promptResetDivision = function() {
+      if (!DIVISION_META[activeTab]) return;
+      const meta = DIVISION_META[activeTab];
+      const modal = document.getElementById("confirmModal");
+      document.getElementById("modalTitle").textContent = `Reiniciar ${meta.name}`;
+      document.getElementById("modalMessage").textContent = `¿Deseas poner en cero todas las casillas, informes mensuales y puntajes de la división ${meta.name}? Los cambios se sincronizarán para todos los directores.`;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      document.getElementById("modalCancelBtn").onclick = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+      document.getElementById("modalConfirmBtn").onclick = () => {
+        appState[activeTab] = createEmptyDivisionState();
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        renderAll();
+        persistStateToCloud();
+        showToast(`División ${meta.name} reiniciada`);
+      };
+    };
+
+    /* =========================================================================
+       6. RENDERIZADO DE VISTAS (GENERAL EN B&N + DIVISIONES CON COLOR)
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      let accreditedEmbCount = 0;
+      // Actualizar píldoras de porcentaje en las pestañas superiores
+      ["aventureros", "conquistadores", "guias"].forEach((divKey) => {
+        const totals = calculateDivisionTotals(divKey);
+        const badge = document.getElementById(`tabScore-${divKey}`);
+        if (badge) badge.textContent = `${totals.percentage.toFixed(1)}%`;
+        if (totals.embDistinctionEarned) accreditedEmbCount++;
+      });
+
+      const embTabBadge = document.getElementById("tabScore-embajadores");
+      if (embTabBadge) embTabBadge.textContent = `${accreditedEmbCount}/3`;
+
+      if (activeTab === "general") {
+        renderConsolidatedCards();
+        renderGeneralManualAccordion();
+        renderCalendar2027();
+      } else if (activeTab === "embajadores") {
+        renderEmbajadoresDedicatedView();
+      } else {
+        renderDivisionView();
+      }
+    }
+
+    // 6.1 Renderizar Tarjetas Consolidadas en Blanco y Negro (Pestaña General con marcador 85% y Embajadores)
+    function renderConsolidatedCards() {
+      const container = document.getElementById("consolidatedCardsGrid");
+      const divs = ["aventureros", "conquistadores", "guias"];
+
+      container.innerHTML = divs.map((divKey) => {
+        const t = calculateDivisionTotals(divKey);
+        const barPct = Math.min(100, t.percentage).toFixed(1);
+        const exactPct = t.percentage.toFixed(1);
+        const diff85 = t.netPoints - t.meta.min85;
+        const deltaText = diff85 >= 0
+          ? `✓ Meta 85% superada (+${diff85.toLocaleString()} pts)`
+          : `Faltan ${Math.abs(diff85).toLocaleString()} pts para el 85%`;
+
+        const embBarPct = Math.min(100, t.embPercentage).toFixed(1);
+
+        return `
+          <div class="rounded-2xl border-2 border-zinc-900 bg-zinc-50 p-5 flex flex-col justify-between hover:bg-white transition">
+            <div>
+              <div class="flex items-center justify-between gap-3 pb-3 border-b border-zinc-300">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-white border border-zinc-300 p-1 flex items-center justify-center shrink-0">
+                    <img src="${PROCESSED_LOGOS[divKey]}" alt="${t.meta.name}" class="max-w-full max-h-full object-contain" />
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-black text-zinc-950">${t.meta.name}</h3>
+                    <div class="text-xs font-bold text-zinc-600">Objetivo 85%: ${t.meta.min85.toLocaleString()} / ${t.meta.maxPoints.toLocaleString()} pts</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="px-2.5 py-1 rounded-lg text-sm font-black ${t.min85Reached ? 'bg-zinc-950 text-white' : 'bg-zinc-200 text-zinc-900'}">
+                    ${exactPct}%
+                  </span>
+                  <div class="text-[10px] font-bold text-zinc-500 mt-0.5">Mín. 85.0%</div>
+                </div>
+              </div>
+
+              <!-- Barra de progreso Club de Honor con marcador fijo y etiquetado al 85% -->
+              <div class="mt-4">
+                <div class="flex justify-between text-xs font-bold text-zinc-800 mb-1.5">
+                  <span>Puntaje Club de Honor</span>
+                  <span>${t.netPoints.toLocaleString()} / ${t.meta.maxPoints.toLocaleString()} pts</span>
+                </div>
+                <div class="relative h-4 bg-zinc-200 rounded-full overflow-visible border border-zinc-400 mt-3 mb-2">
+                  <div class="h-full w-full rounded-full overflow-hidden">
+                    <div class="h-full bg-zinc-950 transition-all duration-300" style="width: ${barPct}%"></div>
+                  </div>
+                  <div class="absolute -top-1.5 -bottom-1.5 w-0.5 bg-zinc-950 z-10" style="left: 85%">
+                    <span class="absolute -top-4 -translate-x-1/2 text-[9px] font-black bg-zinc-900 text-white px-1.5 py-0.2 rounded">85%</span>
+                  </div>
+                </div>
+                <div class="text-xs font-extrabold ${diff85 >= 0 ? 'text-zinc-950' : 'text-zinc-700'}">
+                  ${deltaText}
+                </div>
+              </div>
+
+              <!-- Condiciones Club de Honor -->
+              <div class="grid grid-cols-2 gap-2 mt-3.5 text-xs">
+                <div class="p-2.5 rounded-xl bg-white border border-zinc-300">
+                  <div class="text-zinc-500 font-semibold">Obligatorios (01–13)</div>
+                  <div class="font-black text-zinc-950 text-sm mt-0.5">${t.mandatoryCompleted} / ${t.meta.mandatoryTotal}</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-zinc-300">
+                  <div class="text-zinc-500 font-semibold">Camporee / Pen.</div>
+                  <div class="font-black text-zinc-950 text-xs mt-1">${t.camporeeDone ? '✓ Camporee' : '• Sin Camporee'} | -${t.totalDisplayedPenalties}</div>
+                </div>
+              </div>
+
+              <!-- Progreso separado Embajadores de Esperanza -->
+              <div class="mt-3.5 p-3 rounded-xl bg-white border-2 border-zinc-900">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-black text-zinc-950">★ Embajadores de Esperanza</span>
+                  <span class="font-black text-zinc-900">${t.embPoints.toLocaleString()} / 1,200 pts</span>
+                </div>
+                <div class="w-full h-2 bg-zinc-200 rounded-full overflow-hidden mt-1.5">
+                  <div class="h-full bg-zinc-800" style="width: ${embBarPct}%"></div>
+                </div>
+                <div class="flex justify-between items-center text-[11px] text-zinc-600 mt-1">
+                  <span>${t.embPercentage.toFixed(0)}% (Puntaje separado)</span>
+                  <span class="font-bold text-zinc-900">${t.embDistinctionEarned ? '★ Acreditada' : t.honorReached ? 'Elegible' : 'Req. Club Honor'}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mt-4">
+              <button onclick="switchTab('${divKey}')" class="py-2.5 px-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer">
+                Hoja ${t.meta.name} →
+              </button>
+              <button onclick="switchTab('embajadores')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 border-2 border-zinc-900 text-xs font-extrabold uppercase tracking-wider transition cursor-pointer">
+                ★ Embajadores
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 6.2 Renderizar Acordeón del Manual Interactivo (Requisitos 01-13 + Embajadores) en B&N
+    window.toggleAllManualItems = function() {
+      expandedManualAll = !expandedManualAll;
+      renderGeneralManualAccordion();
+    };
+
+    window.renderGeneralManualAccordion = function() {
+      const container = document.getElementById("manualAccordionContainer");
+      const query = (document.getElementById("manualSearchInput")?.value || "").toLowerCase().trim();
+
+      // Usamos conquistadores como referencia base de los 13 requisitos y añadimos notas de los 3 niveles
+      const baseReqs = getRequirementsSchema("conquistadores");
+      const embReqs = getEmbajadoresSchema("conquistadores");
+      const allItems = [
+        ...baseReqs.map(r => ({ ...r, tag: "Prioritario y Obligatorio" })),
+        ...embReqs.map(e => ({ ...e, tag: "Distinción Especial (Puntaje Separado)" }))
+      ];
+
+      const filtered = allItems.filter(item =>
+        !query ||
+        item.title.toLowerCase().includes(query) ||
+        item.num.toLowerCase().includes(query) ||
+        item.summary.toLowerCase().includes(query) ||
+        item.detail.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-sm text-zinc-600 border border-zinc-300 rounded-xl">No se encontraron requisitos que coincidan con "${escapeHtml(query)}".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => {
+        const ptsText = item.id === "req12"
+          ? "600 pts (Avent./Conquis.) | Apoyo 0 pts (Guías M.)"
+          : `${item.maxPoints.toLocaleString()} puntos`;
+
+        const breakdownList = [];
+        if (item.type === "monthly") {
+          breakdownList.push("12 informes mensuales enviados los primeros 5 días del mes siguiente × 40 pts = 480 pts (-10 pts si se envía fuera de plazo; 0 pts si repite información).");
+        }
+        if (item.subitems) {
+          item.subitems.forEach(s => breakdownList.push(`${s.label}: <strong>${s.points} pts</strong>`));
+        }
+        if (item.counter) {
+          breakdownList.push(`${item.counter.label}: <strong>${item.counter.maxCount * item.counter.pointsPerUnit} pts</strong>`);
+        }
+        if (item.serviceItems) {
+          breakdownList.push("4 acciones «Sábado en tu comunidad» (1er sábado trimestral, 125 pts c/u): <strong>500 pts</strong>");
+          breakdownList.push("4 fechas oficiales (DMJ, Día del Aventurero/Conquistador o acompañamiento GM, Op. Bálsamo, Op. Emanuel, 125 pts c/u): <strong>500 pts</strong>");
+          breakdownList.push("Resumen de impacto y seguimiento antes del 30 de octubre: <strong>200 pts</strong>");
+        }
+
+        return `
+          <details ${expandedManualAll || query ? "open" : ""} class="group rounded-xl border-2 border-zinc-900 bg-zinc-50 open:bg-white transition">
+            <summary class="cursor-pointer list-none px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 select-none">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-lg bg-zinc-950 text-white font-black text-xs flex items-center justify-center shrink-0">${item.num}</span>
+                <div>
+                  <div class="font-extrabold text-sm sm:text-base text-zinc-950">${item.title}</div>
+                  <div class="text-xs text-zinc-600">${item.summary}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-zinc-200 text-zinc-900">${item.page}</span>
+                <span class="text-xs font-black px-3 py-1 rounded-md bg-zinc-950 text-white">${ptsText}</span>
+              </div>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-zinc-200 text-xs sm:text-sm text-zinc-800 space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-900 text-white">${item.tag}</span>
+              </div>
+              <p class="leading-relaxed text-zinc-700">${item.detail}</p>
+              <div class="bg-zinc-100 border border-zinc-300 rounded-xl p-3">
+                <div class="font-black text-xs uppercase text-zinc-900 mb-1.5">Desglose Oficial de Puntos:</div>
+                <ul class="list-disc pl-5 space-y-1 text-xs text-zinc-800">
+                  ${breakdownList.map(li => `<li>${li}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </details>
+        `;
+      }).join("");
+    };
+
+    // 6.3 Renderizar Calendario 2027 (Pág. 6)
+    function renderCalendar2027() {
+      const grid = document.getElementById("calendar2027Grid");
+      grid.innerHTML = MONTHS_2027.map((m, idx) => `
+        <div class="rounded-xl border-2 border-zinc-900 bg-zinc-50 p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-zinc-300 pb-1.5 mb-2">
+              <span class="font-black text-sm text-zinc-950 uppercase">${String(idx + 1).padStart(2, "0")}. ${m.name}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-900 text-white">Informe: ${m.limit}</span>
+            </div>
+            <p class="text-xs text-zinc-700 leading-relaxed">${m.plan}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 6.4 Renderizar Vista Completa de una División (Aventureros / Conquistadores / Guías Mayores)
+    function renderDivisionView() {
+      if (!DIVISION_META[activeTab]) return;
+      const divKey = activeTab;
+      const st = appState[divKey];
+      const t = calculateDivisionTotals(divKey);
+      const schema = getRequirementsSchema(divKey);
+      const embSchema = getEmbajadoresSchema(divKey);
+
+      const diff85 = t.netPoints - t.meta.min85;
+      const rem = Math.max(0, t.meta.min85 - t.netPoints);
+
+      // 0. Banner Principal de Porcentaje y Meta Mínima del 85%
+      document.getElementById("divHeroGoalTitle").textContent = `${t.meta.name} — Objetivo Mínimo Obligatorio 85% (${t.meta.min85.toLocaleString()} pts)`;
+      document.getElementById("divBigPercent").textContent = `${t.percentage.toFixed(1)}%`;
+      document.getElementById("divBigMinPtsLabel").textContent = `Meta 85%: ${t.meta.min85.toLocaleString()} de ${t.meta.maxPoints.toLocaleString()} pts`;
+      document.getElementById("divMain85BarFill").style.width = `${Math.min(100, t.percentage)}%`;
+      document.getElementById("div85MarkerTag").textContent = `▼ Meta mínima 85%: ${t.meta.min85.toLocaleString()} pts`;
+      document.getElementById("divMidScaleLabel").textContent = `50% (${Math.round(t.meta.maxPoints * 0.5).toLocaleString()} pts)`;
+      document.getElementById("divMaxScaleLabel").textContent = `100% (${t.meta.maxPoints.toLocaleString()} pts)`;
+
+      const bigDeltaEl = document.getElementById("divBigDelta85");
+      if (diff85 >= 0) {
+        bigDeltaEl.textContent = `¡Meta 85% superada por +${diff85.toLocaleString()} pts!`;
+        bigDeltaEl.className = "text-sm sm:text-base font-black text-emerald-700";
+      } else {
+        bigDeltaEl.textContent = `Faltan ${rem.toLocaleString()} pts para el 85%`;
+        bigDeltaEl.className = "text-sm sm:text-base font-black theme-text-primary";
+      }
+
+      const globalHonorBadge = document.getElementById("divHonorGlobalBadge");
+      if (t.honorReached) {
+        globalHonorBadge.textContent = "✓ ELEGIBLE A CLUB DE HONOR 2027 (3/3 condiciones cumplidas)";
+        globalHonorBadge.className = "text-xs font-black px-3 py-0.5 rounded-full bg-emerald-600 text-white";
+      } else {
+        const metCount = (t.min85Reached ? 1 : 0) + (t.allMandatoryReached ? 1 : 0) + (t.camporeeDone ? 1 : 0);
+        globalHonorBadge.textContent = `En ruta a Club de Honor (${metCount}/3 condiciones cumplidas)`;
+        globalHonorBadge.className = "text-xs font-extrabold px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300";
+      }
+
+      // Validador de las 3 condiciones oficiales
+      const setCondUI = (cardId, iconId, textId, ok, textStr) => {
+        const cEl = document.getElementById(cardId);
+        const iEl = document.getElementById(iconId);
+        const tEl = document.getElementById(textId);
+        cEl.className = ok
+          ? "p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 flex items-center gap-3"
+          : "p-3 rounded-xl border border-zinc-300 bg-zinc-50 flex items-center gap-3";
+        iEl.className = ok
+          ? "w-7 h-7 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0"
+          : "w-7 h-7 rounded-full bg-zinc-200 text-zinc-700 font-black text-xs flex items-center justify-center shrink-0";
+        iEl.textContent = ok ? "✓" : iEl.dataset.num || "•";
+        tEl.textContent = textStr;
+      };
+      document.getElementById("condIcon85").dataset.num = "1";
+      document.getElementById("condIconReq").dataset.num = "2";
+      document.getElementById("condIconCamp").dataset.num = "3";
+
+      setCondUI(
+        "condCard85", "condIcon85", "condText85",
+        t.min85Reached,
+        t.min85Reached
+          ? `Cumplido: ${t.percentage.toFixed(1)}% (${t.netPoints.toLocaleString()} pts ≥ ${t.meta.min85.toLocaleString()})`
+          : `Actual: ${t.percentage.toFixed(1)}% — Faltan ${rem.toLocaleString()} pts para ${t.meta.min85.toLocaleString()}`
+      );
+      setCondUI(
+        "condCardReq", "condIconReq", "condTextReq",
+        t.allMandatoryReached,
+        `${t.mandatoryCompleted} de ${t.meta.mandatoryTotal} requisitos prioritarios completos`
+      );
+      setCondUI(
+        "condCardCamp", "condIconCamp", "condTextCamp",
+        t.camporeeDone,
+        t.camporeeDone ? "Participación en Camporee acreditada" : "Pendiente marcar Camporee en Req. 08"
+      );
+
+      // 1. Resumen Superior (5 tarjetas)
+      document.getElementById("divTotalPoints").textContent = t.netPoints.toLocaleString();
+      document.getElementById("divMaxPoints").textContent = `/ ${t.meta.maxPoints.toLocaleString()}`;
+      document.getElementById("divProgressBar").style.width = `${Math.min(100, t.percentage)}%`;
+      document.getElementById("divPercentText").textContent = `${t.percentage.toFixed(1)}% / 85.0% mínimo requerido`;
+      document.getElementById("divTargetPoints").textContent = `${t.meta.min85.toLocaleString()} pts`;
+
+      const remBadge = document.getElementById("divRemainingBadge");
+      if (t.honorReached) {
+        remBadge.textContent = `¡Club de Honor! (+${diff85.toLocaleString()} pts sobre 85%)`;
+        remBadge.className = "inline-block mt-2 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-600 text-white";
+      } else if (diff85 >= 0) {
+        remBadge.textContent = `85% superado (+${diff85.toLocaleString()} pts) • Revisar oblig.`;
+        remBadge.className = "inline-block mt-2 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900";
+      } else {
+        remBadge.textContent = `Faltan ${rem.toLocaleString()} pts para el 85%`;
+        remBadge.className = "inline-block mt-2 px-2.5 py-1 rounded-lg text-xs font-bold theme-soft";
+      }
+
+      document.getElementById("divMandatoryCount").textContent = `${t.mandatoryCompleted} / ${t.meta.mandatoryTotal}`;
+      const campEl = document.getElementById("divCamporeeStatus");
+      campEl.innerHTML = t.camporeeDone
+        ? `<span class="text-emerald-700 font-bold">✓ Camporee local acreditado</span>`
+        : `<span class="text-amber-700 font-semibold">• Camporee local: Pendiente</span>`;
+
+      document.getElementById("divPenaltiesPoints").textContent = `${t.totalDisplayedPenalties} pts`;
+      document.getElementById("divEmbajadoresPoints").textContent = t.embPoints.toLocaleString();
+      document.getElementById("divEmbajadoresMiniPct").textContent = `${t.embPercentage.toFixed(1)}% • ${t.embDistinctionEarned ? '★ Acreditada' : 'Puntaje separado'}`;
+      document.getElementById("divTableTitle").textContent = `Hoja de Control Anual — ${t.meta.name} (Requisitos 01 al 13)`;
+
+      // Estado Distinción Embajadores en la tarjeta inferior y lateral
+      const embBadge = document.getElementById("embajadoresEligibilityBadge");
+      if (t.embDistinctionEarned) {
+        embBadge.textContent = "★ ¡Distinción Embajadores de Esperanza Acreditada!";
+        embBadge.className = "text-xs font-extrabold px-3 py-1.5 rounded-full bg-emerald-500 text-white";
+      } else if (t.honorReached) {
+        embBadge.textContent = `Prerrequisito OK • Avance especial: ${t.embPoints.toLocaleString()} / 1,200 pts`;
+        embBadge.className = "text-xs font-bold px-3 py-1.5 rounded-full bg-amber-400/25 text-amber-100 border border-amber-300/40";
+      } else {
+        embBadge.textContent = `Avance: ${t.embPoints.toLocaleString()}/1,200 pts • Falta prerrequisito Club de Honor`;
+        embBadge.className = "text-xs font-bold px-3 py-1.5 rounded-full bg-black/35 text-white border border-white/15";
+      }
+
+      // 2. Tabla Principal Requisitos 01-13
+      const reqContainer = document.getElementById("divisionRequirementsList");
+      reqContainer.innerHTML = schema.map((req) => renderRequirementRowHTML(divKey, req, t.reqResults[req.id], false)).join("");
+
+      // 3. Bloque Embajadores de Esperanza en la división
+      const embContainer = document.getElementById("embajadoresList");
+      embContainer.innerHTML = embSchema.map((emb) => renderRequirementRowHTML(divKey, emb, t.embResults[emb.id], true)).join("");
+
+      // 4. Panel Lateral Rápido: Balance Final vs Meta 85%
+      document.getElementById("sidePercentPill").textContent = `${t.percentage.toFixed(1)}% / 85%`;
+      document.getElementById("summaryGrossPoints").textContent = `${t.grossPoints.toLocaleString()} pts`;
+      document.getElementById("summaryLatePenalty").textContent = t.latePenalties > 0 ? `-${t.latePenalties} pts (en Req. 03)` : "0 pts";
+      document.getElementById("extraPenaltyInput").value = t.extraPenalty;
+      document.getElementById("extraPenaltyNote").value = st.extraPenaltyNote || "";
+      document.getElementById("summaryNetPoints").textContent = `${t.netPoints.toLocaleString()} pts`;
+      document.getElementById("sideTarget85Pts").textContent = `${t.meta.min85.toLocaleString()} pts`;
+      const sideDelta = document.getElementById("sideDelta85Text");
+      sideDelta.textContent = diff85 >= 0 ? `✓ Superado (+${diff85.toLocaleString()} pts)` : `Faltan ${rem.toLocaleString()} pts`;
+      sideDelta.className = diff85 >= 0 ? "text-emerald-700 font-black" : "theme-text-primary font-black";
+
+      // 5. Panel Lateral Rápido: Informes Mensuales
+      const res03 = t.reqResults["req03"];
+      document.getElementById("quickMonthlyScore").textContent = `${res03.points} / 480`;
+      const mGrid = document.getElementById("monthlyQuickGrid");
+      mGrid.innerHTML = MONTHS_2027.map((m) => {
+        const val = Number(st.months[m.key] || 0);
+        let btnStyle = "bg-zinc-50 border-zinc-300 text-zinc-700 hover:bg-zinc-100";
+        let icon = "⬜";
+        let ptsTxt = "0 pts";
+        if (val === 1) {
+          btnStyle = "theme-soft theme-border-strong font-bold";
+          icon = "✅";
+          ptsTxt = "40 pts";
+        } else if (val === 2) {
+          btnStyle = "bg-amber-50 border-amber-500 text-amber-900 font-bold";
+          icon = "⚠️";
+          ptsTxt = "30 pts (-10)";
+        }
+        return `
+          <button onclick="cycleMonthState('${m.key}')" class="px-2.5 py-2 rounded-xl border text-left transition flex items-center justify-between gap-1 cursor-pointer ${btnStyle}" title="Entrega: ${m.limit}">
+            <span class="text-xs truncate">${icon} ${m.name}</span>
+            <span class="text-[10px] font-extrabold shrink-0">${ptsTxt}</span>
+          </button>
+        `;
+      }).join("");
+
+      // 6. Panel Lateral Rápido: Servicio a la Comunidad (Manos que ayudan)
+      const req11 = schema.find(r => r.id === "req11");
+      const res11 = t.reqResults["req11"];
+      document.getElementById("quickServiceScore").textContent = `${res11.points.toLocaleString()} / 1,200`;
+      const sList = document.getElementById("serviceQuickList");
+      sList.innerHTML = req11.serviceItems.map((item) => {
+        const checked = !!st.checks[`req11.${item.id}`];
+        return `
+          <label class="flex items-center justify-between gap-2.5 p-2 rounded-xl border ${checked ? 'theme-soft theme-border-strong' : 'bg-zinc-50 border-zinc-200'} cursor-pointer transition">
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" class="sheet-checkbox shrink-0" ${checked ? "checked" : ""} onchange="toggleSubItem('req11', '${item.id}')" />
+              <span class="text-xs font-semibold leading-snug">${item.label}</span>
+            </div>
+            <span class="text-xs font-black shrink-0">${checked ? item.points : 0}</span>
+          </label>
+        `;
+      }).join("");
+
+      // 7. Panel Lateral Rápido: Resumen Embajadores de Esperanza
+      document.getElementById("sideEmbScorePill").textContent = `${t.embPoints.toLocaleString()} / 1,200`;
+      document.getElementById("sideEmb1Pts").textContent = `${t.embResults["emb01"].points} / 600 pts`;
+      document.getElementById("sideEmb2Pts").textContent = `${t.embResults["emb02"].points} / 600 pts`;
+      document.getElementById("sideEmbBar").style.width = `${Math.min(100, t.embPercentage)}%`;
+      const prereqBox = document.getElementById("sideEmbPrereqBox");
+      if (t.embDistinctionEarned) {
+        prereqBox.textContent = "★ ¡Distinción Especial Embajadores de Esperanza Acreditada!";
+        prereqBox.className = "p-2.5 rounded-xl border border-emerald-500 bg-emerald-50 font-black text-emerald-900";
+      } else if (t.honorReached) {
+        prereqBox.textContent = "✓ Prerrequisito Club de Honor cumplido. Completa E1 y E2.";
+        prereqBox.className = "p-2.5 rounded-xl border border-emerald-400 bg-white font-bold text-emerald-800";
+      } else {
+        prereqBox.textContent = `Prerrequisito Club de Honor pendiente (${t.percentage.toFixed(1)}% / 85% mín.)`;
+        prereqBox.className = "p-2.5 rounded-xl border border-amber-300 bg-white font-semibold text-zinc-800";
+      }
+    }
+
+    // 6.5 Renderizar Pestaña Dedicada "Embajadores de Esperanza" (Págs. 19-20) para las 3 divisiones
+    function renderEmbajadoresDedicatedView() {
+      const overviewContainer = document.getElementById("embajadoresOverviewCards");
+      const workspacesContainer = document.getElementById("embajadoresDetailedWorkspaces");
+
+      const divStyles = {
+        aventureros: {
+          headerBg: "bg-[#1e3a8a]",
+          softBg: "bg-[#eff6ff]",
+          borderCol: "border-[#1d4ed8]",
+          accentText: "text-[#1e3a8a]",
+          barFill: "bg-[#2563eb]",
+          pillBg: "bg-[#1d4ed8] text-white"
+        },
+        conquistadores: {
+          headerBg: "bg-[#c2410c]",
+          softBg: "bg-[#fffbeb]",
+          borderCol: "border-[#ea580c]",
+          accentText: "text-[#9a3412]",
+          barFill: "bg-[#f59e0b]",
+          pillBg: "bg-[#ea580c] text-white"
+        },
+        guias: {
+          headerBg: "bg-[#3f4d22]",
+          softBg: "bg-[#f4f7ee]",
+          borderCol: "border-[#4d5d2b]",
+          accentText: "text-[#3f4d22]",
+          barFill: "bg-[#6b8e23]",
+          pillBg: "bg-[#4d5d2b] text-white"
+        }
+      };
+
+      const divs = ["aventureros", "conquistadores", "guias"];
+
+      // Tarjetas superiores comparativas
+      overviewContainer.innerHTML = divs.map((divKey) => {
+        const t = calculateDivisionTotals(divKey);
+        const s = divStyles[divKey];
+        const rem85 = Math.max(0, t.meta.min85 - t.netPoints);
+
+        let finalStatusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-zinc-200 text-zinc-800">Pendiente</span>`;
+        if (t.embDistinctionEarned) {
+          finalStatusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-600 text-white">★ ¡Distinción Acreditada!</span>`;
+        } else if (t.embPoints > 0) {
+          finalStatusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-400 text-zinc-950">En progreso (${t.embPercentage.toFixed(0)}%)</span>`;
+        }
+
+        return `
+          <div class="rounded-2xl border-2 ${s.borderCol} bg-white overflow-hidden shadow-sm flex flex-col justify-between">
+            <div class="${s.headerBg} text-white px-5 py-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-xs">
+                  <img src="${PROCESSED_LOGOS[divKey]}" alt="${t.meta.name}" class="max-w-full max-h-full object-contain" />
+                </div>
+                <div>
+                  <h3 class="text-lg font-black">${t.meta.name}</h3>
+                  <div class="text-xs text-white/85">Club Nissim - Rod</div>
+                </div>
+              </div>
+              ${finalStatusBadge}
+            </div>
+
+            <div class="p-5 space-y-4">
+              <!-- Estado del Prerrequisito Club de Honor (85%) -->
+              <div class="p-3 rounded-xl ${s.softBg} border ${s.borderCol}">
+                <div class="flex items-center justify-between text-xs font-black ${s.accentText}">
+                  <span>Prerrequisito Club de Honor (≥85%)</span>
+                  <span>${t.honorReached ? '✓ CUMPLIDO' : `${t.percentage.toFixed(1)}% / 85%`}</span>
+                </div>
+                <div class="text-[11px] text-zinc-700 mt-1">
+                  ${t.honorReached
+                    ? `Puntaje: ${t.netPoints.toLocaleString()} pts, 13/13 obligatorios y Camporee listos.`
+                    : `Faltan: ${rem85 > 0 ? `${rem85.toLocaleString()} pts para 85%` : ''} ${!t.allMandatoryReached ? `• ${13 - t.mandatoryCompleted} req. oblig.` : ''} ${!t.camporeeDone ? '• Camporee' : ''}`}
+                </div>
+              </div>
+
+              <!-- Barra sobre 1,200 pts -->
+              <div>
+                <div class="flex justify-between items-baseline mb-1.5">
+                  <span class="text-xs font-extrabold uppercase text-zinc-600">Puntaje Embajadores</span>
+                  <span class="text-xl font-black ${s.accentText}">${t.embPoints.toLocaleString()} <span class="text-xs font-bold text-zinc-500">/ 1,200 pts (${t.embPercentage.toFixed(1)}%)</span></span>
+                </div>
+                <div class="w-full h-3 bg-zinc-200 rounded-full overflow-hidden">
+                  <div class="h-full ${s.barFill} transition-all duration-300" style="width: ${Math.min(100, t.embPercentage)}%"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+                  <div class="p-2 rounded-lg bg-zinc-50 border border-zinc-200">
+                    <div class="text-zinc-500 font-semibold">1. Discípulos Creativos</div>
+                    <div class="font-black text-zinc-900 mt-0.5">${t.embResults["emb01"].points} / 600 pts</div>
+                  </div>
+                  <div class="p-2 rounded-lg bg-zinc-50 border border-zinc-200">
+                    <div class="text-zinc-500 font-semibold">2. Cortometraje (18 jul)</div>
+                    <div class="font-black text-zinc-900 mt-0.5">${t.embResults["emb02"].points} / 600 pts</div>
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="document.getElementById('embWorkspace-${divKey}').scrollIntoView({behavior:'smooth'})" class="w-full py-2.5 px-4 rounded-xl ${s.pillBg} text-xs font-extrabold uppercase tracking-wider hover:opacity-95 transition cursor-pointer">
+                Gestionar Requisitos de ${t.meta.name} ↓
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Espacios de trabajo detallados e interactivos para las 3 divisiones
+      workspacesContainer.innerHTML = divs.map((divKey) => {
+        const t = calculateDivisionTotals(divKey);
+        const st = appState[divKey];
+        const s = divStyles[divKey];
+        const embSchema = getEmbajadoresSchema(divKey);
+        const e1 = embSchema[0];
+        const e2 = embSchema[1];
+        const r1 = t.embResults["emb01"];
+        const r2 = t.embResults["emb02"];
+        const retosCount = Number(st.counters["emb01.retos4"] || 0);
+        const retosArr = Array.isArray(st.retosDetail) ? st.retosDetail : ["", "", "", ""];
+
+        return `
+          <div id="embWorkspace-${divKey}" class="rounded-2xl border-2 ${s.borderCol} bg-white overflow-hidden shadow-sm">
+            <!-- Cabecera de división -->
+            <div class="${s.headerBg} text-white px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
+                  <img src="${PROCESSED_LOGOS[divKey]}" alt="${t.meta.name}" class="max-w-full max-h-full object-contain" />
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-widest font-bold text-white/80">Control Sincronizado • Distinción Especial</div>
+                  <h3 class="text-xl font-black">${t.meta.name} — Embajadores de Esperanza (${t.embPoints.toLocaleString()} / 1,200 pts)</h3>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button onclick="switchTab('${divKey}')" class="no-print px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition cursor-pointer">
+                  Ver Hoja 01–13 (${t.percentage.toFixed(1)}%) →
+                </button>
+              </div>
+            </div>
+
+            <!-- Dos columnas para E1 (Discípulos Creativos) y E2 (Cortometraje) -->
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6 ${s.softBg}">
+
+              <!-- REQUISITO ADICIONAL 1: DISCÍPULOS CREATIVOS (600 PTS) -->
+              <div class="bg-white rounded-2xl border border-zinc-300 p-5 flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-3 border-b border-zinc-200 pb-3">
+                    <div>
+                      <span class="text-[11px] font-black uppercase px-2 py-0.5 rounded ${s.pillBg}">Requisito Adicional 1 • Pág. 19</span>
+                      <h4 class="text-base font-black text-zinc-950 mt-1">${e1.title}</h4>
+                      <p class="text-xs text-zinc-600 mt-0.5">${e1.summary}</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="text-lg font-black ${s.accentText}">${r1.points} / 600</div>
+                      <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-zinc-600 cursor-pointer mt-1">
+                        <input type="checkbox" class="sheet-checkbox" ${r1.isComplete ? "checked" : ""} onchange="toggleMasterRequirementForDiv('${divKey}', 'emb01', true)" />
+                        <span>Todo</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Contador de 4 retos creativos mensuales + registro de meses -->
+                  <div class="p-3.5 rounded-xl border border-zinc-300 bg-zinc-50 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-black text-zinc-900">4 Retos Creativos Mensuales (Ene–Nov • 50 pts c/u)</div>
+                        <div class="text-[11px] text-zinc-600">Cumplidos: <strong>${retosCount} de 4</strong> (${retosCount * 50} / 200 pts)</div>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <button onclick="updateCounterValueForDiv('${divKey}', 'emb01', 'retos4', 4, -1)" class="w-8 h-8 rounded-lg bg-zinc-200 hover:bg-zinc-300 font-black text-sm cursor-pointer">−</button>
+                        <span class="w-8 text-center font-black text-sm">${retosCount}</span>
+                        <button onclick="updateCounterValueForDiv('${divKey}', 'emb01', 'retos4', 4, 1)" class="w-8 h-8 rounded-lg ${s.pillBg} font-black text-sm cursor-pointer">+</button>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                      ${[0, 1, 2, 3].map(idx => `
+                        <input
+                          type="text"
+                          value="${escapeHtml(retosArr[idx] || "")}"
+                          onchange="saveRetoDetailForDiv('${divKey}', ${idx}, this.value)"
+                          placeholder="Reto #${idx + 1} (mes / tema)..."
+                          class="px-2.5 py-1.5 text-xs rounded-lg border border-zinc-300 bg-white focus:outline-none focus:border-zinc-900"
+                        />
+                      `).join("")}
+                    </div>
+                  </div>
+
+                  <!-- Sub-rubros de Discípulos Creativos -->
+                  <div class="space-y-2">
+                    ${e1.subitems.map(sub => {
+                      const c = !!st.checks[`emb01.${sub.id}`];
+                      return `
+                        <label class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border ${c ? `${s.softBg} ${s.borderCol}` : 'bg-white border-zinc-200'} cursor-pointer">
+                          <div class="flex items-center gap-2.5">
+                            <input type="checkbox" class="sheet-checkbox shrink-0" ${c ? "checked" : ""} onchange="toggleSubItemForDiv('${divKey}', 'emb01', '${sub.id}')" />
+                            <span class="text-xs font-semibold leading-snug">${sub.label}</span>
+                          </div>
+                          <span class="text-xs font-black shrink-0">${sub.points} pts</span>
+                        </label>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+
+                <!-- Evidencia Drive Discípulos Creativos -->
+                <div class="pt-3 border-t border-zinc-200 space-y-2 no-print">
+                  <div class="flex gap-1.5">
+                    <input
+                      type="url"
+                      value="${escapeHtml(st.links["emb01"] || "")}"
+                      onchange="saveRequirementLinkForDiv('${divKey}', 'emb01', this.value)"
+                      placeholder="Enlace Drive a carpeta de contenidos y permisos (Discípulos Creativos)..."
+                      class="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-300 bg-zinc-50 focus:outline-none"
+                    />
+                    ${st.links["emb01"] ? `<a href="${escapeHtml(st.links["emb01"])}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl ${s.pillBg} text-xs font-bold shrink-0 flex items-center">Abrir</a>` : ""}
+                  </div>
+                </div>
+              </div>
+
+              <!-- REQUISITO ADICIONAL 2: CORTOMETRAJE EVANGELÍSTICO (600 PTS) -->
+              <div class="bg-white rounded-2xl border border-zinc-300 p-5 flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-3 border-b border-zinc-200 pb-3">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-black uppercase px-2 py-0.5 rounded ${s.pillBg}">Requisito Adicional 2 • Pág. 20</span>
+                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Entrega: 18 jul 2027</span>
+                      </div>
+                      <h4 class="text-base font-black text-zinc-950 mt-1">${e2.title}</h4>
+                      <p class="text-xs text-zinc-600 mt-0.5">${e2.summary}</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="text-lg font-black ${s.accentText}">${r2.points} / 600</div>
+                      <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-zinc-600 cursor-pointer mt-1">
+                        <input type="checkbox" class="sheet-checkbox" ${r2.isComplete ? "checked" : ""} onchange="toggleMasterRequirementForDiv('${divKey}', 'emb02', true)" />
+                        <span>Todo</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950">
+                    <strong>Recordatorio Oficial:</strong> Lema <em>«All Things New – Jesus Forever»</em>. Presentar al campo antes del <strong>18 de julio de 2027</strong> (presentación DIA: 18–23 ago 2027). El puntaje se otorga por participación y cumplimiento técnico/derechos de autor, sin necesidad de ganar una etapa.
+                  </div>
+
+                  <!-- Sub-rubros del Cortometraje -->
+                  <div class="space-y-2">
+                    ${e2.subitems.map(sub => {
+                      const c = !!st.checks[`emb02.${sub.id}`];
+                      return `
+                        <label class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border ${c ? `${s.softBg} ${s.borderCol}` : 'bg-white border-zinc-200'} cursor-pointer">
+                          <div class="flex items-center gap-2.5">
+                            <input type="checkbox" class="sheet-checkbox shrink-0" ${c ? "checked" : ""} onchange="toggleSubItemForDiv('${divKey}', 'emb02', '${sub.id}')" />
+                            <span class="text-xs font-semibold leading-snug">${sub.label}</span>
+                          </div>
+                          <span class="text-xs font-black shrink-0">${sub.points} pts</span>
+                        </label>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+
+                <!-- Notas y Enlace al Cortometraje / Guion -->
+                <div class="pt-3 border-t border-zinc-200 space-y-2 no-print">
+                  <input
+                    type="text"
+                    value="${escapeHtml(st.notes["emb02"] || "")}"
+                    onchange="saveRequirementNoteForDiv('${divKey}', 'emb02', this.value)"
+                    placeholder="Título del cortometraje / modalidad (propia o conjunta) / responsable..."
+                    class="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-300 bg-zinc-50 focus:outline-none"
+                  />
+                  <div class="flex gap-1.5">
+                    <input
+                      type="url"
+                      value="${escapeHtml(st.links["emb02"] || "")}"
+                      onchange="saveRequirementLinkForDiv('${divKey}', 'emb02', this.value)"
+                      placeholder="Enlace Drive/YouTube al cortometraje, guion y autorizaciones de imagen..."
+                      class="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-300 bg-zinc-50 focus:outline-none"
+                    />
+                    ${st.links["emb02"] ? `<a href="${escapeHtml(st.links["emb02"])}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl ${s.pillBg} text-xs font-bold shrink-0 flex items-center">Ver</a>` : ""}
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Genera cada fila de la tabla interactiva con columna de % de avance, casilla maestra y sub-rubros
+    function renderRequirementRowHTML(divKey, req, res, isEmbajador) {
+      const st = appState[divKey];
+      const rowKey = `${divKey}.${req.id}`;
+      const isOpen = !!expandedRows[rowKey];
+      const noteVal = st.notes[req.id] || "";
+      const linkVal = st.links[req.id] || "";
+
+      const checkboxClass = res.isComplete
+        ? "sheet-checkbox"
+        : res.isPartial
+        ? "sheet-checkbox partial"
+        : "sheet-checkbox";
+
+      const pointsLabel = req.type === "support_only"
+        ? `<span class="text-[11px] font-extrabold px-2 py-1 rounded-lg theme-soft">Apoyo</span>`
+        : `<span class="text-xs sm:text-sm font-black ${res.isComplete ? 'theme-text-primary' : 'text-zinc-800'}">${res.points.toLocaleString()}</span><span class="text-[11px] text-zinc-500 font-semibold">/${req.maxPoints.toLocaleString()}</span>`;
+
+      const reqPct = req.type === "support_only"
+        ? (res.isComplete ? 100 : 0)
+        : (req.maxPoints > 0 ? Math.round((res.points / req.maxPoints) * 100) : 0);
+
+      // Construir interior desplegable según tipo
+      let detailsBodyHTML = "";
+
+      if (req.type === "monthly") {
+        detailsBodyHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+            ${MONTHS_2027.map(m => {
+              const v = Number(st.months[m.key] || 0);
+              return `
+                <div class="p-2.5 rounded-xl border border-zinc-200 bg-white flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold">${m.name}</div>
+                    <div class="text-[10px] text-zinc-500">Límite: ${m.limit}</div>
+                  </div>
+                  <select onchange="setMonthStateDirect('${m.key}', this.value)" class="text-xs font-bold border border-zinc-300 rounded-lg px-2 py-1 bg-zinc-50">
+                    <option value="0" ${v === 0 ? "selected" : ""}>Pendiente / Repetido (0)</option>
+                    <option value="1" ${v === 1 ? "selected" : ""}>A tiempo (40 pts)</option>
+                    <option value="2" ${v === 2 ? "selected" : ""}>Fuera de plazo (30 pts)</option>
+                  </select>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (req.type === "service") {
+        detailsBodyHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${req.serviceItems.map(item => {
+              const c = !!st.checks[`${req.id}.${item.id}`];
+              return `
+                <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${c ? 'theme-soft theme-border-strong' : 'bg-white border-zinc-200'} cursor-pointer">
+                  <div class="flex items-center gap-2.5">
+                    <input type="checkbox" class="sheet-checkbox shrink-0" ${c ? "checked" : ""} onchange="toggleSubItem('${req.id}', '${item.id}')" />
+                    <span class="text-xs font-semibold">${item.label}</span>
+                  </div>
+                  <span class="text-xs font-black shrink-0">${item.points} pts</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        // subitems + counter opcional
+        const subsHTML = (req.subitems || []).map(sub => {
+          const c = !!st.checks[`${req.id}.${sub.id}`];
+          return `
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl border ${c ? 'theme-soft theme-border-strong' : 'bg-white border-zinc-200'} cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" class="sheet-checkbox shrink-0" ${c ? "checked" : ""} onchange="toggleSubItem('${req.id}', '${sub.id}')" />
+                <span class="text-xs font-semibold leading-snug">${sub.label}</span>
+              </div>
+              <span class="text-xs font-black shrink-0">${sub.points > 0 ? `${sub.points} pts` : 'Control'}</span>
+            </label>
+          `;
+        }).join("");
+
+        let counterHTML = "";
+        if (req.counter) {
+          const cVal = Number(st.counters[`${req.id}.${req.counter.id}`] || 0);
+          const cPts = cVal * req.counter.pointsPerUnit;
+          counterHTML = `
+            <div class="p-3 rounded-xl border border-zinc-300 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-zinc-900">${req.counter.label}</div>
+                <div class="text-[11px] text-zinc-500">Acreditados: <strong>${cVal} de ${req.counter.maxCount}</strong> (${cPts} pts)</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="updateCounterValue('${req.id}', '${req.counter.id}', ${req.counter.maxCount}, -1)" class="w-8 h-8 rounded-lg bg-zinc-200 hover:bg-zinc-300 font-black text-sm cursor-pointer">−</button>
+                <input type="range" min="0" max="${req.counter.maxCount}" value="${cVal}" onchange="updateCounterValue('${req.id}', '${req.counter.id}', ${req.counter.maxCount}, this.value, true)" class="w-28 accent-zinc-900 cursor-pointer" />
+                <button onclick="updateCounterValue('${req.id}', '${req.counter.id}', ${req.counter.maxCount}, 1)" class="w-8 h-8 rounded-lg theme-btn font-black text-sm cursor-pointer">+</button>
+                <span class="text-xs font-black w-14 text-right">${cPts} pts</span>
+              </div>
+            </div>
+          `;
+        }
+
+        detailsBodyHTML = `<div class="space-y-2">${subsHTML}${counterHTML}</div>`;
+      }
+
+      return `
+        <div class="${res.isComplete ? 'bg-emerald-50/40' : 'bg-white'} transition">
+          <!-- Fila principal estilo Excel con % de avance -->
+          <div class="grid grid-cols-12 gap-2 px-4 py-3 items-center">
+            <div class="col-span-1">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-black theme-soft theme-text-primary">${req.num}</span>
+            </div>
+
+            <div class="col-span-5 pr-2">
+              <button onclick="toggleExpandRow('${rowKey}')" class="text-left group w-full cursor-pointer">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-extrabold text-xs sm:text-sm text-zinc-900 group-hover:underline">${req.title}</span>
+                  ${linkVal ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold" title="Carpeta de evidencia vinculada">📎 Evidencia</span>` : ""}
+                  ${noteVal ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-200 text-zinc-800 font-bold" title="Tiene nota del director">📝 Nota</span>` : ""}
+                </div>
+                <p class="text-[11px] text-zinc-500 line-clamp-1 mt-0.5">${req.summary}</p>
+              </button>
+            </div>
+
+            <div class="col-span-2 flex justify-center">
+              <input
+                type="checkbox"
+                class="${checkboxClass}"
+                ${res.isComplete ? "checked" : ""}
+                onchange="toggleMasterRequirement('${req.id}', ${isEmbajador})"
+                title="Marcar/desmarcar requisito completo"
+              />
+            </div>
+
+            <div class="col-span-2 flex flex-col items-center justify-center px-1">
+              <span class="text-xs font-black ${reqPct === 100 ? 'text-emerald-700' : 'text-zinc-700'}">${reqPct}%</span>
+              <div class="w-full max-w-[64px] h-1.5 bg-zinc-200 rounded-full overflow-hidden mt-1">
+                <div class="h-full ${reqPct === 100 ? 'bg-emerald-600' : 'theme-progress'}" style="width: ${reqPct}%"></div>
+              </div>
+            </div>
+
+            <div class="col-span-2 flex items-center justify-end gap-1.5">
+              <div class="text-right">${pointsLabel}</div>
+              <button onclick="toggleExpandRow('${rowKey}')" class="no-print p-1 rounded-lg hover:bg-zinc-100 text-zinc-600 transition cursor-pointer" title="Desglosar sub-rubros y evidencias">
+                <svg class="w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel desplegable de sub-rubros, observaciones del nivel y link de evidencia -->
+          <div class="${isOpen ? 'block' : 'hidden'} print-expand px-4 pb-4 pt-2 bg-zinc-50/90 border-t border-zinc-200/80 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-700 bg-white p-2.5 rounded-xl border border-zinc-200">
+              <div><strong class="font-bold text-zinc-900">${req.page}:</strong> ${req.detail || req.summary}</div>
+            </div>
+
+            ${detailsBodyHTML}
+
+            <!-- Notas del Director y Enlace a Carpeta de Evidencias (Drive, etc.) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2 no-print">
+              <div>
+                <label class="block text-[11px] font-bold text-zinc-600 mb-1">Observaciones / Acuerdos de Directiva:</label>
+                <input
+                  type="text"
+                  value="${escapeHtml(noteVal)}"
+                  onchange="saveRequirementNote('${req.id}', this.value)"
+                  placeholder="Ej. Voto de junta #18, responsable asignado..."
+                  class="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-300 bg-white focus:outline-none focus:border-zinc-900"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-zinc-600 mb-1">Enlace a Carpeta de Evidencias (Fotos / Constancias):</label>
+                <div class="flex gap-1.5">
+                  <input
+                    type="url"
+                    value="${escapeHtml(linkVal)}"
+                    onchange="saveRequirementLink('${req.id}', this.value)"
+                    placeholder="https://drive.google.com/..."
+                    class="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-300 bg-white focus:outline-none focus:border-zinc-900"
+                  />
+                  ${linkVal ? `<a href="${escapeHtml(linkVal)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl theme-btn text-xs font-bold shrink-0 flex items-center">Abrir</a>` : ""}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       7. EXPORTACIÓN A CSV (COMPATIBLE CON EXCEL / GOOGLE SHEETS)
+       ========================================================================= */
+    window.exportCurrentViewCSV = function() {
+      const rows = [];
+      rows.push(["CLUB JA NISSIM - ROD (CLUB REGULAR - UMN) — CONTROL CLUB DE HONOR 2027"]);
+
+      const targetDivs = (activeTab === "general" || activeTab === "embajadores")
+        ? ["aventureros", "conquistadores", "guias"]
+        : [activeTab];
+
+      targetDivs.forEach((divKey) => {
+        const t = calculateDivisionTotals(divKey);
+        const st = appState[divKey];
+        const schema = getRequirementsSchema(divKey);
+        const embSchema = getEmbajadoresSchema(divKey);
+        const diff85 = t.netPoints - t.meta.min85;
+
+        rows.push([]);
+        rows.push([
+          `DIVISIÓN: ${t.meta.name.toUpperCase()}`,
+          `Puntos Netos: ${t.netPoints}`,
+          `Máximo: ${t.meta.maxPoints}`,
+          `Meta Mínima 85%: ${t.meta.min85}`,
+          `Porcentaje Actual: ${t.percentage.toFixed(2)}%`,
+          diff85 >= 0 ? `Meta 85% Superada (+${diff85} pts)` : `Faltan ${Math.abs(diff85)} pts para 85%`,
+          `Elegible Club de Honor: ${t.honorReached ? "SÍ" : "PENDIENTE"}`
+        ]);
+        rows.push(["N.°", "Requisito", "Estado", "Puntos Obtenidos", "Puntos Máximos", "% Avance Requisito", "Observaciones", "Enlace Evidencia"]);
+
+        schema.forEach((req) => {
+          const r = t.reqResults[req.id];
+          const estado = r.isComplete ? "Cumplido" : r.isPartial ? "En progreso" : "Pendiente";
+          const pctReq = req.type === "support_only" ? (r.isComplete ? "100%" : "0%") : `${Math.round((r.points / req.maxPoints) * 100)}%`;
+          rows.push([
+            req.num,
+            req.title,
+            estado,
+            r.points,
+            req.maxPoints,
+            pctReq,
+            st.notes[req.id] || "",
+            st.links[req.id] || ""
+          ]);
+        });
+
+        rows.push([
+          "★",
+          "DISTINCIÓN ESPECIAL: EMBAJADORES DE ESPERANZA (PUNTAJE SEPARADO)",
+          t.embDistinctionEarned ? "ACREDITADA" : t.honorReached ? "Elegible (En progreso)" : "Falta Prerrequisito Club de Honor",
+          t.embPoints,
+          1200,
+          `${t.embPercentage.toFixed(1)}%`,
+          `Retos: ${(st.retosDetail || []).filter(Boolean).join(" | ")}`,
+          ""
+        ]);
+        embSchema.forEach((emb) => {
+          const r = t.embResults[emb.id];
+          rows.push([
+            emb.num,
+            emb.title,
+            r.isComplete ? "Cumplido" : r.isPartial ? "En progreso" : "Pendiente",
+            r.points,
+            emb.maxPoints,
+            `${Math.round((r.points / emb.maxPoints) * 100)}%`,
+            st.notes[emb.id] || "",
+            st.links[emb.id] || ""
+          ]);
+        });
+      });
+
+      const csvContent = "\uFEFF" + rows.map(r =>
+        r.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(",")
+      ).join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Nissim-Rod_MCH2027_${activeTab}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Archivo CSV descargado");
+    };
+
+    /* =========================================================================
+       7.B RESPALDO COMPLETO (.JSON) PARA GITHUB PAGES Y COMPARTIR ENTRE DIRECTORES
+       ========================================================================= */
+    window.exportBackupJSON = function() {
+      const payload = {
+        club: "Nissim - Rod",
+        manual: "MCH 2027 UMN",
+        exportedAt: new Date().toISOString(),
+        data: appState
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `Respaldo_Nissim-Rod_2027_${dateTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Respaldo .json descargado correctamente");
+    };
+
+    window.importBackupJSON = function(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(String(e.target?.result || "{}"));
+          const incoming = parsed.data || parsed;
+          if (!incoming.aventureros && !incoming.conquistadores && !incoming.guias) {
+            showToast("El archivo no tiene el formato del Club Nissim - Rod");
+            return;
+          }
+          ["aventureros", "conquistadores", "guias"].forEach((div) => {
+            if (incoming[div]) {
+              appState[div] = {
+                ...createEmptyDivisionState(),
+                ...incoming[div],
+                months: { ...createEmptyDivisionState().months, ...(incoming[div].months || {}) },
+                checks: { ...(incoming[div].checks || {}) },
+                counters: { ...(incoming[div].counters || {}) },
+                notes: { ...(incoming[div].notes || {}) },
+                links: { ...(incoming[div].links || {}) },
+                retosDetail: Array.isArray(incoming[div].retosDetail)
+                  ? [
+                      incoming[div].retosDetail[0] || "",
+                      incoming[div].retosDetail[1] || "",
+                      incoming[div].retosDetail[2] || "",
+                      incoming[div].retosDetail[3] || ""
+                    ]
+                  : ["", "", "", ""]
+              };
+            }
+          });
+          renderAll();
+          persistStateToCloud();
+          showToast("Avances del club cargados con éxito");
+        } catch (err) {
+          console.error("Error importando JSON:", err);
+          showToast("No se pudo leer el archivo .json");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    /* =========================================================================
+       8. ARRANQUE DE LA APLICACIÓN
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", async () => {
+      await initAllLogos();
+      renderAll();
+      await initCloudSync();
+    });
+  </script>
+</body>
+</html>
