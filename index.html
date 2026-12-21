@@ -1527,16 +1527,15 @@
 
     /* =========================================================================
        3. CONFIGURACIÓN DE TIEMPO REAL ENTRE DISPOSITIVOS (PARA GITHUB PAGES)
-       Pega aquí los 6 valores de tu proyecto gratuito en la nube para que todos
-       los directores con el enlace vean y editen los avances al mismo tiempo:
+       Credenciales conectadas al proyecto nissim-rod-2027:
        ========================================================================= */
     const EXTERNAL_CLOUD_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyBTOmmmFksNO5VDRIdQBO4xgYQjWirTfTo",
+      authDomain: "nissim-rod-2027.firebaseapp.com",
+      projectId: "nissim-rod-2027",
+      storageBucket: "nissim-rod-2027.firebasestorage.app",
+      messagingSenderId: "554381038489",
+      appId: "1:554381038489:web:3ef47203ae85dd6d25f908"
     };
 
     let db = null;
@@ -1545,6 +1544,7 @@
     let saveDebounceTimer = null;
     let lastSyncTimestamp = null;
     let isCloudConnected = false;
+    let lastCloudError = "";
     const appId = typeof __app_id !== "undefined" ? __app_id : "nissim-rod-mch2027";
 
     function hasValidExternalConfig(cfg) {
@@ -1596,10 +1596,10 @@
       } else {
         body.innerHTML = `
           <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-400 text-amber-950">
-            <div class="font-black text-sm">Falta pegar las llaves de nube en EXTERNAL_CLOUD_CONFIG</div>
-            <p class="text-xs mt-1">Para que GitHub Pages sincronice en vivo entre todos los celulares y computadoras sin enviar archivos, pega tus credenciales gratuitas en la sección <strong>EXTERNAL_CLOUD_CONFIG</strong> de tu <code>index.html</code>.</p>
+            <div class="font-black text-sm">Revisar conexión en tiempo real</div>
+            <p class="text-xs mt-1">${lastCloudError ? `Detalle: <code>${escapeHtml(lastCloudError)}</code>` : "Verifica que en tu consola esté activado Authentication → Método de acceso → Anónimo y las Reglas de la base de datos publicadas."}</p>
           </div>
-          <p class="text-xs text-zinc-600">Mientras tanto, puedes usar los botones <strong>Guardar (.json)</strong> y <strong>Cargar (.json)</strong> en la barra superior.</p>
+          <p class="text-xs text-zinc-600">Mientras tanto, tus cambios siguen protegidos en este navegador y con los botones <strong>Guardar (.json)</strong> y <strong>Cargar (.json)</strong>.</p>
         `;
       }
 
@@ -1615,7 +1615,7 @@
         if (!hasEnvConfig && !hasExtConfig) {
           isCloudConnected = false;
           setSyncIndicator("local", "Activar Tiempo Real (clic aquí)");
-          document.getElementById("userSessionDisplay").textContent = "Configurar EXTERNAL_CLOUD_CONFIG para vivo";
+          document.getElementById("userSessionDisplay").textContent = "Modo local en navegador";
           return;
         }
 
@@ -1635,6 +1635,7 @@
           currentUser = user;
           if (user) {
             isCloudConnected = true;
+            lastCloudError = "";
             document.getElementById("userSessionDisplay").textContent = user.uid;
             subscribeToClubData();
           }
@@ -1642,8 +1643,9 @@
       } catch (err) {
         console.error("Error iniciando sincronización:", err);
         isCloudConnected = false;
-        setSyncIndicator("error", "Revisar llaves de nube");
-        document.getElementById("userSessionDisplay").textContent = "Error de conexión en tiempo real";
+        lastCloudError = err?.code || err?.message || "Error desconocido";
+        setSyncIndicator("error", "Revisar acceso Anónimo (clic aquí)");
+        document.getElementById("userSessionDisplay").textContent = "Falta activar Auth Anónimo";
       }
     }
 
