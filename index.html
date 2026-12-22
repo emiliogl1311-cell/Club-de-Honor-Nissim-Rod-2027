@@ -120,6 +120,27 @@
       --progress-fill: #d97706;
     }
 
+    [data-theme="sociedad"] {
+      --bg-page: #f0f6ff;
+      --bg-surface: #ffffff;
+      --bg-header: #0b2545;
+      --bg-subheader: #134074;
+      --bg-accent-soft: #e0f2fe;
+      --bg-accent-hover: #bae6fd;
+      --primary: #0369a1;
+      --primary-strong: #0b2545;
+      --primary-light: #eab308;
+      --border-main: #bae6fd;
+      --border-strong: #0b2545;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --badge-bg: #0b2545;
+      --badge-text: #fde047;
+      --table-head: #0b2545;
+      --table-head-text: #fef08a;
+      --progress-fill: #0284c7;
+    }
+
     .theme-page { background-color: var(--bg-page); color: var(--text-main); }
     .theme-header { background-color: var(--bg-header); }
     .theme-subheader { background-color: var(--bg-subheader); }
@@ -289,6 +310,11 @@
           <span>Guías Mayores</span>
           <span id="tabScore-guias" class="text-[11px] px-2 py-0.5 rounded-full bg-black/25">0%</span>
         </button>
+        <button onclick="switchTab('sociedad')" id="tabBtn-sociedad" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-yellow-400/40">
+          <img id="tabIcon-sociedad" alt="JA" class="w-7 h-6 object-contain" />
+          <span>Sociedad de Jóvenes</span>
+          <span id="tabScore-sociedad" class="text-[11px] px-2 py-0.5 rounded-full bg-yellow-400/25 text-yellow-100 font-extrabold">0 pts</span>
+        </button>
         <button onclick="switchTab('embajadores')" id="tabBtn-embajadores" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-amber-400/40">
           <span class="w-6 h-6 rounded-full bg-amber-400 text-zinc-950 font-black text-xs flex items-center justify-center shadow-xs">★</span>
           <span>Embajadores de Esperanza</span>
@@ -327,6 +353,11 @@
 
         <!-- Tarjetas comparativas de las 3 divisiones (en monocromático elegante) -->
         <div id="consolidatedCardsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-6">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+
+        <!-- Resumen consolidado en B&N de Sociedad de Jóvenes de Excelencia -->
+        <div id="consolidatedSociedadStrip" class="mt-5">
           <!-- Renderizado dinámicamente por JS -->
         </div>
       </div>
@@ -392,35 +423,41 @@
 
           <!-- Tabla oficial de puntajes por categoría -->
           <div>
-            <h4 class="text-sm font-black text-zinc-950 uppercase tracking-wider mb-2">Puntaje Oficial por Categoría — Club Regular (Pág. 5)</h4>
+            <h4 class="text-sm font-black text-zinc-950 uppercase tracking-wider mb-2">Puntaje Oficial por Categoría — Club Regular (Pág. 5) y Sociedad JA (Pág. 34)</h4>
             <div class="overflow-x-auto rounded-xl border border-zinc-900">
               <table class="w-full text-left text-xs sm:text-sm">
                 <thead class="bg-zinc-900 text-white">
                   <tr>
-                    <th class="py-2.5 px-3 font-bold">División (Club Regular)</th>
+                    <th class="py-2.5 px-3 font-bold">División / Ministerio JA</th>
                     <th class="py-2.5 px-3 font-bold text-center">Puntaje Máximo</th>
-                    <th class="py-2.5 px-3 font-bold text-center">Mínimo 85% (Club de Honor)</th>
-                    <th class="py-2.5 px-3 font-bold text-center">Embajadores de Esperanza</th>
+                    <th class="py-2.5 px-3 font-bold text-center">Meta Principal (85% / Exc.)</th>
+                    <th class="py-2.5 px-3 font-bold text-center">Distinción / Otros Niveles</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-200 bg-white">
                   <tr>
                     <td class="py-2.5 px-3 font-bold text-zinc-900">Aventureros</td>
                     <td class="py-2.5 px-3 text-center font-semibold">7,080 pts</td>
-                    <td class="py-2.5 px-3 text-center font-black bg-zinc-100">6,018 pts</td>
-                    <td class="py-2.5 px-3 text-center text-zinc-600">+1,200 pts (separado)</td>
+                    <td class="py-2.5 px-3 text-center font-black bg-zinc-100">6,018 pts (85%)</td>
+                    <td class="py-2.5 px-3 text-center text-zinc-600">+1,200 pts (Embajadores)</td>
                   </tr>
                   <tr>
                     <td class="py-2.5 px-3 font-bold text-zinc-900">Conquistadores</td>
                     <td class="py-2.5 px-3 text-center font-semibold">7,080 pts</td>
-                    <td class="py-2.5 px-3 text-center font-black bg-zinc-100">6,018 pts</td>
-                    <td class="py-2.5 px-3 text-center text-zinc-600">+1,200 pts (separado)</td>
+                    <td class="py-2.5 px-3 text-center font-black bg-zinc-100">6,018 pts (85%)</td>
+                    <td class="py-2.5 px-3 text-center text-zinc-600">+1,200 pts (Embajadores)</td>
                   </tr>
                   <tr>
                     <td class="py-2.5 px-3 font-bold text-zinc-900">Guías Mayores <span class="font-normal text-xs text-zinc-500">(EBV apoyo sin pts)</span></td>
                     <td class="py-2.5 px-3 text-center font-semibold">6,480 pts</td>
-                    <td class="py-2.5 px-3 text-center font-black bg-zinc-100">5,508 pts</td>
-                    <td class="py-2.5 px-3 text-center text-zinc-600">+1,200 pts (separado)</td>
+                    <td class="py-2.5 px-3 text-center font-black bg-zinc-100">5,508 pts (85%)</td>
+                    <td class="py-2.5 px-3 text-center text-zinc-600">+1,200 pts (Embajadores)</td>
+                  </tr>
+                  <tr class="bg-zinc-50 border-t-2 border-zinc-900">
+                    <td class="py-2.5 px-3 font-black text-zinc-950">Sociedad de Jóvenes <span class="font-normal text-xs text-zinc-600">(Ene–Sep • 9 inf.)</span></td>
+                    <td class="py-2.5 px-3 text-center font-bold text-zinc-950">1,250 pts</td>
+                    <td class="py-2.5 px-3 text-center font-black bg-zinc-900 text-white">1,125 pts (90% Exc.)</td>
+                    <td class="py-2.5 px-3 text-center text-xs font-semibold text-zinc-700">Dest.: 940–1,124 | Crec.: 750–939</td>
                   </tr>
                 </tbody>
               </table>
@@ -481,7 +518,11 @@
                     </td>
                   </tr>
                   <tr>
-                    <td class="p-3 font-black text-zinc-950 align-top">GUÍAS MAYORES<div class="font-normal text-[11px] text-zinc-600 mt-1">Categoría Jóvenes (Final UMN: 19 jun 2027)</div></td>
+                    <td class="p-3 font-black text-zinc-950 align-top">
+                      GUÍAS MAYORES Y SOCIEDAD DE JÓVENES
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded bg-zinc-900 text-white text-[10px] font-bold">Plan Compartido JA</span>
+                      <div class="font-normal text-[11px] text-zinc-600 mt-1">Categoría Jóvenes + Espacio «Comunión con Dios» del Culto Joven (Final UMN: 19 jun 2027)</div>
+                    </td>
                     <td class="p-3 font-semibold align-top">Capítulos: 1 al 22 (Libro completo)</td>
                     <td class="p-3 text-zinc-800 align-top leading-relaxed">
                       <strong>20 capítulos (24 al 43):</strong> Caps. 24, 25, 26, 27 (<em>"Una obra de reforma"</em>), 28 (<em>"La verdadera conversión es esencial"</em>), 29, 30 (<em>"El origen del mal y del dolor"</em>), 31 (<em>"El peor enemigo del hombre"</em>), 32, 33 (<em>"Las asechanzas del enemigo"</em>), 34 (<em>"El misterio de la inmortalidad"</em>), 35 (<em>"¿Pueden hablarnos nuestros muertos?"</em>), 36, 37, 38, 39, 40 (<em>"El tiempo de angustia"</em>), 41, 42 (<em>"La desolación de la tierra"</em>) y 43.
@@ -516,15 +557,82 @@
         </div>
       </div>
 
-      <!-- 4. CALENDARIO DE TRABAJO 2027 (Pág. 6) -->
+      <!-- 3.B EXPLICACIÓN Y DESGLOSE DE REQUISITOS: SOCIEDAD DE JÓVENES DE EXCELENCIA (Págs. 32-36) -->
+      <div class="bg-white border-2 border-zinc-900 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-zinc-500">Consulta Oficial Culto Joven • Págs. 32 a 36</span>
+            <h3 class="text-xl font-black text-zinc-950">Explicación y Desglose de Criterios — Sociedad de Jóvenes de Excelencia (01–12)</h3>
+            <p class="text-xs sm:text-sm text-zinc-600 mt-0.5">
+              Evaluación basada en los datos del informe mensual entregado del <strong>1 de enero al 30 de septiembre</strong> (9 informes mensuales previos al Congreso de Federaciones / FESJA).
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="sjManualSearchInput" type="text" oninput="renderGeneralSociedadAccordion()" placeholder="Buscar criterio, sección, área..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border-2 border-zinc-900 text-sm focus:outline-none bg-zinc-50" />
+            <button onclick="toggleAllSjManualItems()" class="px-3 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 shrink-0 cursor-pointer">
+              Expandir / Contraer
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjetas explicativas en Blanco y Negro: Evaluación, 4 Espacios y Niveles de Reconocimiento -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl border-2 border-zinc-900 bg-zinc-50">
+            <div class="text-xs font-black uppercase tracking-wider text-zinc-500">¿Cómo se calcula? • Pág. 35</div>
+            <div class="font-extrabold text-sm text-zinc-950 mt-1">Puntaje Completo o Proporcional</div>
+            <p class="text-xs text-zinc-700 mt-1.5 leading-relaxed">
+              Cada mes la FESJA revisa el informe y marca con <strong>✓</strong> los criterios cumplidos. Da sus puntos completos si se cumplió los <strong>9 meses</strong> (o <strong>3 trimestres</strong>), y la parte proporcional si se cumplió algunos. Ejemplo: <em>200 × 6 ÷ 9 = 133 pts</em>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl border-2 border-zinc-900 bg-white">
+            <div class="text-xs font-black uppercase tracking-wider text-zinc-500">Estructura del Modelo • Págs. 12–31</div>
+            <div class="font-extrabold text-sm text-zinc-950 mt-1">Los 4 Espacios del Culto Joven</div>
+            <ul class="text-xs text-zinc-700 mt-1.5 space-y-1">
+              <li><strong>1. Punto de Encuentro JA:</strong> GP, Expresión Joven, Estudios (<em>Jesús el Carpintero Divino</em>), Rescate y Digital.</li>
+              <li><strong>2. Comunión con Dios:</strong> Oración + Conexión Bíblica (mismo plan que Guías Mayores).</li>
+              <li><strong>3. Culto Joven Compasivo:</strong> 2 salidas trimestrales (local y distrital).</li>
+              <li><strong>4. Identidad en Cristo:</strong> 8 áreas temáticas, alabanza y talentos.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl border-2 border-zinc-950 bg-zinc-950 text-white flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-black uppercase tracking-wider text-zinc-400">Premiación FESJA • Pág. 34</div>
+              <div class="font-extrabold text-sm text-white mt-1">3 Niveles Oficiales de Reconocimiento</div>
+              <div class="mt-2.5 space-y-1.5 text-xs">
+                <div class="flex justify-between items-center px-2.5 py-1.5 rounded-lg bg-white text-zinc-950 font-black">
+                  <span>★ Sociedad JA de Excelencia</span>
+                  <span>1,125 – 1,250 pts</span>
+                </div>
+                <div class="flex justify-between items-center px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-100 font-bold">
+                  <span>• Sociedad JA Destacada</span>
+                  <span>940 – 1,124 pts</span>
+                </div>
+                <div class="flex justify-between items-center px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-300 font-semibold">
+                  <span>• Sociedad JA en Crecimiento</span>
+                  <span>750 – 939 pts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acordeón interactivo con los 12 criterios de Sociedad de Jóvenes -->
+        <div id="sjManualAccordionContainer" class="space-y-3">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+
+      <!-- 4. CALENDARIO DE TRABAJO 2027 (Pág. 6 + Actividades Sociedad JA) -->
       <div class="bg-white border-2 border-zinc-900 rounded-2xl p-5 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-zinc-500">Planificación Anual • Pág. 6</span>
-            <h3 class="text-xl font-black text-zinc-950">Calendario Oficial de Trabajo 2027</h3>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-zinc-500">Planificación Anual Integrada • Clubes + Culto Joven</span>
+            <h3 class="text-xl font-black text-zinc-950">Calendario Oficial de Trabajo 2027 (Clubes Nissim - Rod y Sociedad de Jóvenes)</h3>
           </div>
           <div class="px-3.5 py-2 rounded-xl bg-zinc-950 text-white text-xs font-bold">
-            Recordatorio: Enviar informe mensual dentro de los primeros 5 días del mes siguiente
+            Informes (Clubes y Sociedad JA): entregar a más tardar el día 5 del mes siguiente
           </div>
         </div>
         <div id="calendar2027Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -922,6 +1030,200 @@
 
     </section>
 
+    <!-- ========================================================== -->
+    <!-- VISTA 4: SOCIEDAD DE JÓVENES DE EXCELENCIA (CULTOS JA)     -->
+    <!-- (Páginas 32 a 36 del Manual para el Culto Joven - UMN)     -->
+    <!-- ========================================================== -->
+    <section id="view-sociedad" class="hidden space-y-6">
+
+      <!-- BANNER PRINCIPAL DE PUNTAJE Y NIVEL DE RECONOCIMIENTO (1,250 PTS) -->
+      <div class="theme-surface border-2 theme-border-strong rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#0b2545] text-yellow-300">
+                05 • Periodo Oficial: 1 Enero – 30 Septiembre (9 Informes)
+              </span>
+              <span id="sjTierBadge" class="text-xs font-extrabold px-3 py-0.5 rounded-full bg-zinc-200 text-zinc-800">
+                En ruta de evaluación
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-zinc-950">
+              Sociedad de Jóvenes de Excelencia — Modelo Culto Joven UMN
+            </h2>
+            <p class="text-xs sm:text-sm text-zinc-600">
+              <em>«Ninguno tenga en poco tu juventud, sino sé ejemplo de los creyentes...» (1 Timoteo 4:12).</em> Evaluación sobre los <strong>9 informes mensuales (enero a septiembre)</strong> previos al Congreso de Federaciones / FESJA (Págs. 32–36).
+            </p>
+          </div>
+
+          <!-- Indicador grande de Puntaje Actual / 1,250 pts -->
+          <div class="flex items-center gap-4 theme-soft border-2 theme-border-strong rounded-2xl px-5 py-3.5 shrink-0">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-wider opacity-75">Puntaje Acumulado</div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="sjBigPoints" class="text-3xl sm:text-4xl font-black theme-text-primary">0</span>
+                <span class="text-xs font-extrabold opacity-80">/ 1,250 pts</span>
+              </div>
+            </div>
+            <div class="h-10 w-px bg-sky-900/25"></div>
+            <div class="text-right">
+              <div class="text-[11px] font-black uppercase tracking-wider opacity-75">Meta Excelencia (1,125)</div>
+              <div id="sjBigDelta" class="text-sm sm:text-base font-black">Faltan 1,125 pts</div>
+              <div id="sjBigPercentLabel" class="text-[11px] font-semibold opacity-80">Avance: 0.0% (Mín. Exc. 90%)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de progreso con los 3 umbrales oficiales (750 / 940 / 1,125 pts) -->
+        <div class="mt-7 pt-2">
+          <div class="relative h-6 bg-zinc-200/90 rounded-full overflow-visible border border-zinc-300 shadow-inner">
+            <div class="h-full w-full rounded-full overflow-hidden">
+              <div id="sjMainBarFill" class="h-full bg-gradient-to-r from-sky-600 via-blue-700 to-amber-500 transition-all duration-500 rounded-full" style="width: 0%"></div>
+            </div>
+            <!-- Marca 60%: Crecimiento (750 pts) -->
+            <div class="absolute -top-2 -bottom-2 w-0.5 bg-sky-800 z-10" style="left: 60%" title="750 pts: En Crecimiento">
+              <span class="hidden sm:block absolute -top-6 -translate-x-1/2 px-1.5 py-0.5 rounded bg-sky-800 text-white text-[10px] font-bold whitespace-nowrap">750 Crecimiento</span>
+            </div>
+            <!-- Marca 75.2%: Destacada (940 pts) -->
+            <div class="absolute -top-2 -bottom-2 w-0.5 bg-blue-950 z-10" style="left: 75.2%" title="940 pts: Destacada">
+              <span class="hidden sm:block absolute -bottom-6 -translate-x-1/2 px-1.5 py-0.5 rounded bg-blue-950 text-white text-[10px] font-bold whitespace-nowrap">▲ 940 Destacada</span>
+            </div>
+            <!-- Marca 90%: Excelencia (1,125 pts) -->
+            <div class="absolute -top-2.5 -bottom-2.5 w-1 bg-amber-500 z-20 rounded-full shadow" style="left: 90%" title="1,125 pts: Sociedad de Excelencia">
+              <span class="absolute -top-7 -translate-x-1/2 px-2 py-0.5 rounded-md bg-zinc-950 text-yellow-300 text-[10px] sm:text-[11px] font-black whitespace-nowrap shadow">★ 1,125 Excelencia</span>
+            </div>
+          </div>
+          <div class="flex justify-between items-center text-[11px] font-bold text-zinc-500 mt-4 sm:mt-3">
+            <span>0 pts</span>
+            <span class="sm:hidden text-sky-800">750 Crec. | 940 Dest.</span>
+            <span class="text-zinc-950 font-black">Meta Excelencia: 1,125 – 1,250 pts</span>
+          </div>
+        </div>
+
+        <!-- Tarjetas de los 3 Niveles Oficiales de Reconocimiento (Pág. 34) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5 pt-4 border-t border-zinc-200">
+          <div id="sjCardCrecimiento" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50 flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-wider text-sky-800">Nivel 1 • 60% – 75.1%</div>
+              <div class="text-sm font-black text-zinc-950">Sociedad JA en Crecimiento</div>
+              <div class="text-xs font-semibold text-zinc-600">750 a 939 puntos</div>
+            </div>
+            <span id="sjIconCrecimiento" class="w-8 h-8 rounded-full bg-zinc-200 text-zinc-700 font-black text-xs flex items-center justify-center shrink-0">1</span>
+          </div>
+
+          <div id="sjCardDestacada" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50 flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-wider text-blue-900">Nivel 2 • 75.2% – 89.9%</div>
+              <div class="text-sm font-black text-zinc-950">Sociedad JA Destacada</div>
+              <div class="text-xs font-semibold text-zinc-600">940 a 1,124 puntos</div>
+            </div>
+            <span id="sjIconDestacada" class="w-8 h-8 rounded-full bg-zinc-200 text-zinc-700 font-black text-xs flex items-center justify-center shrink-0">2</span>
+          </div>
+
+          <div id="sjCardExcelencia" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50 flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-wider text-amber-700">Nivel Máximo • 90% – 100%</div>
+              <div class="text-sm font-black text-zinc-950">Sociedad JA de Excelencia</div>
+              <div class="text-xs font-semibold text-zinc-600">1,125 a 1,250 puntos</div>
+            </div>
+            <span id="sjIconExcelencia" class="w-8 h-8 rounded-full bg-zinc-200 text-zinc-700 font-black text-xs flex items-center justify-center shrink-0">★</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENIDO PRINCIPAL: HOJA DE PUNTAJE (IZQUIERDA) + PANELES DE APOYO (DERECHA) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- COLUMNA IZQUIERDA (8/12): HOJA DE PUNTAJE OFICIAL (12 CRITERIOS • ENERO A SEPTIEMBRE) -->
+        <div class="xl:col-span-8 space-y-5">
+          <div class="theme-surface border-2 theme-border-strong rounded-2xl overflow-hidden shadow-sm">
+            <div class="theme-table-head px-4 sm:px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-white">Hoja Oficial de Puntaje — 12 Criterios (Enero a Septiembre)</h3>
+                <p class="text-xs text-yellow-100/90 mt-0.5">
+                  Marca con ✓ cada mes (o trimestre) acreditado en el informe mensual. El sistema calcula automáticamente el puntaje completo o proporcional (ej. 200 × 6 ÷ 9 = 133 pts • Pág. 35).
+                </p>
+              </div>
+              <button onclick="promptResetSociedad()" class="no-print text-xs px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold transition cursor-pointer">
+                Reiniciar Sociedad JA
+              </button>
+            </div>
+
+            <!-- Lista interactiva de los 12 criterios oficiales -->
+            <div id="sociedadCriteriaList" class="divide-y divide-zinc-200">
+              <!-- Renderizado dinámicamente por JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA (4/12): DATOS FESJA, CONTROL RÁPIDO MENSUAL Y GUÍA PÁGS. 32-36 -->
+        <div class="xl:col-span-4 space-y-5">
+
+          <!-- PANEL 1: DATOS DE LA DIRECTIVA Y FEDERACIÓN (FESJA) -->
+          <div class="theme-surface border-2 theme-border-strong rounded-2xl overflow-hidden shadow-sm">
+            <div class="theme-table-head px-4 py-3 flex items-center justify-between">
+              <h3 class="text-sm font-extrabold uppercase tracking-wide text-white">Datos Sociedad JA / FESJA</h3>
+              <span id="sjCompletedCriteriaPill" class="text-xs font-black px-2.5 py-0.5 rounded-full bg-yellow-400 text-zinc-950">0 / 12 al 100%</span>
+            </div>
+            <div class="p-4 space-y-3 text-xs">
+              <div>
+                <label class="block font-bold text-zinc-700 mb-1">Director(a) de Jóvenes / Responsable:</label>
+                <input id="sjDirectorInput" type="text" onchange="saveSociedadMeta('director', this.value)" placeholder="Nombre del director(a) JA..." class="w-full px-3 py-1.5 rounded-xl border border-zinc-300 bg-zinc-50 focus:outline-none focus:border-sky-800" />
+              </div>
+              <div>
+                <label class="block font-bold text-zinc-700 mb-1">Federación (FESJA) / Distrito:</label>
+                <input id="sjFesjaInput" type="text" onchange="saveSociedadMeta('fesja', this.value)" placeholder="Nombre de la FESJA y distrito..." class="w-full px-3 py-1.5 rounded-xl border border-zinc-300 bg-zinc-50 focus:outline-none focus:border-sky-800" />
+              </div>
+              <div>
+                <label class="block font-bold text-zinc-700 mb-1">Carpeta General de los 9 Informes Mensuales:</label>
+                <div class="flex gap-1.5">
+                  <input id="sjDriveInput" type="url" onchange="saveSociedadMeta('driveLink', this.value)" placeholder="https://drive.google.com/..." class="w-full px-3 py-1.5 rounded-xl border border-zinc-300 bg-zinc-50 focus:outline-none focus:border-sky-800" />
+                  <a id="sjDriveOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-xl theme-btn font-bold shrink-0 items-center">Abrir</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: CONTROL RÁPIDO POR INFORME MENSUAL (ENERO A SEPTIEMBRE) -->
+          <div class="theme-surface border-2 theme-border-strong rounded-2xl overflow-hidden shadow-sm">
+            <div class="theme-table-head px-4 py-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wide text-white">Control por Mes (9 Informes)</h3>
+              <p class="text-[11px] text-yellow-100/85">Resumen de criterios mensuales cumplidos por mes (entrega límite: día 5 del mes siguiente)</p>
+            </div>
+            <div id="sjMonthlySummaryGrid" class="p-3.5 grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-1 gap-2">
+              <!-- Renderizado por JS -->
+            </div>
+          </div>
+
+          <!-- PANEL 3: REGLAS OFICIALES DE EVALUACIÓN Y PREMIACIÓN (PÁGS. 33–36) -->
+          <div class="rounded-2xl border-2 border-[#0b2545] bg-white overflow-hidden shadow-sm">
+            <div class="bg-[#0b2545] text-yellow-300 px-4 py-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wide">Criterios del Modelo (Págs. 33–36)</h3>
+            </div>
+            <div class="p-4 space-y-2.5 text-xs text-zinc-700 leading-relaxed">
+              <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
+                <strong class="text-zinc-950">• Periodo evaluado (Pág. 35):</strong> Del <strong>1 de enero al 30 de septiembre</strong> (9 informes mensuales), previo al Congreso de Federaciones.
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300">
+                <strong class="text-zinc-950">• Conexión Bíblica compartida con Guías Mayores (Pág. 24):</strong> El espacio <em>Comunión con Dios</em> usa el mismo plan de lectura que <strong>Guías Mayores</strong>: <strong>Apocalipsis 1–22 (RV 1995)</strong> y <strong>El Conflicto de los Siglos caps. 24–43</strong> (Final UMN: 19 de junio 2027).
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                <strong class="text-zinc-950">• Los 4 Espacios del Culto Joven:</strong>
+                1) <em>Punto de Encuentro JA</em> (mín. 3 de 5 áreas activas),
+                2) <em>Comunión con Dios</em> (Conexión Bíblica Apoc. + CS 24–43),
+                3) <em>Culto Joven Compasivo</em> (2 salidas por trimestre: local y distrital),
+                4) <em>Identidad en Cristo</em> (8 áreas temáticas, alabanza y dones).
+              </div>
+              <div class="p-2.5 rounded-xl bg-zinc-100 border border-zinc-300">
+                <strong class="text-zinc-950">• Premiación (Pág. 34):</strong> Cada Asociación entregará los reconocimientos durante las reuniones de la <strong>FESJA</strong> o en el <strong>Congreso de Federaciones</strong>.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- PIE DE PÁGINA -->
@@ -953,14 +1255,16 @@
         "LOGO AVENTUREROS.jpg"
       ],
       conquistadores: ["LOGO CONQUIS.jpg", "LOGO CONQUIS.png", "LOGO_CONQUIS.jpg", "LOGO_CONQUIS.png"],
-      guias: ["LOGO_GUIAS-removebg-preview.png", "LOGO_GUIAS-removebg-preview.jpg", "LOGO GUIAS.png"]
+      guias: ["LOGO_GUIAS-removebg-preview.png", "LOGO_GUIAS-removebg-preview.jpg", "LOGO GUIAS.png"],
+      sociedad: ["LOGO JA.webp", "LOGO JA.png", "LOGO JA.jpg", "LOGO_JA.webp", "LOGO_JA.png"]
     };
 
     const PROCESSED_LOGOS = {
       general: "",
       aventureros: "",
       conquistadores: "",
-      guias: ""
+      guias: "",
+      sociedad: ""
     };
 
     // SVG de respaldo elegante en caso de que algún archivo no exista con ese nombre en el repositorio
@@ -969,7 +1273,8 @@
         general: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" rx="18" fill="#09090b"/><text x="80" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="56" font-weight="900" fill="#ffffff">NR</text><text x="80" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="800" letter-spacing="3.5" fill="#ffffff">NISSIM-ROD</text></svg>`,
         aventureros: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140"><path d="M70 8 C116 8, 134 48, 128 84 C122 114, 96 132, 70 134 C44 132, 18 114, 12 84 C6 48, 24 8, 70 8 Z" fill="#1d4ed8" stroke="#450a0a" stroke-width="4"/><ellipse cx="70" cy="72" rx="44" ry="34" fill="#22d3ee"/><path d="M28 82 Q70 54 112 82 L110 98 Q70 112 30 98 Z" fill="#84cc16"/><path d="M70 43v24M59 51h22" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/><text x="70" y="31" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="900" fill="#ffffff">AVENTUREROS</text><text x="70" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#ffffff">CLUB</text></svg>`,
         conquistadores: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="10,15 110,15 60,110" fill="#dc2626" stroke="#f59e0b" stroke-width="6"/><polygon points="34,34 86,34 60,84" fill="#ffffff"/><path d="M35 66L85 38" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/></svg>`,
-        guias: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="36,8 84,8 112,36 112,84 84,112 36,112 8,84 8,36" fill="#0f295c" stroke="#eab308" stroke-width="6"/><ellipse cx="60" cy="60" rx="40" ry="22" fill="#0ea5e9" stroke="#eab308" stroke-width="3"/></svg>`
+        guias: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="36,8 84,8 112,36 112,84 84,112 36,112 8,84 8,36" fill="#0f295c" stroke="#eab308" stroke-width="6"/><ellipse cx="60" cy="60" rx="40" ry="22" fill="#0ea5e9" stroke="#eab308" stroke-width="3"/></svg>`,
+        sociedad: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110"><defs><clipPath id="jaOval"><ellipse cx="90" cy="55" rx="82" ry="48"/></clipPath></defs><g clip-path="url(#jaOval)"><rect x="0" y="0" width="90" height="110" fill="#559fd3"/><rect x="90" y="0" width="90" height="110" fill="#efd118"/><path d="M8 55h82M18 32h72M18 78h72M52 7c-22 25-22 71 0 96M74 7c-12 25-12 71 0 96" stroke="#000" stroke-width="2.5" fill="none"/><text x="48" y="72" text-anchor="middle" font-family="Inter,sans-serif" font-size="44" font-weight="900" fill="#000">JA</text><path d="M90 5v100M68 26h44" stroke="#000" stroke-width="8"/><path d="M108 40h46l-6 6h-34zM103 56h46l-6 6h-34zM98 72h46l-6 6h-34z" fill="#000"/></g><ellipse cx="90" cy="55" rx="82" ry="48" fill="none" stroke="#000" stroke-width="4.5"/></svg>`
       };
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgs[type]);
     }
@@ -1290,7 +1595,7 @@
           const p = idx * 4;
           const r = data[p], g = data[p + 1], b = data[p + 2], a = data[p + 3];
           if (a === 0) return true;
-          if (mode === "removeWhiteExterior") return r > 222 && g > 222 && b > 222;
+          if (mode === "removeWhiteExterior" || mode === "removeWhiteExteriorCrop") return r > 222 && g > 222 && b > 222;
           if (mode === "removeBlackExterior") return r < 34 && g < 34 && b < 34;
           return false;
         };
@@ -1324,6 +1629,34 @@
         }
 
         ctx.putImageData(imgData, 0, 0);
+
+        if (mode === "removeWhiteExteriorCrop") {
+          let minX = w, minY = h, maxX = 0, maxY = 0, hasPixels = false;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              if (data[(y * w + x) * 4 + 3] > 20) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+                hasPixels = true;
+              }
+            }
+          }
+          if (hasPixels) {
+            const pad = Math.round(Math.max(maxX - minX, maxY - minY) * 0.03);
+            const sx = Math.max(0, minX - pad);
+            const sy = Math.max(0, minY - pad);
+            const sw = Math.min(w - sx, (maxX - minX) + pad * 2);
+            const sh = Math.min(h - sy, (maxY - minY) + pad * 2);
+            const cropped = document.createElement("canvas");
+            cropped.width = sw;
+            cropped.height = sh;
+            cropped.getContext("2d").drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            return cropped.toDataURL("image/png");
+          }
+        }
+
         return canvas.toDataURL("image/png");
       } catch (err) {
         return createFallbackSVG(fallbackKey);
@@ -1331,23 +1664,26 @@
     }
 
     async function initAllLogos() {
-      const [nrUrl, avUrl, cqUrl, gmUrl] = await Promise.all([
+      const [nrUrl, avUrl, cqUrl, gmUrl, jaUrl] = await Promise.all([
         processLogoWithCanvas(LOGO_CANDIDATES.general, "enhanceNRDark", "general"),
         processLogoWithCanvas(LOGO_CANDIDATES.aventureros, "removeBlackExterior", "aventureros"),
         processLogoWithCanvas(LOGO_CANDIDATES.conquistadores, "removeWhiteExterior", "conquistadores"),
-        processLogoWithCanvas(LOGO_CANDIDATES.guias, "passthrough", "guias")
+        processLogoWithCanvas(LOGO_CANDIDATES.guias, "passthrough", "guias"),
+        processLogoWithCanvas(LOGO_CANDIDATES.sociedad, "removeWhiteExteriorCrop", "sociedad")
       ]);
 
       PROCESSED_LOGOS.general = nrUrl;
       PROCESSED_LOGOS.aventureros = avUrl;
       PROCESSED_LOGOS.conquistadores = cqUrl;
       PROCESSED_LOGOS.guias = gmUrl;
+      PROCESSED_LOGOS.sociedad = jaUrl;
 
       // Asignar íconos en pestañas y encabezado
       document.getElementById("tabIcon-general").src = nrUrl;
       document.getElementById("tabIcon-aventureros").src = avUrl;
       document.getElementById("tabIcon-conquistadores").src = cqUrl;
       document.getElementById("tabIcon-guias").src = gmUrl;
+      document.getElementById("tabIcon-sociedad").src = jaUrl;
       document.getElementById("heroNrLogo").src = nrUrl;
       document.getElementById("smallNrLogo").src = nrUrl;
       updateHeaderBranding();
@@ -1357,25 +1693,253 @@
        2. ESQUEMA OFICIAL MCH 2027 (PÁGINAS 1 A 20) Y ESTADO DE LAS 3 DIVISIONES
        ========================================================================= */
     const MONTHS_2027 = [
-      { key: "ene", name: "Enero", limit: "1–5 feb", plan: "Sábado en tu comunidad (1.er sáb.); iniciar registro en plataforma UMN y plan anual votado por junta." },
-      { key: "feb", name: "Febrero", limit: "1–5 mar", plan: "Organizar plan de estudio de Conexión Bíblica (límite 28 feb); organizar clases bíblicas del club." },
-      { key: "mar", name: "Marzo", limit: "1–5 abr", plan: "Cerrar registro en 1.er trimestre; organizar unidades y consejeros (límite 31 mar); 1.ª exp. Mayordomía (tiempo)." },
-      { key: "abr", name: "Abril", limit: "1–5 may", plan: "Sábado en tu comunidad (2.º trim.); encuentros de estudio y Rincón de Unidad; seguimiento a cursos bíblicos." },
-      { key: "may", name: "Mayo", limit: "1–5 jun", plan: "Módulo virtual Viva JA UMN (2 may); 2.ª exp. Mayordomía (dones, talentos y servicio)." },
-      { key: "jun", name: "Junio", limit: "1–5 jul", plan: "Final Conexión Bíblica Jóvenes/GM UMN (19 jun); 1.ª revisión de acompañamiento de unidades (antes del 30 jun)." },
-      { key: "jul", name: "Julio", limit: "1–5 ago", plan: "Sábado en tu comunidad (3.er trim.); entrega límite del cortometraje evangelístico al campo (18 jul)." },
-      { key: "ago", name: "Agosto", limit: "1–5 sep", plan: "Conexión Bíblica Aventureros y Conquistadores; 3.ª exp. Mayordomía (salud/creación); cortometrajes DIA (18–23 ago)." },
-      { key: "sep", name: "Septiembre", limit: "1–5 oct", plan: "Viva JA División (4 sep); Campaña Nacional Digital Guías Mayores (18–25 sep); Evaluación Preliminar (30 sep)." },
-      { key: "oct", name: "Octubre", limit: "1–5 nov", plan: "Sábado en tu comunidad (4.º trim.); 4.ª exp. Mayordomía (recursos); enviar resumen impacto Manos que ayudan (30 oct)." },
-      { key: "nov", name: "Noviembre", limit: "1–5 dic", plan: "Campaña Digital UMN Aventureros y Conquistadores (13–20 nov); cierre Mayordomía y 2.ª revisión unidades (30 nov)." },
-      { key: "dic", name: "Diciembre", limit: "1–5 ene 2028", plan: "Viva JA UMN (5 dic); informe final cursos bíblicos; cierre anual (31 dic) y entrega definitiva hasta el 5 ene 2028." }
+      {
+        key: "ene",
+        name: "Enero",
+        limit: "1–5 feb",
+        plan: "Sábado en tu comunidad (1.er sáb.); iniciar registro en plataforma UMN y plan anual votado por junta.",
+        sjPlan: "Informe JA #1: Iniciar los 4 espacios del Culto Joven, activar ≥3 áreas de Punto de Encuentro JA, estudios «Jesús el Carpintero Divino» y 1 actividad social."
+      },
+      {
+        key: "feb",
+        name: "Febrero",
+        limit: "1–5 mar",
+        plan: "Organizar plan de estudio de Conexión Bíblica (límite 28 feb); organizar clases bíblicas del club.",
+        sjPlan: "Informe JA #2: Plan conjunto Conexión Bíblica (GM + Sociedad JA), 1.ª salida Culto Joven Compasivo (1.er trim.), amigos invitados y actividad social."
+      },
+      {
+        key: "mar",
+        name: "Marzo",
+        limit: "1–5 abr",
+        plan: "Cerrar registro en 1.er trimestre; organizar unidades y consejeros (límite 31 mar); 1.ª exp. Mayordomía (tiempo).",
+        sjPlan: "Informe JA #3 (Cierre 1.er Trim.): Completar 2.ª salida Compasiva, mín. 1 amigo bautizado en el trimestre, actividad FESJA y actividad social."
+      },
+      {
+        key: "abr",
+        name: "Abril",
+        limit: "1–5 may",
+        plan: "Sábado en tu comunidad (2.º trim.); encuentros de estudio y Rincón de Unidad; seguimiento a cursos bíblicos.",
+        sjPlan: "Informe JA #4: Seguimiento Grupos Pequeños, Operación Rescate, estudios bíblicos activos, temas Identidad en Cristo y actividad social."
+      },
+      {
+        key: "may",
+        name: "Mayo",
+        limit: "1–5 jun",
+        plan: "Módulo virtual Viva JA UMN (2 may); 2.ª exp. Mayordomía (dones, talentos y servicio).",
+        sjPlan: "Informe JA #5: 1.ª salida Culto Joven Compasivo (2.º trim.), participación en iniciativas JA / Discípulos Creativos, uso de dones y actividad social."
+      },
+      {
+        key: "jun",
+        name: "Junio",
+        limit: "1–5 jul",
+        plan: "Final Conexión Bíblica Jóvenes/GM UMN (19 jun); 1.ª revisión de acompañamiento de unidades (antes del 30 jun).",
+        sjPlan: "Informe JA #6 (Cierre 2.º Trim.): Final Conexión Bíblica Jóvenes/GM (19 jun), 2.ª salida Compasiva, mín. 1 bautismo trimestral, FESJA y actividad social."
+      },
+      {
+        key: "jul",
+        name: "Julio",
+        limit: "1–5 ago",
+        plan: "Sábado en tu comunidad (3.er trim.); entrega límite del cortometraje evangelístico al campo (18 jul).",
+        sjPlan: "Informe JA #7: 1.ª salida Culto Joven Compasivo (3.er trim.), reparto de revista Expresión Joven, amigos no adventistas activos y actividad social."
+      },
+      {
+        key: "ago",
+        name: "Agosto",
+        limit: "1–5 sep",
+        plan: "Conexión Bíblica Aventureros y Conquistadores; 3.ª exp. Mayordomía (salud/creación); cortometrajes DIA (18–23 ago).",
+        sjPlan: "Informe JA #8: Preparación evangelismo digital Una Voz 27, participación FESJA, estudios bíblicos juveniles y actividad social del mes."
+      },
+      {
+        key: "sep",
+        name: "Septiembre",
+        limit: "1–5 oct",
+        plan: "Viva JA División (4 sep); Campaña Nacional Digital Guías Mayores (18–25 sep); Evaluación Preliminar (30 sep).",
+        sjPlan: "Informe JA #9 (CIERRE EVALUACIÓN 30 SEP): Campaña Una Voz 27 (18–25 sep), 2.ª salida Compasiva y bautismo 3.er trim. rumbo a premiación FESJA."
+      },
+      {
+        key: "oct",
+        name: "Octubre",
+        limit: "1–5 nov",
+        plan: "Sábado en tu comunidad (4.º trim.); 4.ª exp. Mayordomía (recursos); enviar resumen impacto Manos que ayudan (30 oct).",
+        sjPlan: "Culto Joven (Continuidad): Entrega puntual del 9.º informe (máx. 5 oct), Congreso/Premiación FESJA, seguimiento a recién bautizados y actividad social."
+      },
+      {
+        key: "nov",
+        name: "Noviembre",
+        limit: "1–5 dic",
+        plan: "Campaña Digital UMN Aventureros y Conquistadores (13–20 nov); cierre Mayordomía y 2.ª revisión unidades (30 nov).",
+        sjPlan: "Culto Joven (Continuidad): Apoyo juvenil a puntos de misión Una Voz 27 de clubes (13–20 nov), Culto Compasivo y actividad social."
+      },
+      {
+        key: "dic",
+        name: "Diciembre",
+        limit: "1–5 ene 2028",
+        plan: "Viva JA UMN (5 dic); informe final cursos bíblicos; cierre anual (31 dic) y entrega definitiva hasta el 5 ene 2028.",
+        sjPlan: "Culto Joven (Cierre anual): Programa de gratitud y testimonios, transición/planeación con directiva entrante y convivencia navideña JA."
+      }
     ];
 
     const DIVISION_META = {
-      aventureros: { key: "aventureros", name: "Aventureros", maxPoints: 7080, min85: 6018, mandatoryTotal: 13 },
-      conquistadores: { key: "conquistadores", name: "Conquistadores", maxPoints: 7080, min85: 6018, mandatoryTotal: 13 },
-      guias: { key: "guias", name: "Guías Mayores", maxPoints: 6480, min85: 5508, mandatoryTotal: 13 }
+      aventureros: {
+        name: "Aventureros",
+        maxPoints: 7080,
+        min85: 6018,
+        mandatoryTotal: 13
+      },
+      conquistadores: {
+        name: "Conquistadores",
+        maxPoints: 7080,
+        min85: 6018,
+        mandatoryTotal: 13
+      },
+      guias: {
+        name: "Guías Mayores",
+        maxPoints: 6480,
+        min85: 5508,
+        mandatoryTotal: 13
+      }
     };
+
+    const SJ_EVAL_MONTHS = [
+      { key: "ene", name: "Enero", short: "Ene", limit: "5 feb" },
+      { key: "feb", name: "Febrero", short: "Feb", limit: "5 mar" },
+      { key: "mar", name: "Marzo", short: "Mar", limit: "5 abr" },
+      { key: "abr", name: "Abril", short: "Abr", limit: "5 may" },
+      { key: "may", name: "Mayo", short: "May", limit: "5 jun" },
+      { key: "jun", name: "Junio", short: "Jun", limit: "5 jul" },
+      { key: "jul", name: "Julio", short: "Jul", limit: "5 ago" },
+      { key: "ago", name: "Agosto", short: "Ago", limit: "5 sep" },
+      { key: "sep", name: "Septiembre", short: "Sep", limit: "5 oct" }
+    ];
+
+    const SJ_EVAL_QUARTERS = [
+      { key: "t1", name: "1.er Trimestre (Enero – Marzo)", short: "1.er Trim (Ene–Mar)" },
+      { key: "t2", name: "2.º Trimestre (Abril – Junio)", short: "2.º Trim (Abr–Jun)" },
+      { key: "t3", name: "3.er Trimestre (Julio – Septiembre)", short: "3.er Trim (Jul–Sep)" }
+    ];
+
+    const SOCIEDAD_CRITERIA = [
+      {
+        id: "sj01",
+        num: "01",
+        title: "Informe mensual entregado puntualmente durante el año (a más tardar el día 5 del mes siguiente)",
+        verifyIn: "Fecha de entrega",
+        markWhen: "Se entregó a más tardar el día 5 del mes siguiente",
+        detail: "El secretario reúne los datos de todas las áreas y el director envía el informe mensual a la Asociación y a la directiva de la FESJA dentro de los primeros 5 días del mes siguiente (9 informes evaluables de enero a septiembre).",
+        periodType: "monthly",
+        maxPoints: 200
+      },
+      {
+        id: "sj02",
+        num: "02",
+        title: "Aplica los cuatro espacios del modelo en su programa semanal",
+        verifyIn: "Casillas «Este mes aplicamos»",
+        markWhen: "Se aplicaron Punto de Encuentro JA, Comunión con Dios, Culto Compasivo e Identidad en Cristo",
+        detail: "El programa sabático (75–85 min) integra Alabanza e Identidad en Cristo, Comunión con Dios (repaso semanal y motivos de oración), Talentos para Dios y Punto de Encuentro JA (nunca vacío), además de las salidas trimestrales de Culto Compasivo.",
+        periodType: "monthly",
+        maxPoints: 150
+      },
+      {
+        id: "sj03",
+        num: "03",
+        title: "Dos salidas de Culto Joven Compasivo por trimestre (una local y una distrital)",
+        verifyIn: "Sección 3: Culto Joven Compasivo",
+        markWhen: "Hubo dos salidas compasivas votadas en el trimestre",
+        detail: "Acciones de servicio comunitario (asilos, orfanatos, parques, alimentos, literatura) coordinadas por el director de actividades misioneras y votadas por la junta de iglesia: una salida local y otra preferentemente distrital cada trimestre.",
+        periodType: "quarterly",
+        maxPoints: 150
+      },
+      {
+        id: "sj04",
+        num: "04",
+        title: "Amigos de los jóvenes bautizados (por lo menos uno por trimestre)",
+        verifyIn: "Sección 1: Bautismos",
+        markWhen: "Hubo al menos un bautismo de amigos de los jóvenes en el trimestre",
+        detail: "Resultado del acompañamiento espiritual en los grupos pequeños misioneros, estudios bíblicos juveniles y trabajo en equipo con el pastor del distrito.",
+        periodType: "quarterly",
+        maxPoints: 150
+      },
+      {
+        id: "sj05",
+        num: "05",
+        title: "Participación en iniciativas JA: Conexión Bíblica (compartida con Guías Mayores), Discípulos Creativos, Next Gen, Una Voz 27",
+        verifyIn: "Sección 6: Iniciativas JA",
+        markWhen: "Participaron en al menos una iniciativa JA durante el mes",
+        detail: "Involucra a la Sociedad de Jóvenes en los proyectos estratégicos de la Unión Mexicana del Norte; la lectura de Conexión Bíblica de Guías Mayores (Apocalipsis 1–22 y Conflicto de los Siglos caps. 24–43) cubre simultáneamente el plan juvenil.",
+        periodType: "monthly",
+        maxPoints: 150
+      },
+      {
+        id: "sj06",
+        num: "06",
+        title: "Punto de Encuentro JA con al menos tres áreas misioneras activas",
+        verifyIn: "Sección 1: Punto de Encuentro JA",
+        markWhen: "Hubo tres o más áreas activas (GP, Expresión Joven, Estudios, Rescate o Digital)",
+        detail: "Las 5 áreas posibles son: 1) Grupos pequeños misioneros, 2) Mensajeros de esperanza (revista Expresión Joven), 3) Estudios bíblicos juveniles, 4) Operación rescate (visitas viernes por la tarde/noche) y 5) Evangelismo digital (Discípulos Creativos).",
+        periodType: "monthly",
+        maxPoints: 100
+      },
+      {
+        id: "sj07",
+        num: "07",
+        title: "Estudios bíblicos juveniles activos con la serie «Jesús el Carpintero Divino»",
+        verifyIn: "Sección 1: Estudios bíblicos",
+        markWhen: "Hubo al menos un estudio bíblico activo en el mes",
+        detail: "Impartidos por jóvenes capacitados (por ejemplo con Pasaporte en la Misión) utilizando la serie oficial provista por la Unión Mexicana del Norte «Jesús el Carpintero Divino».",
+        periodType: "monthly",
+        maxPoints: 100
+      },
+      {
+        id: "sj08",
+        num: "08",
+        title: "Amigos no adventistas involucrados en el culto joven, grupos pequeños, salidas y actividades sociales",
+        verifyIn: "Datos generales y secciones 1, 3 y 5",
+        markWhen: "Asistió o participó al menos un amigo no adventista en el mes",
+        detail: "Refleja la visión de «Iglesia Refugio» con equipo de bienvenida activo cada sábado e invitación intencional de amigos no adventistas a la comunidad juvenil.",
+        periodType: "monthly",
+        maxPoints: 75
+      },
+      {
+        id: "sj09",
+        num: "09",
+        title: "Realiza por lo menos una actividad social al mes",
+        verifyIn: "Sección 5: Actividades sociales",
+        markWhen: "Se realizó al menos una actividad social votada con oración e invitados",
+        detail: "Organizada fuera del horario del culto joven por el director de actividades sociales, votada por la directiva, iniciando y terminando con oración, con parte social, educativa, reflexión espiritual e invitación a amigos y familias.",
+        periodType: "monthly",
+        maxPoints: 50
+      },
+      {
+        id: "sj10",
+        num: "10",
+        title: "Desarrolla los temas de Identidad en Cristo con base en las 8 áreas del manual",
+        verifyIn: "Sección 4: Identidad en Cristo",
+        markWhen: "Se impartieron temas basados en las 8 áreas propuestas del manual",
+        detail: "Las 8 áreas son: 1) Doctrina bíblica, 2) Relaciones interpersonales, 3) Mayordomía integral, 4) Profecía y eventos finales, 5) Apologética, 6) Historia e identidad adventista, 7) Vida cristiana y discipulado, y 8) Salud emocional y propósito (usando foros, paneles o exposiciones).",
+        periodType: "monthly",
+        maxPoints: 50
+      },
+      {
+        id: "sj11",
+        num: "11",
+        title: "Participa en las actividades promovidas por la FESJA",
+        verifyIn: "Sección 6: Actividades de la FESJA",
+        markWhen: "Participaron en la convocatoria o actividad de la federación",
+        detail: "Asistencia y participación activa de la Sociedad de Jóvenes en las convocatorias, encuentros, congresos y actividades organizadas por la Federación de Sociedades de Jóvenes Adventistas (FESJA).",
+        periodType: "monthly",
+        maxPoints: 50
+      },
+      {
+        id: "sj12",
+        num: "12",
+        title: "Involucra a los jóvenes en el uso de sus dones en el culto joven y en la misión",
+        verifyIn: "Sección 4: Dones / Talentos para Dios",
+        markWhen: "Al menos un joven compartió sus talentos (música, arte, poesía, drama, medios)",
+        detail: "Promovido por el subdirector en el espacio «Talentos para Dios»: música especial, canto, poesía, pintura, dibujo, acuarela, lettering, drama o medios digitales conectados con el tema o pasaje bíblico de la semana.",
+        periodType: "monthly",
+        maxPoints: 25
+      }
+    ];
 
     function getRequirementsSchema(divKey) {
       const isGM = divKey === "guias";
@@ -1387,12 +1951,12 @@
           num: "01",
           title: "Registro del club",
           maxPoints: 200,
-          page: "Pág. 7–8",
-          summary: "Registro en plataforma oficial UMN en el 1.er trimestre y pago de seguro ($70 MXN por integrante).",
-          detail: "Registrar todos los miembros, directiva, ubicación y fecha de fundación como club regular activo en el 1.er trimestre de 2027, anexando ficha de depósito del seguro anual ($70 MXN por persona).",
+          page: "Págs. 7–8",
+          summary: "Registro activo en plataforma oficial UMN en el 1.er trimestre + pago de seguro ($70 MXN p/p).",
+          detail: "Incluir miembros y directiva completa en plataforma UMN durante el primer trimestre 2027 y presentar ficha de depósito ($70 MXN por integrante con vigencia de 12 meses).",
           subitems: [
-            { id: "plataforma", label: "Registro completo y validado en plataforma oficial UMN (1.er trimestre)", points: 100 },
-            { id: "seguro", label: "Pago y envío de ficha de inscripción y seguro médico ($70 MXN por miembro/directivo)", points: 100 }
+            { id: "plataforma", label: "Registro completo de directiva y miembros en plataforma oficial UMN (1.er trimestre)", points: 100 },
+            { id: "seguro", label: "Pago de cuota de inscripción y seguro anual ($70 MXN por persona) validado por el campo", points: 100 }
           ]
         },
         {
@@ -1401,22 +1965,22 @@
           title: "Plan de trabajo anual",
           maxPoints: 200,
           page: "Pág. 8",
-          summary: "Plan digital votado por la junta directiva de la iglesia con constancia firmada.",
-          detail: "Elaborar en computadora el plan anual 2027 y enviarlo en formato digital junto con la constancia que indique fecha y número de voto en minuta, firmada por el pastor y secretario(a) de iglesia.",
+          summary: "Plan anual digital aprobado y votado por la junta directiva de la iglesia.",
+          detail: "Entregar en formato digital junto con constancia firmada por el pastor y secretario(a) de iglesia indicando fecha y número de voto en minuta.",
           subitems: [
-            { id: "planDigital", label: "Plan de trabajo anual 2027 elaborado y enviado en formato digital", points: 100 },
-            { id: "votoJunta", label: "Constancia con fecha y número de voto firmada por pastor y secretario(a) de iglesia", points: 100 }
+            { id: "planDigital", label: "Plan de trabajo anual elaborado en computadora y formato digital", points: 100 },
+            { id: "votoJunta", label: "Constancia con fecha, número de voto de junta y firmas del pastor y secretario(a)", points: 100 }
           ]
         },
         {
           id: "req03",
           num: "03",
-          title: "Informes mensuales",
+          title: "Informe mensual",
           type: "monthly",
           maxPoints: 480,
-          page: "Pág. 8–9",
-          summary: "12 informes electrónicos (primeros 5 días del mes siguiente, 40 pts c/u, mín. 5 fotos de acción).",
-          detail: "Enviar dentro de los primeros 5 días del mes siguiente con acuse de recibo, membresía, bautismos (o 0), cursos bíblicos y mínimo 5 fotografías reales sin posar. Fuera de plazo pierde 10 pts; información repetida pierde los 40 pts."
+          page: "Págs. 8–9",
+          summary: "12 informes mensuales dentro de los primeros 5 días del mes siguiente (40 pts c/u).",
+          detail: "Incluye membresía, bautismos (o reportar cero), cursos bíblicos y mín. 5 fotos reales de actividades (sin posar). Fuera de plazo pierde 10 pts; información repetida pierde los 40 pts."
         },
         {
           id: "req04",
@@ -1424,11 +1988,11 @@
           title: "Uniforme",
           maxPoints: 200,
           page: "Pág. 9",
-          summary: "Uniforme de gala completo DIA (ed. 2023), 3 fotografías grupales y uniforme deportivo.",
-          detail: "Contar con el uniforme de gala completo (pañoleta, tubo, banda e insignias reglamentarias DIA 2023), evaluar uniforme deportivo (emblemas A4, C4, G4) y enviar al menos 3 fotos del club desde distintos ángulos.",
+          summary: "Uniforme de gala completo y deportivo conforme al Reglamento DIA 2023 + 3 fotografías.",
+          detail: "Incluye pañoleta, tubo, banda e insignias reglamentarias. Enviar al menos 3 fotografías de todo el club uniformado desde diferentes ángulos.",
           subitems: [
-            { id: "galaFotos", label: "Club con uniforme de gala completo y envío de mín. 3 fotografías desde diferentes ángulos", points: 150 },
-            { id: "deportivo", label: "Uniforme de actividades (deportivo) conforme al Reglamento DIA 2023", points: 50 }
+            { id: "gala", label: "Uniforme de gala completo (Reglamento DIA 2023) y envío de mín. 3 fotografías oficiales", points: 150 },
+            { id: "deportivo", label: "Uniforme de actividades (deportivo) reglamentario con emblema oficial (A4 / C4 / G4)", points: 50 }
           ]
         },
         {
@@ -1436,20 +2000,20 @@
           num: "05",
           title: "Conexión Bíblica 2027",
           maxPoints: 500,
-          page: "Pág. 9–11",
+          page: "Págs. 9–11",
           summary: isGM
-            ? "Apocalipsis 1–22 y El Conflicto de los Siglos caps. 24–43 (RV 1995 • Final UMN: 19 jun)."
+            ? "Apocalipsis 1–22 (RV 1995) y Conflicto de los Siglos caps. 24–43 (Compartido con Sociedad JA • Final UMN: 19 jun)."
             : isAv
-            ? "Apocalipsis (1, 12, 14, 21, 22) y 6 caps. Conflicto de los Siglos con apoyo familiar (RV 1995)."
-            : "Apocalipsis (1–5, 10–14, 19–22) y 11 caps. Conflicto de los Siglos (RV 1995).",
-          detail: "Organizar plan de estudio antes del 28 de febrero, realizar mínimo 8 encuentros de estudio y reflexión, y participar en la etapa local del certamen (versión oficial Reina-Valera 1995).",
+            ? "Apocalipsis 1, 12, 14, 21, 22 (RV 1995) y 6 caps. de El Conflicto de los Siglos con apoyo familiar."
+            : "Apocalipsis 1–5, 10–14, 19–22 (RV 1995) y 11 caps. de El Conflicto de los Siglos.",
+          detail: "Plan de estudio antes del 28 de febrero, al menos 8 encuentros de estudio y reflexión, y participación en la etapa local.",
           subitems: [
             { id: "planEstudio", label: "Plan de estudio organizado y compartido a más tardar el 28 de febrero", points: 100 },
-            { id: "etapaLocal", label: "Participación en etapa local y registro mensual de participantes y evidencias", points: 120 }
+            { id: "etapaLocal", label: "Organización/participación en etapa local y registro en informes mensuales", points: 120 }
           ],
           counter: {
             id: "encuentros8",
-            label: "Encuentros de estudio y reflexión realizados (mín. 8 × 35 pts)",
+            label: "8 encuentros de estudio y reflexión bíblica (35 pts por encuentro)",
             maxCount: 8,
             pointsPerUnit: 35
           }
@@ -1460,16 +2024,16 @@
           title: "Rincón de Unidad: discipulado intencional",
           maxPoints: 800,
           page: "Pág. 12",
-          summary: "Unidades con consejero (31 mar), 16 encuentros (mar–nov) y 2 revisiones (30 jun y 30 nov).",
-          detail: "Asignar consejeros/equipos antes del 31 de marzo, realizar 16 reuniones de Rincón de Unidad (pilares de Reconectados) de marzo a noviembre, y efectuar 2 revisiones de acompañamiento con el director.",
+          summary: "Unidades y consejeros antes del 31 mar, 16 encuentros (mar–nov) y 2 revisiones (jun y nov).",
+          detail: "Espacio de oración, Biblia, identidad en Cristo y misión siguiendo pilares de Reconectados.",
           subitems: [
-            { id: "organizacion", label: "Organización de unidades/grupos y asignación de consejeros (antes del 31 de marzo)", points: 200 },
-            { id: "revJunio", label: "1.ª revisión de acompañamiento director + consejeros (antes del 30 de junio)", points: 100 },
-            { id: "revNoviembre", label: "2.ª revisión de acompañamiento director + consejeros (antes del 30 de noviembre)", points: 100 }
+            { id: "organizacion", label: "Organización de unidades/equipos y asignación de consejeros (antes del 31 de marzo)", points: 200 },
+            { id: "rev1", label: "1.ª revisión de acompañamiento director + consejeros (antes del 30 de junio)", points: 100 },
+            { id: "rev2", label: "2.ª revisión de acompañamiento director + consejeros (antes del 30 de noviembre)", points: 100 }
           ],
           counter: {
-            id: "rincones16",
-            label: "Fechas de Rincón de Unidad realizadas de marzo a noviembre (16 × 25 pts)",
+            id: "fechas16",
+            label: "16 fechas realizadas de Rincón de Unidad de marzo a noviembre (25 pts c/u)",
             maxCount: 16,
             pointsPerUnit: 25
           }
@@ -1479,17 +2043,17 @@
           num: "07",
           title: "Cursos bíblicos",
           maxPoints: 400,
-          page: "Pág. 12–13",
+          page: "Págs. 12–13",
           summary: isGM
-            ? "Curso «Jesús: El Carpintero...» o «El sentido de la fe» + participar como instructores bíblicos."
+            ? "Curso «Jesús: El Carpintero que cambió la historia» o «El sentido de la fe» + apoyo como instructores."
             : isAv
-            ? "Implementar curso bíblico «Aprendí de la Biblia» para todos los integrantes."
-            : "Menores (10–12): «Campamento con el Creador»; Juniors (13–15): «Jesús: El Carpintero...» o «Conectados».",
-          detail: "Organizar clase bíblica regular dentro del programa del club para todos los miembros (bautizados o no; Guías Mayores apoyan además como instructores), reportando avances mensuales e informe final.",
+            ? "Curso bíblico «Aprendí de la Biblia» para todos los integrantes."
+            : "Menores (10–12): «Campamento con el Creador» | Juniors (13–15): «Jesús: El Carpintero...» o «Conectados».",
+          detail: "La puntuación se otorga por el cumplimiento del programa y acompañamiento espiritual durante el año, no por cantidad de bautismos.",
           subitems: [
-            { id: "orgClase", label: "Organización de la clase bíblica en el club y registro inicial de estudiantes", points: 100 },
-            { id: "desarrollo", label: "Desarrollo sistemático y seguimiento espiritual del curso durante el año", points: 200 },
-            { id: "informeFinal", label: "Informe final de avances, cursos concluidos y ceremonia/graduación sugerida", points: 100 }
+            { id: "claseOrg", label: "Organización de la clase bíblica dentro del programa y registro de estudiantes", points: 100 },
+            { id: "desarrollo", label: "Desarrollo constante del curso durante el año y reporte mensual de lecciones", points: 200 },
+            { id: "informeFinal", label: "Informe final de avances, cursos concluidos y ceremonia/graduación", points: 100 }
           ]
         },
         {
@@ -1497,12 +2061,12 @@
           num: "08",
           title: "Campamento e integración de clubes",
           maxPoints: 900,
-          page: "Pág. 13–14",
+          page: "Págs. 13–14",
           summary: "Campamento local con énfasis espiritual (600 pts) + Participación en Camporee local (300 pts).",
-          detail: "Realizar campamento local votado en junta (con seguro vigente, lema espiritual, Rincón de Unidad y llamado de entrega) y participar en el Camporee oficial de la Asociación o Misión (requisito indispensable para Club de Honor).",
+          detail: "El campamento local debe contar con voto de junta de iglesia, seguro vigente, lema espiritual y Rincón de Unidad. El Camporee local es indispensable para Club de Honor.",
           subitems: [
-            { id: "campLocal", label: "Campamento local realizado (votado en junta) e informado con programa y objetivo espiritual", points: 600 },
-            { id: "camporee", label: "Participación oficial del club en el Camporee de la Asociación o Misión (Fundamental Club de Honor)", points: 300 }
+            { id: "campLocal", label: "Campamento local realizado (con voto de junta, seguro, objetivo espiritual e informe)", points: 600 },
+            { id: "camporee", label: "Participación del club en el Camporee oficial de la Asociación o Misión", points: 300 }
           ]
         },
         {
@@ -1510,17 +2074,17 @@
           num: "09",
           title: "Mayordomía JA: mayordomos fieles",
           maxPoints: 500,
-          page: "Pág. 14–15",
+          page: "Págs. 14–15",
           summary: isAv
-            ? "4 experiencias prácticas con familias (mar, may, ago, oct) + evaluación y compromiso final."
+            ? "4 experiencias prácticas familiares (mar, may, ago, oct) + evaluación y compromiso al 30 nov."
             : "4 experiencias prácticas + especialidad «Mayordomía JA I: énfasis en el tiempo» + informe especial.",
-          detail: "Desarrollar 4 experiencias formativas (tiempo/comunión en marzo, dones/servicio en mayo, salud/creación en agosto, recursos/fidelidad en octubre; en Conquistadores y GM cursar especialidad Mayordomía JA I) con cierre al 30 nov.",
+          detail: "Fortalecer administración del tiempo, dones, salud, creación y recursos sin solicitar montos individuales.",
           subitems: [
-            { id: "expMarzo", label: "Experiencia 1 (Marzo): Tiempo y comunión con Dios", points: 100 },
-            { id: "expMayo", label: "Experiencia 2 (Mayo): Dones, talentos y servicio", points: 100 },
-            { id: "expAgosto", label: "Experiencia 3 (Agosto): Salud y cuidado de la creación", points: 100 },
-            { id: "expOctubre", label: isAv ? "Experiencia 4 (Octubre): Recursos, generosidad y fidelidad" : "Experiencia 4 (Octubre): Recursos/fidelidad + Especialidad «Mayordomía JA I»", points: 100 },
-            { id: "compromisoFinal", label: "Evaluación, testimonio/reflexión y compromiso práctico en informe especial", points: 100 }
+            { id: "expMar", label: "Experiencia 1 (Marzo): Administración del tiempo y comunión", points: 100 },
+            { id: "expMay", label: "Experiencia 2 (Mayo): Dones, talentos y servicio", points: 100 },
+            { id: "expAgo", label: "Experiencia 3 (Agosto): Salud y cuidado de la creación", points: 100 },
+            { id: "expOct", label: "Experiencia 4 (Octubre): Recursos, generosidad y fidelidad", points: 100 },
+            { id: "compromiso", label: isAv ? "Evaluación, testimonio y compromiso práctico final (cierre 30 nov)" : "Especialidad «Mayordomía JA I: énfasis en el tiempo», evaluación y compromiso final", points: 100 }
           ]
         },
         {
@@ -1529,12 +2093,14 @@
           title: "Viva JA: capacitación y aplicación del liderazgo",
           maxPoints: 500,
           page: "Pág. 15",
-          summary: "Cumbres del campo (100), módulos Viva JA 2 may, 4 sep, 5 dic (300) y EMC + 2 mejoras (100).",
-          detail: "Participar en cumbres locales, módulos virtuales Viva JA 2027 (UMN: 2 may y 5 dic; DIA: 4 sep), contar con Capacitación Básica EMC y certificaciones por función, y anexar plan con 2 mejoras aplicadas al club.",
+          summary: "Cumbres locales, 3 módulos virtuales Viva JA (2 may, 4 sep, 5 dic), EMC y 2 mejoras aplicadas.",
+          detail: "Aplica a directivas, consejeros e instructores con constancias anexadas al informe mensual.",
           subitems: [
-            { id: "cumbres", label: "Participación de directiva/consejeros en las cumbres de liderazgo del campo local", points: 100 },
-            { id: "modulosViva", label: "Participación en módulos virtuales oficiales Viva JA 2027 (2 may, 4 sep y 5 dic)", points: 300 },
-            { id: "emcMejoras", label: "Capacitación Básica (EMC), certificaciones especializadas y plan con 2 mejoras aplicadas", points: 100 }
+            { id: "cumbres", label: "Participación en las cumbres de liderazgo del campo local", points: 100 },
+            { id: "vivaMay", label: "Módulo virtual oficial Viva JA 2027 — Unión (2 de mayo)", points: 100 },
+            { id: "vivaSep", label: "Módulo virtual oficial Viva JA 2027 — División (4 de septiembre)", points: 100 },
+            { id: "vivaDic", label: "Módulo virtual oficial Viva JA 2027 — Unión (5 de diciembre)", points: 100 },
+            { id: "emc", label: "Capacitación Básica EMC + certificaciones por función y plan con 2 mejoras realizadas", points: 100 }
           ]
         },
         {
@@ -1543,22 +2109,22 @@
           title: "Manos que ayudan: servicio a la comunidad",
           type: "service",
           maxPoints: 1200,
-          page: "Pág. 15–16",
-          summary: "4 «Sábado en tu comunidad» (500) + 4 fechas oficiales de servicio (500) + resumen al 30 oct (200).",
-          detail: "Realizar 4 acciones trimestrales de Sábado en tu comunidad (125 pts c/u), participar en las 4 fechas oficiales de servicio comunitario (125 pts c/u) y entregar resumen de impacto y seguimiento a más tardar el 30 de octubre (200 pts).",
+          page: "Págs. 15–16",
+          summary: "4 acciones «Sábado en tu comunidad» (500), 4 fechas oficiales (500) y resumen al 30 oct (200).",
+          detail: "Adoptar el servicio comunitario periódico en coordinación con la iglesia local y dar seguimiento digno a las personas beneficiadas.",
           serviceItems: [
-            { id: "sabTrim1", label: "Sábado en tu comunidad — 1.er Trimestre (Enero)", points: 125 },
-            { id: "sabTrim2", label: "Sábado en tu comunidad — 2.º Trimestre (Abril)", points: 125 },
-            { id: "sabTrim3", label: "Sábado en tu comunidad — 3.er Trimestre (Julio)", points: 125 },
-            { id: "sabTrim4", label: "Sábado en tu comunidad — 4.º Trimestre (Octubre)", points: 125 },
-            { id: "diaMundialJuv", label: "Día Mundial de la Juventud (Servicio comunitario)", points: 125 },
+            { id: "sab1", label: "Sábado en tu comunidad — 1.er Trimestre (Enero)", points: 125 },
+            { id: "sab2", label: "Sábado en tu comunidad — 2.º Trimestre (Abril)", points: 125 },
+            { id: "sab3", label: "Sábado en tu comunidad — 3.er Trimestre (Julio)", points: 125 },
+            { id: "sab4", label: "Sábado en tu comunidad — 4.º Trimestre (Octubre)", points: 125 },
+            { id: "diaJuv", label: "Día Mundial de la Juventud (Global Youth Day)", points: 125 },
             {
-              id: "diaNivel",
-              label: isGM
-                ? "Acompañamiento/organización en servicio del Día Mundial del Aventurero o Conquistador"
-                : isAv
-                ? "Día Mundial del Aventurero (Servicio e impacto)"
-                : "Día Mundial del Conquistador (Servicio e impacto)",
+              id: "diaClub",
+              label: isAv
+                ? "Día Mundial del Aventurero (servicio comunitario)"
+                : isGM
+                ? "Liderazgo/acompañamiento GM en servicio del Día del Aventurero o Conquistador"
+                : "Día Mundial del Conquistador (servicio comunitario)",
               points: 125
             },
             { id: "opBalsamo", label: "Operación Bálsamo", points: 125 },
@@ -1573,11 +2139,11 @@
               title: "Proyecto de retención EBV: Te presento a mi club",
               type: "support_only",
               maxPoints: 0,
-              page: "Pág. 5 y 17",
-              summary: "Guías Mayores colaboran como equipo de apoyo en la EBV comunitaria (sin puntaje independiente).",
-              detail: "Conforme a las páginas 5 y 17 del manual, Guías Mayores colaboran como equipo de apoyo para los clubes de Aventureros y Conquistadores en la EBV comunitaria, sobre una base total de 6,480 puntos.",
+              page: "Págs. 5 y 17",
+              summary: "Guías Mayores colabora como equipo de apoyo en la EBV comunitaria (sin puntaje independiente).",
+              detail: "Conforme a las páginas 5 y 17, EBV no otorga puntaje independiente a Guías Mayores (su base máxima es 6,480 pts), pero participan apoyando a Aventureros y Conquistadores.",
               subitems: [
-                { id: "apoyoGM", label: "Participación acreditada como equipo de apoyo en la EBV comunitaria y clausura", points: 0 }
+                { id: "apoyoGM", label: "Colaboración activa de Guías Mayores como equipo de apoyo en la EBV comunitaria", points: 0 }
               ]
             }
           : {
@@ -1586,14 +2152,14 @@
               title: "Proyecto de retención EBV: Te presento a mi club",
               maxPoints: 600,
               page: "Pág. 17",
-              summary: "EBV fuera del templo (30 días antes), clausura con pañoleta, «Por un día» y seguimiento a 30 y 60 días.",
-              detail: "Coordinar la EBV en un espacio comunitario con 30 días de anticipación, participar con pañoleta, celebrar «Aventurero y Conquistador por un día» el domingo siguiente y dar seguimiento a familias a los 30 y 60 días.",
+              summary: "EBV fuera del templo, clausura con pañoleta, «Club por un día» y seguimientos a 30 y 60 días.",
+              detail: "Coordinar con al menos 30 días de anticipación con Ministerio Infantil y del Adolescente en parque, barrio o escuela.",
               subitems: [
-                { id: "sedeComunitaria", label: "Planeación (30 días antes) y elección de sede comunitaria autorizada fuera del templo", points: 100 },
-                { id: "clausuraInv", label: "Participación activa en semana EBV con pañoleta, clausura e invitación/iniciación", points: 200 },
-                { id: "porUnDia", label: "Programa «Aventurero y Conquistador por un día» el domingo posterior a la clausura", points: 100 },
-                { id: "seg30", label: "1.er seguimiento a familias e interesados a los 30 días de la EBV", points: 100 },
-                { id: "seg60", label: "2.º seguimiento de retención e integrados a los 60 días de la EBV", points: 100 }
+                { id: "sede", label: "Planeación anticipada (30 días) y elección de sede comunitaria fuera del templo", points: 100 },
+                { id: "semana", label: "Participación activa con pañoleta en EBV, clausura e invitación al club", points: 200 },
+                { id: "unDia", label: "Programa «Aventurero y Conquistador por un día» el domingo posterior a la clausura", points: 100 },
+                { id: "seg30", label: "1.er seguimiento a familias e interesados (a los 30 días de la EBV)", points: 100 },
+                { id: "seg60", label: "2.º seguimiento de retención y reporte de integrados (a los 60 días de la EBV)", points: 100 }
               ]
             },
         {
@@ -1601,24 +2167,22 @@
           num: "13",
           title: "Una Voz 27: Embajadores y Clubes de Esperanza",
           maxPoints: 600,
-          page: "Pág. 17–18",
+          page: "Págs. 17–18",
           summary: isGM
-            ? "Equipos «7 en misión» en Campaña Nacional Digital (18 al 25 de septiembre de 2027)."
-            : "Equipos «7 en misión» en Campaña Digital UMN (13 al 20 de noviembre de 2027).",
-          detail: isGM
-            ? "Del 18 al 25 de septiembre de 2027 establecer puntos de transmisión y misión en equipos de 7 integrantes, reportar asistencia y decisiones en tiempo real cada noche y entregar informe global de seguimiento."
-            : "Del 13 al 20 de noviembre de 2027 establecer puntos de transmisión y misión en equipos de 7 integrantes con apoyo de consejeros y padres, reportar cada noche en tiempo real y entregar informe global de seguimiento.",
+            ? "Equipos «7 en misión» en Campaña Nacional de Evangelismo Digital (18 al 25 de septiembre 2027)."
+            : "Equipos «7 en misión» en Campaña de Evangelismo Digital UMN (13 al 20 de noviembre 2027).",
+          detail: "Establecer puntos de transmisión y misión, reportar diariamente en tiempo real al campo y entregar informe global de seguimiento.",
           subitems: [
-            { id: "puntosMision", label: "Planeación con oración y elección de los Centros de Esperanza / puntos de misión", points: 100 },
-            { id: "equipos7", label: "Conformación de equipos misioneros «7 en misión» e invitación a amigos y vecinos", points: 100 },
-            { id: "reporteReal", label: "Reporte diario en tiempo real al director de Ministerios Juveniles del campo", points: 100 },
-            { id: "informeGlobal", label: "Entrega de informe global final y coordinación de seguimiento con iglesia local y pastor", points: 100 }
+            { id: "planeacion", label: "Planeación y elección intencional de los puntos de transmisión y misión", points: 100 },
+            { id: "equipos7", label: "Conformación de equipos de 7 integrantes e invitación a amigos y vecinos", points: 100 },
+            { id: "tiempoReal", label: "Reporte diario en tiempo real al director de Ministerios Juveniles del campo", points: 100 },
+            { id: "informeFinal", label: "Informe global final y coordinación del seguimiento misionero con la iglesia local", points: 100 }
           ],
           counter: {
             id: "noches8",
             label: isGM
-              ? "Participación activa durante las 8 noches de campaña (18–25 sep • 25 pts por noche)"
-              : "Participación activa durante las 8 noches de campaña (13–20 nov • 25 pts por noche)",
+              ? "8 noches de participación activa en campaña (18–25 sep • 25 pts por noche)"
+              : "8 noches de participación activa en campaña (13–20 nov • 25 pts por noche)",
             maxCount: 8,
             pointsPerUnit: 25
           }
@@ -1632,23 +2196,23 @@
         {
           id: "emb01",
           num: "E1",
-          title: "1. Una Voz 27: Discípulos Creativos",
+          title: "Una Voz 27: Discípulos Creativos",
           maxPoints: 600,
-          page: "Pág. 19–20",
+          page: "Págs. 19–20",
           summary: isAv
-            ? "Capacitación UMN, 4 retos creativos supervisados (ene–nov) y contenidos para campañas sep/nov."
-            : "Capacitación UMN, 4 retos creativos mensuales (ene–nov), contenidos campañas sep/nov y redes.",
-          detail: "Participar en capacitaciones de evangelismo digital UMN designando un coordinador, cumplir al menos 4 retos creativos en distintos meses (ene–nov), difundir contenidos para septiembre y noviembre con permisos paternos en menores.",
+            ? "4 retos creativos supervisados por padres/líderes + contenidos para campañas sep y nov."
+            : "Capacitación digital, 4 retos mensuales (ene–nov) y contenidos para campañas de sep y nov.",
+          detail: "Uso de dones creativos y medios digitales para compartir esperanza en Jesús (con autorización paterna en menores de edad).",
           subitems: [
-            { id: "capResp", label: "Participación en capacitaciones UMN de evangelismo digital y designación de responsable", points: 100 },
-            { id: "campSep", label: "Producción y difusión de contenido creativo para la campaña digital de septiembre (100 pts)", points: 100 },
-            { id: "campNov", label: "Producción y difusión de contenido creativo para la campaña digital UMN de noviembre (100 pts)", points: 100 },
-            { id: "partIndiv", label: "Promoción de la participación creativa individual de los miembros del club", points: 50 },
-            { id: "infEvid", label: "Entrega del informe final con evidencias y autorizaciones de padres/tutores", points: 50 }
+            { id: "capacitacion", label: "Participación en capacitaciones de evangelismo digital UMN y designación de responsable", points: 100 },
+            { id: "campSep", label: "Producción y difusión de contenido creativo para la campaña digital de septiembre", points: 100 },
+            { id: "campNov", label: "Producción y difusión de contenido creativo para la campaña digital de noviembre", points: 100 },
+            { id: "individual", label: "Promoción de la participación creativa individual de los miembros del club", points: 50 },
+            { id: "informe", label: "Entrega del informe final con evidencias y autorizaciones correspondientes", points: 50 }
           ],
           counter: {
             id: "retos4",
-            label: "Cumplimiento de 4 retos creativos mensuales entre enero y noviembre (50 pts por reto)",
+            label: "Cumplimiento de 4 retos creativos mensuales entre enero y noviembre (50 pts c/u)",
             maxCount: 4,
             pointsPerUnit: 50
           }
@@ -1656,25 +2220,48 @@
         {
           id: "emb02",
           num: "E2",
-          title: "2. Una Voz 27: Cortometraje Evangelístico",
+          title: "Una Voz 27: Cortometraje evangelístico",
           maxPoints: 600,
           page: "Pág. 20",
-          summary: "Cortometraje «All Things New – Jesus Forever» (propio o conjunto). Entrega límite: 18 de julio 2027.",
-          detail: isAv
-            ? "Aventureros colaboran con supervisión familiar y adulta en una producción conjunta dirigida por otro club o la iglesia bajo el lema «Nuevas todas las cosas – Jesús por siempre», entregando antes del 18 de julio de 2027."
-            : "Desarrollar un cortometraje evangelístico (o producción conjunta documentada) bajo el lema «All Things New – Jesus Forever», entregándolo al campo local a más tardar el 18 de julio de 2027 (presentación DIA: 18–23 ago).",
+          summary: isAv
+            ? "Colaboración supervisada en cortometraje «All Things New – Jesus Forever» (entrega: 18 jul 2027)."
+            : "Producción o colaboración en cortometraje «All Things New – Jesus Forever» (entrega: 18 jul 2027).",
+          detail: "Presentar al Departamento JA del campo local a más tardar el 18 de julio de 2027 (etapa DIA: 18–23 ago). El puntaje no depende de ganar.",
           subitems: [
-            { id: "guion", label: "Planeación y elaboración del guion con enfoque bíblico y evangelístico", points: 100 },
-            { id: "produccion", label: "Producción del cortometraje y participación activa de los integrantes del club", points: 250 },
-            { id: "entrega18Jul", label: "Presentación del cortometraje al campo local a más tardar el 18 de julio de 2027", points: 100 },
-            { id: "difusionRedes", label: "Difusión coordinada del cortometraje en canales oficiales y redes sociales", points: 100 },
-            { id: "informeDerechos", label: "Entrega de informe con evidencias, derechos de autor musicales y permisos de imagen", points: 50 }
+            { id: "guion", label: "Planeación y elaboración del guion con enfoque evangelístico («All Things New – Jesus Forever»)", points: 100 },
+            { id: "produccion", label: "Producción del cortometraje y participación activa (o colaboración documentada) del club", points: 250 },
+            { id: "presentacion", label: "Presentación al Departamento JA del campo local a más tardar el 18 de julio de 2027", points: 100 },
+            { id: "difusion", label: "Difusión coordinada del cortometraje en canales oficiales y redes sociales", points: 100 },
+            { id: "informe", label: "Entrega del informe con evidencias, derechos de autor y autorizaciones de imagen", points: 50 }
           ]
         }
       ];
     }
 
     const LOCAL_STORAGE_KEY = "nissim_rod_mch2027_backup_v1";
+
+    function createEmptySociedadState() {
+      return {
+        marks: {},
+        notes: {},
+        links: {},
+        director: "",
+        fesja: "",
+        driveLink: ""
+      };
+    }
+
+    function normalizeSociedadState(rawSj) {
+      const def = createEmptySociedadState();
+      if (!rawSj || typeof rawSj !== "object") return def;
+      return {
+        ...def,
+        ...rawSj,
+        marks: { ...(rawSj.marks || {}) },
+        notes: { ...(rawSj.notes || {}) },
+        links: { ...(rawSj.links || {}) }
+      };
+    }
 
     function createEmptyDivisionState() {
       const months = {};
@@ -1695,7 +2282,8 @@
       const base = {
         aventureros: createEmptyDivisionState(),
         conquistadores: createEmptyDivisionState(),
-        guias: createEmptyDivisionState()
+        guias: createEmptyDivisionState(),
+        sociedad: createEmptySociedadState()
       };
       try {
         const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -1722,6 +2310,9 @@
             };
           }
         });
+        if (parsed.sociedad) {
+          base.sociedad = normalizeSociedadState(parsed.sociedad);
+        }
       } catch (e) {
         console.warn("No se pudo restaurar copia local:", e);
       }
@@ -1890,6 +2481,9 @@
                 };
               }
             });
+            if (remote.sociedad) {
+              appState.sociedad = normalizeSociedadState(remote.sociedad);
+            }
 
             lastSyncTimestamp = remote.updatedAt || Date.now();
             try {
@@ -1927,6 +2521,7 @@
             aventureros: appState.aventureros,
             conquistadores: appState.conquistadores,
             guias: appState.guias,
+            sociedad: appState.sociedad,
             updatedAt: now,
             updatedBy: currentUser.uid
           }, { merge: true });
@@ -2087,6 +2682,61 @@
       };
     }
 
+    // Cálculo oficial Sociedad de Jóvenes de Excelencia (Pág. 34–36: proporcional sobre 9 meses o 3 trimestres)
+    function calculateSociedadTotals() {
+      const sj = appState.sociedad || createEmptySociedadState();
+      let totalPoints = 0;
+      let fullCriteriaCount = 0;
+      const criteriaResults = {};
+
+      SOCIEDAD_CRITERIA.forEach((crit) => {
+        const periods = crit.periodType === "quarterly" ? SJ_EVAL_QUARTERS : SJ_EVAL_MONTHS;
+        let checkedCount = 0;
+        periods.forEach((p) => {
+          if (sj.marks[`${crit.id}.${p.key}`]) checkedCount++;
+        });
+        // Fórmula oficial Pág. 35: ej. 200 * 6 / 9 = 133 pts
+        const points = Math.round((crit.maxPoints * checkedCount) / periods.length);
+        const isComplete = checkedCount === periods.length;
+        const isPartial = checkedCount > 0 && checkedCount < periods.length;
+        if (isComplete) fullCriteriaCount++;
+        totalPoints += points;
+        criteriaResults[crit.id] = {
+          points,
+          maxPoints: crit.maxPoints,
+          checkedCount,
+          totalPeriods: periods.length,
+          isComplete,
+          isPartial
+        };
+      });
+
+      const maxPoints = 1250;
+      const percentage = (totalPoints / maxPoints) * 100;
+      let tierKey = "none";
+      let tierName = "En ruta (< 750 pts)";
+      if (totalPoints >= 1125) {
+        tierKey = "excelencia";
+        tierName = "★ Sociedad de Jóvenes de Excelencia";
+      } else if (totalPoints >= 940) {
+        tierKey = "destacada";
+        tierName = "Sociedad de Jóvenes Destacada";
+      } else if (totalPoints >= 750) {
+        tierKey = "crecimiento";
+        tierName = "Sociedad de Jóvenes en Crecimiento";
+      }
+
+      return {
+        totalPoints,
+        maxPoints,
+        percentage,
+        fullCriteriaCount,
+        tierKey,
+        tierName,
+        criteriaResults
+      };
+    }
+
     /* =========================================================================
        5. ACCIONES INTERACTIVAS DE USUARIO
        ========================================================================= */
@@ -2109,15 +2759,19 @@
       const genView = document.getElementById("view-general");
       const divView = document.getElementById("view-division");
       const embView = document.getElementById("view-embajadores");
+      const sjView = document.getElementById("view-sociedad");
 
       genView.classList.add("hidden");
       divView.classList.add("hidden");
       embView.classList.add("hidden");
+      sjView.classList.add("hidden");
 
       if (tabKey === "general") {
         genView.classList.remove("hidden");
       } else if (tabKey === "embajadores") {
         embView.classList.remove("hidden");
+      } else if (tabKey === "sociedad") {
+        sjView.classList.remove("hidden");
       } else {
         divView.classList.remove("hidden");
       }
@@ -2141,19 +2795,19 @@
         titleEl.textContent = "Club JA Nissim - Rod — Sección General";
         subEl.textContent = "Requisitos Generales, Objetivo Mínimo 85%, Conexión Bíblica y Calendario 2027 (Págs. 1–20)";
       } else if (activeTab === "embajadores") {
-        mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-950 p-1 flex items-center justify-center shadow-md border border-amber-400/50 overflow-hidden transition-colors";
-        logoImg.src = PROCESSED_LOGOS.general;
-        secondaryNr.classList.add("hidden");
-        secondaryNr.classList.remove("flex");
-        titleEl.textContent = "Club JA Nissim - Rod — Sección General";
-        subEl.textContent = "Requisitos Generales, Objetivo Mínimo 85%, Conexión Bíblica y Calendario 2027 (Págs. 1–20)";
-      } else if (activeTab === "embajadores") {
         mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-950 p-1.5 flex items-center justify-center shadow-md border border-amber-400/50 overflow-hidden transition-colors";
         logoImg.src = PROCESSED_LOGOS.general;
         secondaryNr.classList.add("hidden");
         secondaryNr.classList.remove("flex");
         titleEl.textContent = "Nissim - Rod — Embajadores de Esperanza";
         subEl.textContent = "Distinción Especial Una Voz 27 • 1,200 pts por separado (Págs. 19–20 Manual Club de Honor 2027)";
+      } else if (activeTab === "sociedad") {
+        mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-md border-2 border-yellow-400 overflow-hidden transition-colors";
+        logoImg.src = PROCESSED_LOGOS.sociedad;
+        secondaryNr.classList.remove("hidden");
+        secondaryNr.classList.add("flex");
+        titleEl.textContent = "Sociedad de Jóvenes de Excelencia — Culto Joven";
+        subEl.textContent = "Evaluación Oficial Enero – Septiembre (9 Informes • Máx. 1,250 pts) • Manual Culto Joven UMN (Págs. 32–36)";
       } else {
         const meta = DIVISION_META[activeTab];
         mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/95 p-1.5 flex items-center justify-center shadow-md border border-white/30 overflow-hidden transition-colors";
@@ -2165,13 +2819,17 @@
       }
 
       // Actualizar estilos activos de pestañas
-      ["general", "aventureros", "conquistadores", "guias", "embajadores"].forEach((t) => {
+      ["general", "aventureros", "conquistadores", "guias", "sociedad", "embajadores"].forEach((t) => {
         const btn = document.getElementById(`tabBtn-${t}`);
         if (!btn) return;
         if (t === activeTab) {
           btn.className = "tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2.5 bg-white text-zinc-950 shadow-sm cursor-pointer";
         } else {
-          const extraBorder = t === "embajadores" ? " border border-amber-400/40" : "";
+          const extraBorder = t === "embajadores"
+            ? " border border-amber-400/40"
+            : t === "sociedad"
+            ? " border border-yellow-400/40"
+            : "";
           btn.className = "tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-white/85 hover:bg-white/15 cursor-pointer" + extraBorder;
         }
       });
@@ -2300,7 +2958,81 @@
 
     window.toggleExpandRow = function(rowKey) {
       expandedRows[rowKey] = !expandedRows[rowKey];
-      renderDivisionView();
+      if (activeTab === "sociedad") renderSociedadView();
+      else renderDivisionView();
+    };
+
+    // Acciones interactivas de Sociedad de Jóvenes de Excelencia
+    window.toggleSociedadPeriod = function(critId, periodKey) {
+      const key = `${critId}.${periodKey}`;
+      appState.sociedad.marks[key] = !appState.sociedad.marks[key];
+      renderAll();
+      persistStateToCloud();
+    };
+
+    window.toggleSociedadMaster = function(critId) {
+      const crit = SOCIEDAD_CRITERIA.find(c => c.id === critId);
+      if (!crit) return;
+      const periods = crit.periodType === "quarterly" ? SJ_EVAL_QUARTERS : SJ_EVAL_MONTHS;
+      const allChecked = periods.every(p => !!appState.sociedad.marks[`${crit.id}.${p.key}`]);
+      const target = !allChecked;
+      periods.forEach(p => {
+        appState.sociedad.marks[`${crit.id}.${p.key}`] = target;
+      });
+      renderAll();
+      persistStateToCloud();
+    };
+
+    window.toggleSociedadWholeMonth = function(monthKey) {
+      const monthlyCrits = SOCIEDAD_CRITERIA.filter(c => c.periodType === "monthly");
+      const allDone = monthlyCrits.every(c => !!appState.sociedad.marks[`${c.id}.${monthKey}`]);
+      const target = !allDone;
+      monthlyCrits.forEach(c => {
+        appState.sociedad.marks[`${c.id}.${monthKey}`] = target;
+      });
+      renderAll();
+      persistStateToCloud();
+    };
+
+    window.saveSociedadNote = function(critId, val) {
+      appState.sociedad.notes[critId] = val;
+      persistStateToCloud();
+      showToast("Observación guardada");
+    };
+
+    window.saveSociedadLink = function(critId, val) {
+      appState.sociedad.links[critId] = val.trim();
+      renderAll();
+      persistStateToCloud();
+      showToast("Enlace de evidencia guardado");
+    };
+
+    window.saveSociedadMeta = function(field, val) {
+      appState.sociedad[field] = val.trim();
+      renderAll();
+      persistStateToCloud();
+      showToast("Datos de Sociedad JA actualizados");
+    };
+
+    window.promptResetSociedad = function() {
+      const modal = document.getElementById("confirmModal");
+      document.getElementById("modalTitle").textContent = "Reiniciar Sociedad de Jóvenes";
+      document.getElementById("modalMessage").textContent = "¿Deseas poner en cero todas las marcas mensuales y trimestrales de Sociedad de Jóvenes de Excelencia? Los datos de los clubes no se verán afectados.";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      document.getElementById("modalCancelBtn").onclick = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+      document.getElementById("modalConfirmBtn").onclick = () => {
+        appState.sociedad = createEmptySociedadState();
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        renderAll();
+        persistStateToCloud();
+        showToast("Sociedad de Jóvenes reiniciada");
+      };
     };
 
     // Modal de confirmación sin usar confirm()
@@ -2351,510 +3083,541 @@
       const embTabBadge = document.getElementById("tabScore-embajadores");
       if (embTabBadge) embTabBadge.textContent = `${accreditedEmbCount}/3`;
 
+      const sjTotals = calculateSociedadTotals();
+      const sjTabBadge = document.getElementById("tabScore-sociedad");
+      if (sjTabBadge) sjTabBadge.textContent = `${sjTotals.totalPoints.toLocaleString()} pts`;
+
       if (activeTab === "general") {
         renderConsolidatedCards();
         renderGeneralManualAccordion();
+        renderGeneralSociedadAccordion();
         renderCalendar2027();
       } else if (activeTab === "embajadores") {
         renderEmbajadoresDedicatedView();
+      } else if (activeTab === "sociedad") {
+        renderSociedadView();
       } else {
         renderDivisionView();
       }
     }
 
-    // 6.1 Renderizar Tarjetas Consolidadas en Blanco y Negro (Pestaña General con marcador 85% y Embajadores)
+    // 6.1 Renderizar Tarjetas Consolidadas en Blanco y Negro (3 Divisiones + Franja Sociedad de Jóvenes)
     function renderConsolidatedCards() {
-      const container = document.getElementById("consolidatedCardsGrid");
-      const divs = ["aventureros", "conquistadores", "guias"];
+      const grid = document.getElementById("consolidatedCardsGrid");
+      const sjStrip = document.getElementById("consolidatedSociedadStrip");
+      if (!grid) return;
 
-      container.innerHTML = divs.map((divKey) => {
+      grid.innerHTML = ["aventureros", "conquistadores", "guias"].map((divKey) => {
         const t = calculateDivisionTotals(divKey);
-        const barPct = Math.min(100, t.percentage).toFixed(1);
-        const exactPct = t.percentage.toFixed(1);
         const diff85 = t.netPoints - t.meta.min85;
-        const deltaText = diff85 >= 0
-          ? `✓ Meta 85% superada (+${diff85.toLocaleString()} pts)`
-          : `Faltan ${Math.abs(diff85).toLocaleString()} pts para el 85%`;
-
-        const embBarPct = Math.min(100, t.embPercentage).toFixed(1);
+        const barWidth = Math.min(100, t.percentage).toFixed(1);
 
         return `
-          <div class="rounded-2xl border-2 border-zinc-900 bg-zinc-50 p-5 flex flex-col justify-between hover:bg-white transition">
+          <div class="rounded-2xl border-2 border-zinc-900 bg-white p-5 flex flex-col justify-between space-y-4 shadow-2xs">
             <div>
-              <div class="flex items-center justify-between gap-3 pb-3 border-b border-zinc-300">
+              <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <div class="w-12 h-12 rounded-xl bg-white border border-zinc-300 p-1 flex items-center justify-center shrink-0">
+                  <div class="w-12 h-12 rounded-xl border border-zinc-300 bg-zinc-50 p-1.5 flex items-center justify-center shrink-0">
                     <img src="${PROCESSED_LOGOS[divKey]}" alt="${t.meta.name}" class="max-w-full max-h-full object-contain" />
                   </div>
                   <div>
                     <h3 class="text-lg font-black text-zinc-950">${t.meta.name}</h3>
-                    <div class="text-xs font-bold text-zinc-600">Objetivo 85%: ${t.meta.min85.toLocaleString()} / ${t.meta.maxPoints.toLocaleString()} pts</div>
+                    <div class="text-xs text-zinc-600 font-semibold">Objetivo 85%: ${t.meta.min85.toLocaleString()} / ${t.meta.maxPoints.toLocaleString()} pts</div>
                   </div>
                 </div>
-                <div class="text-right">
-                  <span class="px-2.5 py-1 rounded-lg text-sm font-black ${t.min85Reached ? 'bg-zinc-950 text-white' : 'bg-zinc-200 text-zinc-900'}">
-                    ${exactPct}%
-                  </span>
+                <div class="text-right shrink-0">
+                  <div class="px-2.5 py-1 rounded-lg bg-zinc-900 text-white text-sm font-black">${t.percentage.toFixed(1)}%</div>
                   <div class="text-[10px] font-bold text-zinc-500 mt-0.5">Mín. 85.0%</div>
                 </div>
               </div>
 
-              <!-- Barra de progreso Club de Honor con marcador fijo y etiquetado al 85% -->
-              <div class="mt-4">
-                <div class="flex justify-between text-xs font-bold text-zinc-800 mb-3.5">
+              <!-- Barra de progreso con marcador en 85% -->
+              <div class="mt-5">
+                <div class="flex justify-between text-xs font-bold text-zinc-800 mb-3">
                   <span>Puntaje Club de Honor</span>
                   <span>${t.netPoints.toLocaleString()} / ${t.meta.maxPoints.toLocaleString()} pts</span>
                 </div>
-                <div class="relative h-4 bg-zinc-200 rounded-full overflow-visible border border-zinc-400 mb-2">
-                  <div class="h-full w-full rounded-full overflow-hidden">
-                    <div class="h-full bg-zinc-950 transition-all duration-300" style="width: ${barPct}%"></div>
+                <div class="relative h-3.5 bg-zinc-200 rounded-full border border-zinc-300">
+                  <div class="h-full rounded-full overflow-hidden">
+                    <div class="h-full bg-zinc-900 transition-all duration-300" style="width: ${barWidth}%"></div>
                   </div>
-                  <div class="absolute -top-1.5 -bottom-1.5 w-0.5 bg-zinc-950 z-10" style="left: 85%">
-                    <span class="absolute -top-4 -translate-x-1/2 text-[9px] font-black bg-zinc-900 text-white px-1.5 py-0.2 rounded">85%</span>
+                  <div class="absolute -top-1.5 -bottom-1.5 w-0.5 bg-zinc-950" style="left: 85%">
+                    <span class="absolute -top-5 -translate-x-1/2 px-1.5 py-0.2 rounded bg-zinc-950 text-white text-[9px] font-black">85%</span>
                   </div>
                 </div>
-                <div class="text-xs font-extrabold ${diff85 >= 0 ? 'text-zinc-950' : 'text-zinc-700'}">
-                  ${deltaText}
+                <div class="text-xs font-extrabold text-zinc-900 mt-2">
+                  ${diff85 >= 0 ? `✓ Meta 85% superada (+${diff85.toLocaleString()} pts)` : `Faltan ${Math.abs(diff85).toLocaleString()} pts para el 85%`}
                 </div>
               </div>
 
-              <!-- Condiciones Club de Honor -->
-              <div class="grid grid-cols-2 gap-2 mt-3.5 text-xs">
-                <div class="p-2.5 rounded-xl bg-white border border-zinc-300">
+              <div class="grid grid-cols-2 gap-2.5 mt-4 text-xs">
+                <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200">
                   <div class="text-zinc-500 font-semibold">Obligatorios (01–13)</div>
-                  <div class="font-black text-zinc-950 text-sm mt-0.5">${t.mandatoryCompleted} / ${t.meta.mandatoryTotal}</div>
+                  <div class="font-black text-sm text-zinc-950 mt-0.5">${t.mandatoryCompleted} / ${t.meta.mandatoryTotal}</div>
                 </div>
-                <div class="p-2.5 rounded-xl bg-white border border-zinc-300">
+                <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200">
                   <div class="text-zinc-500 font-semibold">Camporee / Pen.</div>
-                  <div class="font-black text-zinc-950 text-xs mt-1">${t.camporeeDone ? '✓ Camporee' : '• Sin Camporee'} | -${t.totalDisplayedPenalties}</div>
-                </div>
-              </div>
-
-              <!-- Progreso separado Embajadores de Esperanza -->
-              <div class="mt-3.5 p-3 rounded-xl bg-white border-2 border-zinc-900">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-black text-zinc-950">★ Embajadores de Esperanza</span>
-                  <span class="font-black text-zinc-900">${t.embPoints.toLocaleString()} / 1,200 pts</span>
-                </div>
-                <div class="w-full h-2 bg-zinc-200 rounded-full overflow-hidden mt-1.5">
-                  <div class="h-full bg-zinc-800" style="width: ${embBarPct}%"></div>
-                </div>
-                <div class="flex justify-between items-center text-[11px] text-zinc-600 mt-1">
-                  <span>${t.embPercentage.toFixed(0)}% (Puntaje separado)</span>
-                  <span class="font-bold text-zinc-900">${t.embDistinctionEarned ? '★ Acreditada' : t.honorReached ? 'Elegible' : 'Req. Club Honor'}</span>
+                  <div class="font-black text-xs text-zinc-950 mt-1">${t.camporeeDone ? "✓ Camporee" : "• Sin Camporee"} | -${t.totalDisplayedPenalties}</div>
                 </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 mt-4">
-              <button onclick="switchTab('${divKey}')" class="py-2.5 px-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer">
-                Hoja ${t.meta.name} →
-              </button>
-              <button onclick="switchTab('embajadores')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 border-2 border-zinc-900 text-xs font-extrabold uppercase tracking-wider transition cursor-pointer">
-                ★ Embajadores
+            <div class="pt-3 border-t border-zinc-200 flex items-center justify-between gap-2">
+              <div class="text-xs font-bold ${t.honorReached ? 'text-zinc-950' : 'text-zinc-600'}">
+                ${t.honorReached ? "★ Club de Honor Acreditado" : `Embajadores: ${t.embPoints.toLocaleString()}/1,200`}
+              </div>
+              <button onclick="switchTab('${divKey}')" class="no-print px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-extrabold transition cursor-pointer">
+                Abrir Hoja →
               </button>
             </div>
           </div>
         `;
       }).join("");
+
+      if (sjStrip) {
+        const sj = calculateSociedadTotals();
+        const sjBar = Math.min(100, sj.percentage).toFixed(1);
+        sjStrip.innerHTML = `
+          <div class="rounded-2xl border-2 border-zinc-900 bg-zinc-50 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-12 rounded-xl border border-zinc-300 bg-white p-1.5 flex items-center justify-center shrink-0">
+                <img src="${PROCESSED_LOGOS.sociedad}" alt="Logo JA" class="max-w-full max-h-full object-contain" />
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-zinc-900 text-white">Culto Joven • Ene–Sep (9 Informes)</span>
+                  <span class="text-xs font-extrabold text-zinc-700">${sj.tierName}</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-zinc-950 mt-0.5">Sociedad de Jóvenes de Excelencia — ${sj.totalPoints.toLocaleString()} / 1,250 pts (${sj.percentage.toFixed(1)}%)</h3>
+                <div class="w-full max-w-md h-2.5 bg-zinc-200 rounded-full overflow-hidden mt-2 border border-zinc-300">
+                  <div class="h-full bg-zinc-950 transition-all duration-300" style="width: ${sjBar}%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between lg:justify-end gap-3 shrink-0">
+              <div class="text-left lg:text-right text-xs">
+                <div class="font-black text-zinc-950">Meta Excelencia: 1,125 pts</div>
+                <div class="text-zinc-600 font-semibold">${sj.totalPoints >= 1125 ? `✓ Superada (+${sj.totalPoints - 1125} pts)` : `Faltan ${(1125 - sj.totalPoints).toLocaleString()} pts`}</div>
+              </div>
+              <button onclick="switchTab('sociedad')" class="no-print px-4 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-extrabold transition cursor-pointer">
+                Abrir Sociedad JA →
+              </button>
+            </div>
+          </div>
+        `;
+      }
     }
 
     // 6.2 Renderizar Acordeón del Manual Interactivo (Requisitos 01-13 + Embajadores) en B&N
+    let manualExpandedMap = {};
+    let sjManualExpandedMap = {};
+    let expandedSjManualAll = false;
+
+    window.toggleSingleManualAcc = function(id) {
+      manualExpandedMap[id] = !manualExpandedMap[id];
+      renderGeneralManualAccordion();
+    };
+
     window.toggleAllManualItems = function() {
       expandedManualAll = !expandedManualAll;
+      const allItems = [...getRequirementsSchema("conquistadores"), ...getEmbajadoresSchema("conquistadores")];
+      allItems.forEach((it) => { manualExpandedMap[it.id] = expandedManualAll; });
       renderGeneralManualAccordion();
+    };
+
+    window.toggleSingleSjManualAcc = function(id) {
+      sjManualExpandedMap[id] = !sjManualExpandedMap[id];
+      renderGeneralSociedadAccordion();
+    };
+
+    window.toggleAllSjManualItems = function() {
+      expandedSjManualAll = !expandedSjManualAll;
+      SOCIEDAD_CRITERIA.forEach((it) => { sjManualExpandedMap[it.id] = expandedSjManualAll; });
+      renderGeneralSociedadAccordion();
+    };
+
+    window.renderGeneralSociedadAccordion = function() {
+      const container = document.getElementById("sjManualAccordionContainer");
+      if (!container) return;
+      const query = (document.getElementById("sjManualSearchInput")?.value || "").trim().toLowerCase();
+
+      const filtered = SOCIEDAD_CRITERIA.filter((crit) => {
+        if (!query) return true;
+        const haystack = `${crit.num} ${crit.title} ${crit.verifyIn} ${crit.markWhen} ${crit.detail || ""}`.toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-xl border border-zinc-300 bg-zinc-50 text-xs font-semibold text-zinc-600">No se encontraron criterios de Sociedad JA que coincidan con "${escapeHtml(query)}".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((crit) => {
+        const isOpen = !!sjManualExpandedMap[crit.id] || query.length > 0;
+        const isQuarterly = crit.periodType === "quarterly";
+        const freqBadge = isQuarterly ? "Trimestral (3 trim.)" : "Mensual (9 informes)";
+        const formulaText = isQuarterly
+          ? `${crit.maxPoints} × trimestres cumplidos ÷ 3`
+          : `${crit.maxPoints} × meses cumplidos ÷ 9`;
+
+        return `
+          <div class="rounded-xl border-2 border-zinc-900 bg-white overflow-hidden">
+            <button type="button" onclick="toggleSingleSjManualAcc('${crit.id}')" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-zinc-50 transition cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-zinc-950 text-white">${crit.num}</span>
+                <div>
+                  <div class="text-sm font-black text-zinc-950">${crit.title}</div>
+                  <div class="text-xs text-zinc-600">Se verifica en: <strong>${crit.verifyIn}</strong> • ${freqBadge}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-zinc-100 border border-zinc-300 text-zinc-900">${crit.maxPoints} pts</span>
+                <svg class="w-4 h-4 text-zinc-900 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} px-4 pb-4 pt-3 bg-zinc-50 border-t border-zinc-200 text-xs text-zinc-800 space-y-1.5">
+              <div><strong class="font-black text-zinc-950">Explicación oficial:</strong> ${crit.detail || ""}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1.5">
+                <div class="p-2 rounded-lg bg-white border border-zinc-300">
+                  <span class="font-black text-zinc-950">Se marca ✓ cuando:</span> ${crit.markWhen}.
+                </div>
+                <div class="p-2 rounded-lg bg-white border border-zinc-300">
+                  <span class="font-black text-zinc-950">Sección del informe:</span> ${crit.verifyIn}.
+                </div>
+                <div class="p-2 rounded-lg bg-white border border-zinc-300">
+                  <span class="font-black text-zinc-950">Cálculo proporcional:</span> <code>${formulaText}</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
     };
 
     window.renderGeneralManualAccordion = function() {
       const container = document.getElementById("manualAccordionContainer");
-      const query = (document.getElementById("manualSearchInput")?.value || "").toLowerCase().trim();
+      if (!container) return;
+      const query = (document.getElementById("manualSearchInput")?.value || "").trim().toLowerCase();
 
-      // Usamos conquistadores como referencia base de los 13 requisitos y añadimos notas de los 3 niveles
       const baseReqs = getRequirementsSchema("conquistadores");
       const embReqs = getEmbajadoresSchema("conquistadores");
-      const allItems = [
-        ...baseReqs.map(r => ({ ...r, tag: "Prioritario y Obligatorio" })),
-        ...embReqs.map(e => ({ ...e, tag: "Distinción Especial (Puntaje Separado)" }))
-      ];
+      const allItems = [...baseReqs, ...embReqs];
 
-      const filtered = allItems.filter(item =>
-        !query ||
-        item.title.toLowerCase().includes(query) ||
-        item.num.toLowerCase().includes(query) ||
-        item.summary.toLowerCase().includes(query) ||
-        item.detail.toLowerCase().includes(query)
-      );
+      const filtered = allItems.filter((item) => {
+        if (!query) return true;
+        const haystack = `${item.num} ${item.title} ${item.summary} ${item.detail || ""} ${item.page}`.toLowerCase();
+        return haystack.includes(query);
+      });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="p-6 text-center text-sm text-zinc-600 border border-zinc-300 rounded-xl">No se encontraron requisitos que coincidan con "${escapeHtml(query)}".</div>`;
+        container.innerHTML = `<div class="p-4 rounded-xl border border-zinc-300 bg-zinc-50 text-xs font-semibold text-zinc-600">No se encontraron requisitos que coincidan con "${escapeHtml(query)}".</div>`;
         return;
       }
 
       container.innerHTML = filtered.map((item) => {
+        const isOpen = !!manualExpandedMap[item.id] || query.length > 0;
+        const isEmb = item.id.startsWith("emb");
         const ptsText = item.id === "req12"
-          ? "600 pts (Avent./Conquis.) | Apoyo 0 pts (Guías M.)"
-          : `${item.maxPoints.toLocaleString()} puntos`;
+          ? "600 pts (GM: Apoyo)"
+          : `${item.maxPoints.toLocaleString()} pts${isEmb ? " (Separado)" : ""}`;
 
-        const breakdownList = [];
+        let breakdownHTML = "";
         if (item.type === "monthly") {
-          breakdownList.push("12 informes mensuales enviados los primeros 5 días del mes siguiente × 40 pts = 480 pts (-10 pts si se envía fuera de plazo; 0 pts si repite información).");
-        }
-        if (item.subitems) {
-          item.subitems.forEach(s => breakdownList.push(`${s.label}: <strong>${s.points} pts</strong>`));
-        }
-        if (item.counter) {
-          breakdownList.push(`${item.counter.label}: <strong>${item.counter.maxCount * item.counter.pointsPerUnit} pts</strong>`);
-        }
-        if (item.serviceItems) {
-          breakdownList.push("4 acciones «Sábado en tu comunidad» (1er sábado trimestral, 125 pts c/u): <strong>500 pts</strong>");
-          breakdownList.push("4 fechas oficiales (DMJ, Día del Aventurero/Conquistador o acompañamiento GM, Op. Bálsamo, Op. Emanuel, 125 pts c/u): <strong>500 pts</strong>");
-          breakdownList.push("Resumen de impacto y seguimiento antes del 30 de octubre: <strong>200 pts</strong>");
+          breakdownHTML = `<div class="text-xs text-zinc-700 mt-2">• <strong>Puntaje:</strong> 12 informes mensuales × 40 puntos = 480 puntos máx. (-10 pts fuera de plazo; 0 pts si repite información).</div>`;
+        } else if (item.type === "service" && item.serviceItems) {
+          breakdownHTML = `<ul class="mt-2 space-y-1 text-xs text-zinc-700">${item.serviceItems.map(s => `<li>• ${s.label}: <strong>${s.points} pts</strong></li>`).join("")}</ul>`;
+        } else {
+          const subs = (item.subitems || []).map(s => `<li>• ${s.label}: <strong>${s.points} pts</strong></li>`).join("");
+          const cnt = item.counter ? `<li>• ${item.counter.label}: <strong>${item.counter.maxCount * item.counter.pointsPerUnit} pts</strong></li>` : "";
+          breakdownHTML = `<ul class="mt-2 space-y-1 text-xs text-zinc-700">${subs}${cnt}</ul>`;
         }
 
         return `
-          <details ${expandedManualAll || query ? "open" : ""} class="group rounded-xl border-2 border-zinc-900 bg-zinc-50 open:bg-white transition">
-            <summary class="cursor-pointer list-none px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 select-none">
+          <div class="rounded-xl border-2 border-zinc-900 bg-white overflow-hidden">
+            <button type="button" onclick="toggleSingleManualAcc('${item.id}')" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-zinc-50 transition cursor-pointer">
               <div class="flex items-center gap-3">
-                <span class="w-9 h-9 rounded-lg bg-zinc-950 text-white font-black text-xs flex items-center justify-center shrink-0">${item.num}</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-black ${isEmb ? 'bg-zinc-800 text-white' : 'bg-zinc-950 text-white'}">${item.num}</span>
                 <div>
-                  <div class="font-extrabold text-sm sm:text-base text-zinc-950">${item.title}</div>
+                  <div class="text-sm font-black text-zinc-950">${item.title}</div>
                   <div class="text-xs text-zinc-600">${item.summary}</div>
                 </div>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-zinc-200 text-zinc-900">${item.page}</span>
-                <span class="text-xs font-black px-3 py-1 rounded-md bg-zinc-950 text-white">${ptsText}</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-zinc-100 border border-zinc-300 text-zinc-900">${ptsText}</span>
+                <svg class="w-4 h-4 text-zinc-900 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </div>
-            </summary>
-            <div class="px-4 pb-4 pt-2 border-t border-zinc-200 text-xs sm:text-sm text-zinc-800 space-y-2.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-900 text-white">${item.tag}</span>
-              </div>
-              <p class="leading-relaxed text-zinc-700">${item.detail}</p>
-              <div class="bg-zinc-100 border border-zinc-300 rounded-xl p-3">
-                <div class="font-black text-xs uppercase text-zinc-900 mb-1.5">Desglose Oficial de Puntos:</div>
-                <ul class="list-disc pl-5 space-y-1 text-xs text-zinc-800">
-                  ${breakdownList.map(li => `<li>${li}</li>`).join("")}
-                </ul>
-              </div>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} px-4 pb-4 pt-3 bg-zinc-50 border-t border-zinc-200 text-xs text-zinc-800 space-y-1.5">
+              <div><span class="font-black text-zinc-950">${item.page}:</span> ${item.detail || item.summary}</div>
+              ${breakdownHTML}
             </div>
-          </details>
+          </div>
         `;
       }).join("");
     };
 
-    // 6.3 Renderizar Calendario 2027 (Pág. 6)
+    // 6.3 Renderizar Calendario Anual 2027 (Pág. 6 + Sociedad de Jóvenes)
     function renderCalendar2027() {
       const grid = document.getElementById("calendar2027Grid");
-      grid.innerHTML = MONTHS_2027.map((m, idx) => `
-        <div class="rounded-xl border-2 border-zinc-900 bg-zinc-50 p-3.5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between border-b border-zinc-300 pb-1.5 mb-2">
-              <span class="font-black text-sm text-zinc-950 uppercase">${String(idx + 1).padStart(2, "0")}. ${m.name}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-900 text-white">Informe: ${m.limit}</span>
+      if (!grid) return;
+      grid.innerHTML = MONTHS_2027.map((m, idx) => {
+        const isSjEvalPeriod = idx < 9;
+        return `
+          <div class="p-4 rounded-xl border-2 border-zinc-900 bg-zinc-50 flex flex-col justify-between space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-zinc-300">
+                <span class="text-sm font-black text-zinc-950 uppercase">${String(idx + 1).padStart(2, "0")}. ${m.name}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-900 text-white">Informe: ${m.limit}</span>
+              </div>
+              <div class="mt-2.5">
+                <span class="inline-block text-[10px] font-black uppercase tracking-wider text-zinc-950 bg-zinc-200 px-1.5 py-0.5 rounded mb-1">Clubes JA</span>
+                <p class="text-xs text-zinc-700 leading-relaxed">${m.plan}</p>
+              </div>
             </div>
-            <p class="text-xs text-zinc-700 leading-relaxed">${m.plan}</p>
+            <div class="pt-2 border-t border-zinc-300">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="inline-block text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${isSjEvalPeriod ? 'bg-zinc-900 text-white' : 'bg-zinc-200 text-zinc-800'}">Sociedad JA</span>
+                ${isSjEvalPeriod ? `<span class="text-[10px] font-bold text-zinc-500">Eval. ${idx + 1}/9</span>` : `<span class="text-[10px] font-semibold text-zinc-400">Continuidad</span>`}
+              </div>
+              <p class="text-xs text-zinc-700 leading-relaxed">${m.sjPlan}</p>
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
-    // 6.4 Renderizar Vista Completa de una División (Aventureros / Conquistadores / Guías Mayores)
+    // 6.4 Renderizar Vista Dinámica por División (Aventureros / Conquistadores / Guías Mayores)
     function renderDivisionView() {
-      if (!DIVISION_META[activeTab]) return;
       const divKey = activeTab;
-      const st = appState[divKey];
+      if (!DIVISION_META[divKey]) return;
+
       const t = calculateDivisionTotals(divKey);
+      const st = appState[divKey];
       const schema = getRequirementsSchema(divKey);
       const embSchema = getEmbajadoresSchema(divKey);
-
       const diff85 = t.netPoints - t.meta.min85;
-      const rem = Math.max(0, t.meta.min85 - t.netPoints);
 
-      // 0. Banner Principal de Porcentaje y Meta Mínima del 85%
-      document.getElementById("divHeroGoalTitle").textContent = `${t.meta.name} — Objetivo Mínimo Obligatorio 85% (${t.meta.min85.toLocaleString()} pts)`;
+      // Banner superior 85%
+      document.getElementById("divHeroGoalTitle").textContent = `Objetivo 85% — ${t.meta.name} (${t.meta.min85.toLocaleString()} pts mín.)`;
       document.getElementById("divBigPercent").textContent = `${t.percentage.toFixed(1)}%`;
-      document.getElementById("divBigMinPtsLabel").textContent = `Meta 85%: ${t.meta.min85.toLocaleString()} de ${t.meta.maxPoints.toLocaleString()} pts`;
+      document.getElementById("divBigMinPtsLabel").textContent = `Objetivo: ${t.meta.min85.toLocaleString()} / ${t.meta.maxPoints.toLocaleString()} pts`;
+      document.getElementById("divBigDelta85").textContent = diff85 >= 0
+        ? `✓ Superado (+${diff85.toLocaleString()} pts)`
+        : `Faltan ${Math.abs(diff85).toLocaleString()} pts`;
+
       document.getElementById("divMain85BarFill").style.width = `${Math.min(100, t.percentage)}%`;
-      document.getElementById("div85MarkerTag").textContent = `▼ Meta mínima 85%: ${t.meta.min85.toLocaleString()} pts`;
+      document.getElementById("div85MarkerTag").textContent = `▼ Meta mínima 85% (${t.meta.min85.toLocaleString()} pts)`;
       document.getElementById("divMidScaleLabel").textContent = `50% (${Math.round(t.meta.maxPoints * 0.5).toLocaleString()} pts)`;
       document.getElementById("divMaxScaleLabel").textContent = `100% (${t.meta.maxPoints.toLocaleString()} pts)`;
 
-      const bigDeltaEl = document.getElementById("divBigDelta85");
-      if (diff85 >= 0) {
-        bigDeltaEl.textContent = `¡Meta 85% superada por +${diff85.toLocaleString()} pts!`;
-        bigDeltaEl.className = "text-sm sm:text-base font-black text-emerald-700";
-      } else {
-        bigDeltaEl.textContent = `Faltan ${rem.toLocaleString()} pts para el 85%`;
-        bigDeltaEl.className = "text-sm sm:text-base font-black theme-text-primary";
-      }
-
-      const globalHonorBadge = document.getElementById("divHonorGlobalBadge");
+      const globalBadge = document.getElementById("divHonorGlobalBadge");
       if (t.honorReached) {
-        globalHonorBadge.textContent = "✓ ELEGIBLE A CLUB DE HONOR 2027 (3/3 condiciones cumplidas)";
-        globalHonorBadge.className = "text-xs font-black px-3 py-0.5 rounded-full bg-emerald-600 text-white";
+        globalBadge.textContent = "★ CLUB DE HONOR 2027 ACREDITADO";
+        globalBadge.className = "text-xs font-black px-3 py-0.5 rounded-full bg-emerald-600 text-white";
       } else {
-        const metCount = (t.min85Reached ? 1 : 0) + (t.allMandatoryReached ? 1 : 0) + (t.camporeeDone ? 1 : 0);
-        globalHonorBadge.textContent = `En ruta a Club de Honor (${metCount}/3 condiciones cumplidas)`;
-        globalHonorBadge.className = "text-xs font-extrabold px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300";
+        globalBadge.textContent = "En progreso hacia Club de Honor";
+        globalBadge.className = "text-xs font-extrabold px-3 py-0.5 rounded-full bg-zinc-200 text-zinc-800";
       }
 
-      // Validador de las 3 condiciones oficiales
-      const setCondUI = (cardId, iconId, textId, ok, textStr) => {
-        const cEl = document.getElementById(cardId);
-        const iEl = document.getElementById(iconId);
-        const tEl = document.getElementById(textId);
-        cEl.className = ok
+      // Validador de las 3 condiciones obligatorias
+      const setCondStyle = (cardId, iconId, textId, ok, msg, num) => {
+        const card = document.getElementById(cardId);
+        const icon = document.getElementById(iconId);
+        const txt = document.getElementById(textId);
+        card.className = ok
           ? "p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 flex items-center gap-3"
-          : "p-3 rounded-xl border border-zinc-300 bg-zinc-50 flex items-center gap-3";
-        iEl.className = ok
+          : "p-3 rounded-xl border border-zinc-200 bg-zinc-50 flex items-center gap-3";
+        icon.className = ok
           ? "w-7 h-7 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0"
           : "w-7 h-7 rounded-full bg-zinc-200 text-zinc-700 font-black text-xs flex items-center justify-center shrink-0";
-        iEl.textContent = ok ? "✓" : iEl.dataset.num || "•";
-        tEl.textContent = textStr;
+        icon.textContent = ok ? "✓" : String(num);
+        txt.textContent = msg;
       };
-      document.getElementById("condIcon85").dataset.num = "1";
-      document.getElementById("condIconReq").dataset.num = "2";
-      document.getElementById("condIconCamp").dataset.num = "3";
 
-      setCondUI(
-        "condCard85", "condIcon85", "condText85",
-        t.min85Reached,
-        t.min85Reached
-          ? `Cumplido: ${t.percentage.toFixed(1)}% (${t.netPoints.toLocaleString()} pts ≥ ${t.meta.min85.toLocaleString()})`
-          : `Actual: ${t.percentage.toFixed(1)}% — Faltan ${rem.toLocaleString()} pts para ${t.meta.min85.toLocaleString()}`
-      );
-      setCondUI(
-        "condCardReq", "condIconReq", "condTextReq",
-        t.allMandatoryReached,
-        `${t.mandatoryCompleted} de ${t.meta.mandatoryTotal} requisitos prioritarios completos`
-      );
-      setCondUI(
-        "condCardCamp", "condIconCamp", "condTextCamp",
-        t.camporeeDone,
-        t.camporeeDone ? "Participación en Camporee acreditada" : "Pendiente marcar Camporee en Req. 08"
-      );
+      setCondStyle("condCard85", "condIcon85", "condText85", t.min85Reached,
+        t.min85Reached ? `Cumplido (${t.percentage.toFixed(1)}% ≥ 85.0%)` : `Pendiente (${t.percentage.toFixed(1)}% de 85.0%)`, 1);
+      setCondStyle("condCardReq", "condIconReq", "condTextReq", t.allMandatoryReached,
+        `${t.mandatoryCompleted} de ${t.meta.mandatoryTotal} prioritarios acreditados`, 2);
+      setCondStyle("condCardCamp", "condIconCamp", "condTextCamp", t.camporeeDone,
+        t.camporeeDone ? "Participación acreditada (Req. 08)" : "Participación pendiente (Req. 08)", 3);
 
-      // 1. Resumen Superior (5 tarjetas)
+      // 5 tarjetas superiores
       document.getElementById("divTotalPoints").textContent = t.netPoints.toLocaleString();
       document.getElementById("divMaxPoints").textContent = `/ ${t.meta.maxPoints.toLocaleString()}`;
       document.getElementById("divProgressBar").style.width = `${Math.min(100, t.percentage)}%`;
-      document.getElementById("divPercentText").textContent = `${t.percentage.toFixed(1)}% / 85.0% mínimo requerido`;
-      document.getElementById("divTargetPoints").textContent = `${t.meta.min85.toLocaleString()} pts`;
+      document.getElementById("divPercentText").textContent = `${t.percentage.toFixed(1)}% / 85.0% mín.`;
 
-      const remBadge = document.getElementById("divRemainingBadge");
-      if (t.honorReached) {
-        remBadge.textContent = `¡Club de Honor! (+${diff85.toLocaleString()} pts sobre 85%)`;
-        remBadge.className = "inline-block mt-2 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-600 text-white";
-      } else if (diff85 >= 0) {
-        remBadge.textContent = `85% superado (+${diff85.toLocaleString()} pts) • Revisar oblig.`;
-        remBadge.className = "inline-block mt-2 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900";
-      } else {
-        remBadge.textContent = `Faltan ${rem.toLocaleString()} pts para el 85%`;
-        remBadge.className = "inline-block mt-2 px-2.5 py-1 rounded-lg text-xs font-bold theme-soft";
-      }
+      document.getElementById("divTargetPoints").textContent = `${t.meta.min85.toLocaleString()} pts`;
+      document.getElementById("divRemainingBadge").textContent = diff85 >= 0
+        ? `✓ +${diff85.toLocaleString()} pts sobre el 85%`
+        : `Faltan ${Math.abs(diff85).toLocaleString()} pts`;
 
       document.getElementById("divMandatoryCount").textContent = `${t.mandatoryCompleted} / ${t.meta.mandatoryTotal}`;
-      const campEl = document.getElementById("divCamporeeStatus");
-      campEl.innerHTML = t.camporeeDone
-        ? `<span class="text-emerald-700 font-bold">✓ Camporee local acreditado</span>`
-        : `<span class="text-amber-700 font-semibold">• Camporee local: Pendiente</span>`;
+      document.getElementById("divCamporeeStatus").textContent = t.camporeeDone
+        ? "✓ Camporee local acreditado"
+        : "Camporee local: Pendiente";
 
-      document.getElementById("divPenaltiesPoints").textContent = `${t.totalDisplayedPenalties} pts`;
+      document.getElementById("divPenaltiesPoints").textContent = `-${t.totalDisplayedPenalties.toLocaleString()} pts`;
       document.getElementById("divEmbajadoresPoints").textContent = t.embPoints.toLocaleString();
-      document.getElementById("divEmbajadoresMiniPct").textContent = `${t.embPercentage.toFixed(1)}% • ${t.embDistinctionEarned ? '★ Acreditada' : 'Puntaje separado'}`;
-      document.getElementById("divTableTitle").textContent = `Hoja de Control Anual — ${t.meta.name} (Requisitos 01 al 13)`;
+      document.getElementById("divEmbajadoresMiniPct").textContent = `${t.embPercentage.toFixed(1)}% • Puntaje separado`;
 
-      // Estado Distinción Embajadores en la tarjeta inferior y lateral
+      // Tabla principal 01-13
+      document.getElementById("divTableTitle").textContent = `Hoja de Control Anual — ${t.meta.name} (Requisitos 01 al 13)`;
+      document.getElementById("divisionRequirementsList").innerHTML = schema.map((req) =>
+        renderRequirementRowHTML(divKey, req, t.reqResults[req.id], false)
+      ).join("");
+
+      // Bloque Embajadores en división
       const embBadge = document.getElementById("embajadoresEligibilityBadge");
       if (t.embDistinctionEarned) {
-        embBadge.textContent = "★ ¡Distinción Embajadores de Esperanza Acreditada!";
-        embBadge.className = "text-xs font-extrabold px-3 py-1.5 rounded-full bg-emerald-500 text-white";
+        embBadge.textContent = "★ DISTINCIÓN EMBAJADORES ACREDITADA";
+        embBadge.className = "text-xs font-black px-3 py-1.5 rounded-full bg-amber-400 text-zinc-950";
       } else if (t.honorReached) {
-        embBadge.textContent = `Prerrequisito OK • Avance especial: ${t.embPoints.toLocaleString()} / 1,200 pts`;
-        embBadge.className = "text-xs font-bold px-3 py-1.5 rounded-full bg-amber-400/25 text-amber-100 border border-amber-300/40";
+        embBadge.textContent = "✓ Club de Honor listo • Falta completar E1 y E2";
+        embBadge.className = "text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-600 text-white";
       } else {
-        embBadge.textContent = `Avance: ${t.embPoints.toLocaleString()}/1,200 pts • Falta prerrequisito Club de Honor`;
-        embBadge.className = "text-xs font-bold px-3 py-1.5 rounded-full bg-black/35 text-white border border-white/15";
+        embBadge.textContent = "Requiere Club de Honor + Req. 1 y 2";
+        embBadge.className = "text-xs font-bold px-3 py-1.5 rounded-full bg-black/35 border border-white/15";
       }
 
-      // 2. Tabla Principal Requisitos 01-13
-      const reqContainer = document.getElementById("divisionRequirementsList");
-      reqContainer.innerHTML = schema.map((req) => renderRequirementRowHTML(divKey, req, t.reqResults[req.id], false)).join("");
+      document.getElementById("embajadoresList").innerHTML = embSchema.map((emb) =>
+        renderRequirementRowHTML(divKey, emb, t.embResults[emb.id], true)
+      ).join("");
 
-      // 3. Bloque Embajadores de Esperanza en la división
-      const embContainer = document.getElementById("embajadoresList");
-      embContainer.innerHTML = embSchema.map((emb) => renderRequirementRowHTML(divKey, emb, t.embResults[emb.id], true)).join("");
-
-      // 4. Panel Lateral Rápido: Balance Final vs Meta 85%
-      document.getElementById("sidePercentPill").textContent = `${t.percentage.toFixed(1)}% / 85%`;
+      // Panel lateral: Balance Final vs 85%
+      document.getElementById("sidePercentPill").textContent = `${t.percentage.toFixed(1)}%`;
       document.getElementById("summaryGrossPoints").textContent = `${t.grossPoints.toLocaleString()} pts`;
-      document.getElementById("summaryLatePenalty").textContent = t.latePenalties > 0 ? `-${t.latePenalties} pts (en Req. 03)` : "0 pts";
-      document.getElementById("extraPenaltyInput").value = t.extraPenalty;
+      document.getElementById("summaryLatePenalty").textContent = `-${t.latePenalties.toLocaleString()} pts`;
+      document.getElementById("extraPenaltyInput").value = st.extraPenalty || 0;
       document.getElementById("extraPenaltyNote").value = st.extraPenaltyNote || "";
       document.getElementById("summaryNetPoints").textContent = `${t.netPoints.toLocaleString()} pts`;
       document.getElementById("sideTarget85Pts").textContent = `${t.meta.min85.toLocaleString()} pts`;
-      const sideDelta = document.getElementById("sideDelta85Text");
-      sideDelta.textContent = diff85 >= 0 ? `✓ Superado (+${diff85.toLocaleString()} pts)` : `Faltan ${rem.toLocaleString()} pts`;
-      sideDelta.className = diff85 >= 0 ? "text-emerald-700 font-black" : "theme-text-primary font-black";
+      document.getElementById("sideDelta85Text").textContent = diff85 >= 0
+        ? `✓ Meta cumplida (+${diff85.toLocaleString()} pts)`
+        : `Faltan ${Math.abs(diff85).toLocaleString()} pts`;
 
-      // 5. Panel Lateral Rápido: Informes Mensuales
-      const res03 = t.reqResults["req03"];
-      document.getElementById("quickMonthlyScore").textContent = `${res03.points} / 480`;
-      const mGrid = document.getElementById("monthlyQuickGrid");
-      mGrid.innerHTML = MONTHS_2027.map((m) => {
+      // Panel lateral: Informe Mensual (Req 03)
+      const r03 = t.reqResults["req03"];
+      document.getElementById("quickMonthlyScore").textContent = `${r03.points} / 480`;
+      document.getElementById("monthlyQuickGrid").innerHTML = MONTHS_2027.map((m) => {
         const val = Number(st.months[m.key] || 0);
-        let btnStyle = "bg-zinc-50 border-zinc-300 text-zinc-700 hover:bg-zinc-100";
-        let icon = "⬜";
-        let ptsTxt = "0 pts";
-        if (val === 1) {
-          btnStyle = "theme-soft theme-border-strong font-bold";
-          icon = "✅";
-          ptsTxt = "40 pts";
-        } else if (val === 2) {
-          btnStyle = "bg-amber-50 border-amber-500 text-amber-900 font-bold";
-          icon = "⚠️";
-          ptsTxt = "30 pts (-10)";
-        }
+        const btnStyle = val === 1
+          ? "bg-emerald-50 border-emerald-500 text-emerald-900"
+          : val === 2
+          ? "bg-amber-50 border-amber-500 text-amber-900"
+          : "bg-zinc-50 border-zinc-200 text-zinc-700 hover:bg-zinc-100";
+        const icon = val === 1 ? "✅ 40" : val === 2 ? "⚠️ 30" : "⬜ 0";
         return `
-          <button onclick="cycleMonthState('${m.key}')" class="px-2.5 py-2 rounded-xl border text-left transition flex items-center justify-between gap-1 cursor-pointer ${btnStyle}" title="Entrega: ${m.limit}">
-            <span class="text-xs truncate">${icon} ${m.name}</span>
-            <span class="text-[10px] font-extrabold shrink-0">${ptsTxt}</span>
+          <button type="button" onclick="cycleMonthState('${m.key}')" class="p-2 rounded-xl border text-left transition flex items-center justify-between gap-1 cursor-pointer ${btnStyle}">
+            <span class="text-xs font-bold">${m.name.slice(0, 3)}</span>
+            <span class="text-[11px] font-black">${icon}</span>
           </button>
         `;
       }).join("");
 
-      // 6. Panel Lateral Rápido: Servicio a la Comunidad (Manos que ayudan)
+      // Panel lateral: Servicio a la Comunidad (Req 11)
       const req11 = schema.find(r => r.id === "req11");
-      const res11 = t.reqResults["req11"];
-      document.getElementById("quickServiceScore").textContent = `${res11.points.toLocaleString()} / 1,200`;
-      const sList = document.getElementById("serviceQuickList");
-      sList.innerHTML = req11.serviceItems.map((item) => {
-        const checked = !!st.checks[`req11.${item.id}`];
+      const r11 = t.reqResults["req11"];
+      document.getElementById("quickServiceScore").textContent = `${r11.points.toLocaleString()} / 1,200`;
+      document.getElementById("serviceQuickList").innerHTML = (req11.serviceItems || []).map((item) => {
+        const c = !!st.checks[`req11.${item.id}`];
         return `
-          <label class="flex items-center justify-between gap-2.5 p-2 rounded-xl border ${checked ? 'theme-soft theme-border-strong' : 'bg-zinc-50 border-zinc-200'} cursor-pointer transition">
-            <div class="flex items-center gap-2.5">
-              <input type="checkbox" class="sheet-checkbox shrink-0" ${checked ? "checked" : ""} onchange="toggleSubItem('req11', '${item.id}')" />
-              <span class="text-xs font-semibold leading-snug">${item.label}</span>
+          <label class="flex items-center justify-between gap-2 p-2 rounded-xl border ${c ? 'theme-soft theme-border-strong' : 'bg-zinc-50 border-zinc-200'} cursor-pointer">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" class="sheet-checkbox shrink-0" ${c ? "checked" : ""} onchange="toggleSubItem('req11', '${item.id}')" />
+              <span class="text-xs font-semibold leading-tight">${item.label}</span>
             </div>
-            <span class="text-xs font-black shrink-0">${checked ? item.points : 0}</span>
+            <span class="text-[11px] font-black shrink-0">${item.points}</span>
           </label>
         `;
       }).join("");
 
-      // 7. Panel Lateral Rápido: Resumen Embajadores de Esperanza
+      // Panel lateral: Embajadores de Esperanza
       document.getElementById("sideEmbScorePill").textContent = `${t.embPoints.toLocaleString()} / 1,200`;
+      document.getElementById("sideEmbPrereqBox").textContent = t.honorReached
+        ? "✓ Prerrequisito Club de Honor: Cumplido"
+        : `Prerrequisito Club de Honor: Pendiente (${t.percentage.toFixed(1)}% / 85%)`;
       document.getElementById("sideEmb1Pts").textContent = `${t.embResults["emb01"].points} / 600 pts`;
       document.getElementById("sideEmb2Pts").textContent = `${t.embResults["emb02"].points} / 600 pts`;
       document.getElementById("sideEmbBar").style.width = `${Math.min(100, t.embPercentage)}%`;
-      const prereqBox = document.getElementById("sideEmbPrereqBox");
-      if (t.embDistinctionEarned) {
-        prereqBox.textContent = "★ ¡Distinción Especial Embajadores de Esperanza Acreditada!";
-        prereqBox.className = "p-2.5 rounded-xl border border-emerald-500 bg-emerald-50 font-black text-emerald-900";
-      } else if (t.honorReached) {
-        prereqBox.textContent = "✓ Prerrequisito Club de Honor cumplido. Completa E1 y E2.";
-        prereqBox.className = "p-2.5 rounded-xl border border-emerald-400 bg-white font-bold text-emerald-800";
-      } else {
-        prereqBox.textContent = `Prerrequisito Club de Honor pendiente (${t.percentage.toFixed(1)}% / 85% mín.)`;
-        prereqBox.className = "p-2.5 rounded-xl border border-amber-300 bg-white font-semibold text-zinc-800";
-      }
     }
 
-    // 6.5 Renderizar Pestaña Dedicada "Embajadores de Esperanza" (Págs. 19-20) para las 3 divisiones
+    // 6.5 Renderizar Vista Dedicada "Embajadores de Esperanza" (Págs. 19–20)
     function renderEmbajadoresDedicatedView() {
+      const divs = ["aventureros", "conquistadores", "guias"];
       const overviewContainer = document.getElementById("embajadoresOverviewCards");
       const workspacesContainer = document.getElementById("embajadoresDetailedWorkspaces");
 
       const divStyles = {
         aventureros: {
-          headerBg: "bg-[#1e3a8a]",
-          softBg: "bg-[#eff6ff]",
-          borderCol: "border-[#1d4ed8]",
-          accentText: "text-[#1e3a8a]",
-          barFill: "bg-[#2563eb]",
-          pillBg: "bg-[#1d4ed8] text-white"
+          borderCol: "border-blue-700",
+          headerBg: "bg-blue-900",
+          softBg: "bg-blue-50/70",
+          pillBg: "bg-blue-700 text-white",
+          accentText: "text-blue-900"
         },
         conquistadores: {
-          headerBg: "bg-[#c2410c]",
-          softBg: "bg-[#fffbeb]",
-          borderCol: "border-[#ea580c]",
-          accentText: "text-[#9a3412]",
-          barFill: "bg-[#f59e0b]",
-          pillBg: "bg-[#ea580c] text-white"
+          borderCol: "border-orange-600",
+          headerBg: "bg-orange-700",
+          softBg: "bg-amber-50/80",
+          pillBg: "bg-orange-600 text-white",
+          accentText: "text-orange-800"
         },
         guias: {
+          borderCol: "border-[#4d5d2b]",
           headerBg: "bg-[#3f4d22]",
           softBg: "bg-[#f4f7ee]",
-          borderCol: "border-[#4d5d2b]",
-          accentText: "text-[#3f4d22]",
-          barFill: "bg-[#6b8e23]",
-          pillBg: "bg-[#4d5d2b] text-white"
+          pillBg: "bg-[#4d5d2b] text-white",
+          accentText: "text-[#3f4d22]"
         }
       };
 
-      const divs = ["aventureros", "conquistadores", "guias"];
-
-      // Tarjetas superiores comparativas
       overviewContainer.innerHTML = divs.map((divKey) => {
         const t = calculateDivisionTotals(divKey);
         const s = divStyles[divKey];
-        const rem85 = Math.max(0, t.meta.min85 - t.netPoints);
-
-        let finalStatusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-zinc-200 text-zinc-800">Pendiente</span>`;
-        if (t.embDistinctionEarned) {
-          finalStatusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-600 text-white">★ ¡Distinción Acreditada!</span>`;
-        } else if (t.embPoints > 0) {
-          finalStatusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-400 text-zinc-950">En progreso (${t.embPercentage.toFixed(0)}%)</span>`;
-        }
+        const barW = Math.min(100, t.embPercentage).toFixed(1);
 
         return `
           <div class="rounded-2xl border-2 ${s.borderCol} bg-white overflow-hidden shadow-sm flex flex-col justify-between">
-            <div class="${s.headerBg} text-white px-5 py-4 flex items-center justify-between gap-3">
+            <div class="${s.headerBg} text-white p-4 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-xs">
+                <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
                   <img src="${PROCESSED_LOGOS[divKey]}" alt="${t.meta.name}" class="max-w-full max-h-full object-contain" />
                 </div>
                 <div>
-                  <h3 class="text-lg font-black">${t.meta.name}</h3>
-                  <div class="text-xs text-white/85">Club Nissim - Rod</div>
+                  <h3 class="font-black text-base">${t.meta.name}</h3>
+                  <div class="text-[11px] text-white/80">Club de Honor: ${t.percentage.toFixed(1)}% (Mín. 85%)</div>
                 </div>
               </div>
-              ${finalStatusBadge}
+              <span class="px-2.5 py-1 rounded-lg bg-black/30 text-xs font-black">
+                ${t.embPoints.toLocaleString()} / 1,200
+              </span>
             </div>
 
-            <div class="p-5 space-y-4">
-              <!-- Estado del Prerrequisito Club de Honor (85%) -->
-              <div class="p-3 rounded-xl ${s.softBg} border ${s.borderCol}">
-                <div class="flex items-center justify-between text-xs font-black ${s.accentText}">
-                  <span>Prerrequisito Club de Honor (≥85%)</span>
-                  <span>${t.honorReached ? '✓ CUMPLIDO' : `${t.percentage.toFixed(1)}% / 85%`}</span>
+            <div class="p-4 space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Avance Embajadores</span>
+                  <span>${t.embPercentage.toFixed(1)}%</span>
                 </div>
-                <div class="text-[11px] text-zinc-700 mt-1">
-                  ${t.honorReached
-                    ? `Puntaje: ${t.netPoints.toLocaleString()} pts, 13/13 obligatorios y Camporee listos.`
-                    : `Faltan: ${rem85 > 0 ? `${rem85.toLocaleString()} pts para 85%` : ''} ${!t.allMandatoryReached ? `• ${13 - t.mandatoryCompleted} req. oblig.` : ''} ${!t.camporeeDone ? '• Camporee' : ''}`}
+                <div class="w-full h-3 bg-zinc-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-500 transition-all duration-300" style="width: ${barW}%"></div>
                 </div>
               </div>
 
-              <!-- Barra sobre 1,200 pts -->
-              <div>
-                <div class="flex justify-between items-baseline mb-1.5">
-                  <span class="text-xs font-extrabold uppercase text-zinc-600">Puntaje Embajadores</span>
-                  <span class="text-xl font-black ${s.accentText}">${t.embPoints.toLocaleString()} <span class="text-xs font-bold text-zinc-500">/ 1,200 pts (${t.embPercentage.toFixed(1)}%)</span></span>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200">
+                  <div class="text-zinc-500 font-semibold">1. Discípulos Creativos</div>
+                  <div class="font-black text-sm mt-0.5">${t.embResults["emb01"].points} / 600</div>
                 </div>
-                <div class="w-full h-3 bg-zinc-200 rounded-full overflow-hidden">
-                  <div class="h-full ${s.barFill} transition-all duration-300" style="width: ${Math.min(100, t.embPercentage)}%"></div>
+                <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200">
+                  <div class="text-zinc-500 font-semibold">2. Cortometraje</div>
+                  <div class="font-black text-sm mt-0.5">${t.embResults["emb02"].points} / 600</div>
                 </div>
-                <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
-                  <div class="p-2 rounded-lg bg-zinc-50 border border-zinc-200">
-                    <div class="text-zinc-500 font-semibold">1. Discípulos Creativos</div>
-                    <div class="font-black text-zinc-900 mt-0.5">${t.embResults["emb01"].points} / 600 pts</div>
-                  </div>
-                  <div class="p-2 rounded-lg bg-zinc-50 border border-zinc-200">
-                    <div class="text-zinc-500 font-semibold">2. Cortometraje (18 jul)</div>
-                    <div class="font-black text-zinc-900 mt-0.5">${t.embResults["emb02"].points} / 600 pts</div>
-                  </div>
-                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl text-xs font-bold ${t.embDistinctionEarned ? 'bg-amber-100 text-amber-950 border border-amber-400' : t.honorReached ? 'bg-emerald-50 text-emerald-900 border border-emerald-300' : 'bg-zinc-100 text-zinc-700'}">
+                ${t.embDistinctionEarned ? '★ ¡Distinción Embajadores de Esperanza Acreditada!' : t.honorReached ? '✓ Prerrequisito Club de Honor cumplido' : `• Prerrequisito Club de Honor pendiente (${t.percentage.toFixed(1)}% de 85%)`}
               </div>
 
               <button onclick="document.getElementById('embWorkspace-${divKey}').scrollIntoView({behavior:'smooth'})" class="w-full py-2.5 px-4 rounded-xl ${s.pillBg} text-xs font-extrabold uppercase tracking-wider hover:opacity-95 transition cursor-pointer">
@@ -3019,29 +3782,235 @@
                   </div>
                 </div>
 
-                <!-- Notas y Enlace al Cortometraje / Guion -->
+                <!-- Evidencia Drive Cortometraje -->
                 <div class="pt-3 border-t border-zinc-200 space-y-2 no-print">
-                  <input
-                    type="text"
-                    value="${escapeHtml(st.notes["emb02"] || "")}"
-                    onchange="saveRequirementNoteForDiv('${divKey}', 'emb02', this.value)"
-                    placeholder="Título del cortometraje / modalidad (propia o conjunta) / responsable..."
-                    class="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-300 bg-zinc-50 focus:outline-none"
-                  />
                   <div class="flex gap-1.5">
                     <input
                       type="url"
                       value="${escapeHtml(st.links["emb02"] || "")}"
                       onchange="saveRequirementLinkForDiv('${divKey}', 'emb02', this.value)"
-                      placeholder="Enlace Drive/YouTube al cortometraje, guion y autorizaciones de imagen..."
+                      placeholder="Enlace Drive al guion, cortometraje y permisos de imagen..."
                       class="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-300 bg-zinc-50 focus:outline-none"
                     />
-                    ${st.links["emb02"] ? `<a href="${escapeHtml(st.links["emb02"])}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl ${s.pillBg} text-xs font-bold shrink-0 flex items-center">Ver</a>` : ""}
+                    ${st.links["emb02"] ? `<a href="${escapeHtml(st.links["emb02"])}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl ${s.pillBg} text-xs font-bold shrink-0 flex items-center">Abrir</a>` : ""}
                   </div>
                 </div>
               </div>
 
             </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 6.6 Renderizar Vista Completa de Sociedad de Jóvenes de Excelencia (Págs. 32–36)
+    function renderSociedadView() {
+      const sjState = appState.sociedad || createEmptySociedadState();
+      const t = calculateSociedadTotals();
+
+      document.getElementById("sjBigPoints").textContent = t.totalPoints.toLocaleString();
+      document.getElementById("sjBigPercentLabel").textContent = `Avance: ${t.percentage.toFixed(1)}% (${t.fullCriteriaCount}/12 criterios al 100%)`;
+      document.getElementById("sjMainBarFill").style.width = `${Math.min(100, t.percentage)}%`;
+      document.getElementById("sjCompletedCriteriaPill").textContent = `${t.fullCriteriaCount} / 12 al 100%`;
+
+      const deltaEl = document.getElementById("sjBigDelta");
+      if (t.totalPoints >= 1125) {
+        deltaEl.textContent = `¡Excelencia! (+${(t.totalPoints - 1125).toLocaleString()} pts)`;
+        deltaEl.className = "text-sm sm:text-base font-black text-emerald-700";
+      } else {
+        deltaEl.textContent = `Faltan ${(1125 - t.totalPoints).toLocaleString()} pts`;
+        deltaEl.className = "text-sm sm:text-base font-black theme-text-primary";
+      }
+
+      const tierBadge = document.getElementById("sjTierBadge");
+      if (t.tierKey === "excelencia") {
+        tierBadge.textContent = "★ SOCIEDAD DE JÓVENES DE EXCELENCIA (1,125 – 1,250 pts)";
+        tierBadge.className = "text-xs font-black px-3 py-0.5 rounded-full bg-amber-400 text-zinc-950 shadow-xs";
+      } else if (t.tierKey === "destacada") {
+        tierBadge.textContent = "✓ SOCIEDAD DE JÓVENES DESTACADA (940 – 1,124 pts)";
+        tierBadge.className = "text-xs font-black px-3 py-0.5 rounded-full bg-blue-700 text-white";
+      } else if (t.tierKey === "crecimiento") {
+        tierBadge.textContent = "✓ SOCIEDAD DE JÓVENES EN CRECIMIENTO (750 – 939 pts)";
+        tierBadge.className = "text-xs font-black px-3 py-0.5 rounded-full bg-sky-600 text-white";
+      } else {
+        tierBadge.textContent = `En ruta • Faltan ${750 - t.totalPoints} pts para En Crecimiento`;
+        tierBadge.className = "text-xs font-extrabold px-3 py-0.5 rounded-full bg-zinc-200 text-zinc-800";
+      }
+
+      // Resaltar tarjeta del nivel alcanzado
+      const styleTierCard = (cardId, iconId, isCurrent, isPassed, defaultLabel) => {
+        const card = document.getElementById(cardId);
+        const icon = document.getElementById(iconId);
+        if (isCurrent) {
+          card.className = "p-3.5 rounded-xl border-2 border-amber-500 bg-amber-50/80 flex items-center justify-between gap-3 shadow-xs";
+          icon.className = "w-8 h-8 rounded-full bg-amber-500 text-zinc-950 font-black text-xs flex items-center justify-center shrink-0";
+          icon.textContent = "★";
+        } else if (isPassed) {
+          card.className = "p-3.5 rounded-xl border border-emerald-400 bg-emerald-50/50 flex items-center justify-between gap-3";
+          icon.className = "w-8 h-8 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0";
+          icon.textContent = "✓";
+        } else {
+          card.className = "p-3.5 rounded-xl border border-zinc-200 bg-zinc-50 flex items-center justify-between gap-3";
+          icon.className = "w-8 h-8 rounded-full bg-zinc-200 text-zinc-700 font-black text-xs flex items-center justify-center shrink-0";
+          icon.textContent = defaultLabel;
+        }
+      };
+
+      styleTierCard("sjCardCrecimiento", "sjIconCrecimiento", t.tierKey === "crecimiento", t.totalPoints >= 940, "1");
+      styleTierCard("sjCardDestacada", "sjIconDestacada", t.tierKey === "destacada", t.totalPoints >= 1125, "2");
+      styleTierCard("sjCardExcelencia", "sjIconExcelencia", t.tierKey === "excelencia", false, "★");
+
+      // Datos generales FESJA
+      document.getElementById("sjDirectorInput").value = sjState.director || "";
+      document.getElementById("sjFesjaInput").value = sjState.fesja || "";
+      document.getElementById("sjDriveInput").value = sjState.driveLink || "";
+      const openBtn = document.getElementById("sjDriveOpenBtn");
+      if (sjState.driveLink) {
+        openBtn.href = sjState.driveLink;
+        openBtn.classList.remove("hidden");
+        openBtn.classList.add("flex");
+      } else {
+        openBtn.classList.add("hidden");
+        openBtn.classList.remove("flex");
+      }
+
+      // Lista de los 12 criterios con sus 9 meses o 3 trimestres
+      const listContainer = document.getElementById("sociedadCriteriaList");
+      listContainer.innerHTML = SOCIEDAD_CRITERIA.map((crit) => {
+        const res = t.criteriaResults[crit.id];
+        const rowKey = `sociedad.${crit.id}`;
+        const isOpen = !!expandedRows[rowKey];
+        const noteVal = sjState.notes[crit.id] || "";
+        const linkVal = sjState.links[crit.id] || "";
+        const periods = crit.periodType === "quarterly" ? SJ_EVAL_QUARTERS : SJ_EVAL_MONTHS;
+        const checkboxClass = res.isComplete
+          ? "sheet-checkbox"
+          : res.isPartial
+          ? "sheet-checkbox partial"
+          : "sheet-checkbox";
+
+        const periodPills = periods.map((p) => {
+          const checked = !!sjState.marks[`${crit.id}.${p.key}`];
+          return `
+            <button
+              type="button"
+              onclick="toggleSociedadPeriod('${crit.id}', '${p.key}')"
+              class="px-2.5 py-1.5 rounded-lg border text-xs font-bold transition flex items-center gap-1 cursor-pointer ${
+                checked
+                  ? "bg-[#0b2545] border-[#0b2545] text-yellow-300 shadow-2xs"
+                  : "bg-zinc-50 border-zinc-300 text-zinc-700 hover:bg-sky-50"
+              }"
+              title="${p.name}"
+            >
+              <span>${checked ? "✓" : "○"}</span>
+              <span>${p.short}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="${res.isComplete ? 'bg-emerald-50/35' : 'bg-white'} p-4 space-y-3 transition">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex items-start gap-3 max-w-2xl">
+                <input
+                  type="checkbox"
+                  class="${checkboxClass} mt-0.5 shrink-0"
+                  ${res.isComplete ? "checked" : ""}
+                  onchange="toggleSociedadMaster('${crit.id}')"
+                  title="Marcar o desmarcar todos los periodos de este criterio"
+                />
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-[#0b2545] text-yellow-300">${crit.num}</span>
+                    <button onclick="toggleExpandRow('${rowKey}')" class="text-left font-extrabold text-xs sm:text-sm text-zinc-950 hover:underline cursor-pointer">
+                      ${crit.title}
+                    </button>
+                    ${linkVal ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">📎 Evidencia</span>` : ""}
+                    ${noteVal ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-200 text-zinc-800 font-bold">📝 Nota</span>` : ""}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-zinc-600">
+                    <span class="font-bold text-sky-900 bg-sky-100/80 px-2 py-0.5 rounded">Verifica en: ${crit.verifyIn}</span>
+                    <span>• ${crit.markWhen}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 ml-auto">
+                <div class="text-right">
+                  <div class="text-sm sm:text-base font-black ${res.isComplete ? 'text-emerald-700' : 'text-zinc-900'}">
+                    ${res.points} <span class="text-xs font-semibold text-zinc-500">/ ${crit.maxPoints} pts</span>
+                  </div>
+                  <div class="text-[10px] font-bold text-zinc-500">
+                    ${res.checkedCount} de ${res.totalPeriods} ${crit.periodType === "quarterly" ? "trimestres" : "meses"}
+                  </div>
+                </div>
+                <button onclick="toggleExpandRow('${rowKey}')" class="no-print p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-600 cursor-pointer" title="Notas y evidencias">
+                  <svg class="w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Botones rápidos de los 9 meses (Ene–Sep) o 3 trimestres -->
+            <div class="flex flex-wrap gap-1.5 pl-0 sm:pl-8">
+              ${periodPills}
+            </div>
+
+            <!-- Gaveta de observaciones y carpeta Drive del criterio -->
+            <div class="${isOpen ? 'block' : 'hidden'} print-expand pt-3 mt-2 border-t border-zinc-200 pl-0 sm:pl-8 grid grid-cols-1 md:grid-cols-2 gap-2.5 no-print">
+              <div>
+                <label class="block text-[11px] font-bold text-zinc-600 mb-1">Observaciones / Acuerdos de Directiva JA:</label>
+                <input
+                  type="text"
+                  value="${escapeHtml(noteVal)}"
+                  onchange="saveSociedadNote('${crit.id}', this.value)"
+                  placeholder="Ej. Responsable, fechas de salidas compasivas, bautismos..."
+                  class="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-300 bg-zinc-50 focus:outline-none focus:border-zinc-900"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-zinc-600 mb-1">Enlace a Evidencia / Fotos del Criterio:</label>
+                <div class="flex gap-1.5">
+                  <input
+                    type="url"
+                    value="${escapeHtml(linkVal)}"
+                    onchange="saveSociedadLink('${crit.id}', this.value)"
+                    placeholder="https://drive.google.com/..."
+                    class="w-full px-3 py-1.5 text-xs rounded-xl border border-zinc-300 bg-zinc-50 focus:outline-none focus:border-zinc-900"
+                  />
+                  ${linkVal ? `<a href="${escapeHtml(linkVal)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl theme-btn text-xs font-bold shrink-0 flex items-center">Abrir</a>` : ""}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Panel derecho: Resumen por cada uno de los 9 informes mensuales
+      const monthlyCrits = SOCIEDAD_CRITERIA.filter(c => c.periodType === "monthly");
+      const mSummaryGrid = document.getElementById("sjMonthlySummaryGrid");
+      mSummaryGrid.innerHTML = SJ_EVAL_MONTHS.map((m, idx) => {
+        let done = 0;
+        monthlyCrits.forEach(c => {
+          if (sjState.marks[`${c.id}.${m.key}`]) done++;
+        });
+        const allMonthDone = done === monthlyCrits.length;
+        return `
+          <div class="p-2.5 rounded-xl border ${allMonthDone ? 'bg-sky-50 border-[#0b2545]' : 'bg-zinc-50 border-zinc-200'} flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-zinc-900">${String(idx + 1).padStart(2, "0")}. ${m.name}</div>
+              <div class="text-[10px] text-zinc-500">Límite día ${m.limit} • <strong>${done}/10</strong> criterios</div>
+            </div>
+            <button
+              type="button"
+              onclick="toggleSociedadWholeMonth('${m.key}')"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                allMonthDone
+                  ? 'bg-[#0b2545] text-yellow-300'
+                  : 'bg-white border border-zinc-300 text-zinc-800 hover:bg-zinc-100'
+              }"
+            >
+              ${allMonthDone ? '✓ Completo' : 'Marcar mes'}
+            </button>
           </div>
         `;
       }).join("");
@@ -3236,9 +4205,39 @@
        ========================================================================= */
     window.exportCurrentViewCSV = function() {
       const rows = [];
-      rows.push(["CLUB JA NISSIM - ROD (CLUB REGULAR - UMN) — CONTROL CLUB DE HONOR 2027"]);
+      rows.push(["CLUB JA NISSIM - ROD & SOCIEDAD DE JÓVENES (UMN) — CONTROL OFICIAL 2027"]);
 
-      const targetDivs = (activeTab === "general" || activeTab === "embajadores")
+      if (activeTab === "sociedad") {
+        const sj = calculateSociedadTotals();
+        const sjState = appState.sociedad || createEmptySociedadState();
+        rows.push([]);
+        rows.push([
+          "SOCIEDAD DE JÓVENES DE EXCELENCIA (ENE - SEP)",
+          `Puntaje Total: ${sj.totalPoints} / 1250`,
+          `Porcentaje: ${sj.percentage.toFixed(2)}%`,
+          `Nivel: ${sj.tierName}`,
+          `Director(a): ${sjState.director || ""}`,
+          `FESJA: ${sjState.fesja || ""}`
+        ]);
+        rows.push(["N.°", "Criterio Oficial (Págs. 34-36)", "Verifica en Informe", "Periodos Cumplidos", "Puntos Obtenidos", "Puntos Máximos", "Observaciones", "Enlace Evidencia"]);
+        SOCIEDAD_CRITERIA.forEach((crit) => {
+          const r = sj.criteriaResults[crit.id];
+          rows.push([
+            crit.num,
+            crit.title,
+            crit.verifyIn,
+            `${r.checkedCount} / ${r.totalPeriods}`,
+            r.points,
+            crit.maxPoints,
+            sjState.notes[crit.id] || "",
+            sjState.links[crit.id] || ""
+          ]);
+        });
+      }
+
+      const targetDivs = activeTab === "sociedad"
+        ? []
+        : (activeTab === "general" || activeTab === "embajadores")
         ? ["aventureros", "conquistadores", "guias"]
         : [activeTab];
 
@@ -3302,6 +4301,17 @@
         });
       });
 
+      if (activeTab === "general") {
+        const sj = calculateSociedadTotals();
+        rows.push([]);
+        rows.push([
+          "SOCIEDAD DE JÓVENES DE EXCELENCIA (ENE - SEP)",
+          `Puntos: ${sj.totalPoints} / 1250`,
+          `Avance: ${sj.percentage.toFixed(1)}%`,
+          `Nivel Actual: ${sj.tierName}`
+        ]);
+      }
+
       const csvContent = "\uFEFF" + rows.map(r =>
         r.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(",")
       ).join("\n");
@@ -3349,7 +4359,7 @@
         try {
           const parsed = JSON.parse(String(e.target?.result || "{}"));
           const incoming = parsed.data || parsed;
-          if (!incoming.aventureros && !incoming.conquistadores && !incoming.guias) {
+          if (!incoming.aventureros && !incoming.conquistadores && !incoming.guias && !incoming.sociedad) {
             showToast("El archivo no tiene el formato del Club Nissim - Rod");
             return;
           }
@@ -3374,6 +4384,9 @@
               };
             }
           });
+          if (incoming.sociedad) {
+            appState.sociedad = normalizeSociedadState(incoming.sociedad);
+          }
           renderAll();
           persistStateToCloud();
           showToast("Avances del club cargados con éxito");
