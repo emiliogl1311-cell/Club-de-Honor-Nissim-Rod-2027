@@ -3210,24 +3210,29 @@
         const sjBar = Math.min(100, sj.percentage).toFixed(1);
         sjStrip.innerHTML = `
           <div class="rounded-2xl border-2 border-zinc-900 bg-zinc-50 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
+            <div class="flex items-center gap-3.5 flex-1">
               <div class="w-14 h-12 rounded-xl border border-zinc-300 bg-white p-1.5 flex items-center justify-center shrink-0">
                 <img src="${PROCESSED_LOGOS.sociedad}" alt="Logo JA" class="max-w-full max-h-full object-contain" />
               </div>
-              <div>
+              <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-zinc-900 text-white">Culto Joven • Ene–Sep (9 Informes)</span>
                   <span class="text-xs font-extrabold text-zinc-700">${sj.tierName}</span>
                 </div>
                 <h3 class="text-base sm:text-lg font-black text-zinc-950 mt-0.5">Sociedad de Jóvenes de Excelencia — ${sj.totalPoints.toLocaleString()} / 1,250 pts (${sj.percentage.toFixed(1)}%)</h3>
-                <div class="w-full max-w-md h-2.5 bg-zinc-200 rounded-full overflow-hidden mt-2 border border-zinc-300">
-                  <div class="h-full bg-zinc-950 transition-all duration-300" style="width: ${sjBar}%"></div>
+                <div class="relative w-full max-w-lg h-3.5 bg-zinc-200 rounded-full border border-zinc-300 mt-6">
+                  <div class="h-full rounded-full overflow-hidden">
+                    <div class="h-full bg-zinc-950 transition-all duration-300" style="width: ${sjBar}%"></div>
+                  </div>
+                  <div class="absolute -top-1.5 -bottom-1.5 w-0.5 bg-zinc-950" style="left: 90%" title="Meta Excelencia: 1,125 pts (90%)">
+                    <span class="absolute -top-5 -translate-x-1/2 px-1.5 py-0.2 rounded bg-zinc-950 text-white text-[9px] font-black whitespace-nowrap">90% • 1,125</span>
+                  </div>
                 </div>
               </div>
             </div>
             <div class="flex items-center justify-between lg:justify-end gap-3 shrink-0">
               <div class="text-left lg:text-right text-xs">
-                <div class="font-black text-zinc-950">Meta Excelencia: 1,125 pts</div>
+                <div class="font-black text-zinc-950">Meta Excelencia: 1,125 pts (90%)</div>
                 <div class="text-zinc-600 font-semibold">${sj.totalPoints >= 1125 ? `✓ Superada (+${sj.totalPoints - 1125} pts)` : `Faltan ${(1125 - sj.totalPoints).toLocaleString()} pts`}</div>
               </div>
               <button onclick="switchTab('sociedad')" class="no-print px-4 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-extrabold transition cursor-pointer">
