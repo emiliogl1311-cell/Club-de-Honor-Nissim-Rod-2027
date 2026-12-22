@@ -291,31 +291,31 @@
     <!-- BARRA DE PESTAÑAS (ESTILO HOJAS DE CÁLCULO MODERNAS) -->
     <nav class="bg-black/20 border-t border-white/15 no-print">
       <div class="max-w-7xl mx-auto px-2 sm:px-6 flex overflow-x-auto no-scrollbar py-2 gap-2">
-        <button onclick="switchTab('general')" id="tabBtn-general" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer">
+        <button onclick="switchTab('general')" id="tabBtn-general" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-zinc-300/70">
           <img id="tabIcon-general" alt="NR" class="w-6 h-6 object-contain rounded bg-zinc-950 p-0.5 border border-white/25" />
           <span>Requisitos Generales</span>
         </button>
-        <button onclick="switchTab('aventureros')" id="tabBtn-aventureros" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer">
+        <button onclick="switchTab('aventureros')" id="tabBtn-aventureros" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-blue-400/70">
           <img id="tabIcon-aventureros" alt="Aventureros" class="w-6 h-6 object-contain" />
           <span>Aventureros</span>
           <span id="tabScore-aventureros" class="text-[11px] px-2 py-0.5 rounded-full bg-black/25">0%</span>
         </button>
-        <button onclick="switchTab('conquistadores')" id="tabBtn-conquistadores" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer">
+        <button onclick="switchTab('conquistadores')" id="tabBtn-conquistadores" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-orange-400/75">
           <img id="tabIcon-conquistadores" alt="Conquistadores" class="w-6 h-6 object-contain" />
           <span>Conquistadores</span>
           <span id="tabScore-conquistadores" class="text-[11px] px-2 py-0.5 rounded-full bg-black/25">0%</span>
         </button>
-        <button onclick="switchTab('guias')" id="tabBtn-guias" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer">
+        <button onclick="switchTab('guias')" id="tabBtn-guias" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-[#9ab363]/80">
           <img id="tabIcon-guias" alt="Guías Mayores" class="w-6 h-6 object-contain" />
           <span>Guías Mayores</span>
           <span id="tabScore-guias" class="text-[11px] px-2 py-0.5 rounded-full bg-black/40 text-white font-bold">0%</span>
         </button>
-        <button onclick="switchTab('sociedad')" id="tabBtn-sociedad" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-yellow-400/50">
+        <button onclick="switchTab('sociedad')" id="tabBtn-sociedad" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-yellow-400/80">
           <img id="tabIcon-sociedad" alt="JA" class="w-7 h-6 object-contain" />
           <span>Sociedad de Jóvenes</span>
           <span id="tabScore-sociedad" class="text-[11px] px-2.5 py-0.5 rounded-full bg-yellow-400 text-zinc-950 font-black shadow-2xs">0 pts</span>
         </button>
-        <button onclick="switchTab('embajadores')" id="tabBtn-embajadores" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-amber-400/50">
+        <button onclick="switchTab('embajadores')" id="tabBtn-embajadores" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-amber-400/80">
           <span class="w-6 h-6 rounded-full bg-amber-400 text-zinc-950 font-black text-xs flex items-center justify-center shadow-xs">★</span>
           <span>Embajadores de Esperanza</span>
           <span id="tabScore-embajadores" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400 text-zinc-950 font-black shadow-2xs">0/3</span>
@@ -2819,21 +2819,26 @@
       }
 
       // Actualizar estilos activos de pestañas y alto contraste en sus indicadores de puntaje
+      const tabBorderClasses = {
+        general: "border-2 border-zinc-200/90",
+        aventureros: "border-2 border-blue-400",
+        conquistadores: "border-2 border-orange-400",
+        guias: "border-2 border-[#9ab363]",
+        sociedad: "border-2 border-yellow-400",
+        embajadores: "border-2 border-amber-400"
+      };
+
       ["general", "aventureros", "conquistadores", "guias", "sociedad", "embajadores"].forEach((t) => {
         const btn = document.getElementById(`tabBtn-${t}`);
         const scorePill = document.getElementById(`tabScore-${t}`);
         if (!btn) return;
 
         const isActive = t === activeTab;
+        const borderClass = tabBorderClasses[t] || "border border-white/25";
         if (isActive) {
-          btn.className = "tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2.5 bg-white text-zinc-950 shadow-sm cursor-pointer";
+          btn.className = `tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2.5 bg-white text-zinc-950 shadow-sm cursor-pointer ${borderClass}`;
         } else {
-          const extraBorder = t === "embajadores"
-            ? " border border-amber-400/50"
-            : t === "sociedad"
-            ? " border border-yellow-400/50"
-            : "";
-          btn.className = "tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-white hover:bg-white/15 cursor-pointer" + extraBorder;
+          btn.className = `tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-white hover:bg-white/15 cursor-pointer ${borderClass}`;
         }
 
         if (scorePill) {
