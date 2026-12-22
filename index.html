@@ -308,17 +308,17 @@
         <button onclick="switchTab('guias')" id="tabBtn-guias" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer">
           <img id="tabIcon-guias" alt="Guías Mayores" class="w-6 h-6 object-contain" />
           <span>Guías Mayores</span>
-          <span id="tabScore-guias" class="text-[11px] px-2 py-0.5 rounded-full bg-black/25">0%</span>
+          <span id="tabScore-guias" class="text-[11px] px-2 py-0.5 rounded-full bg-black/40 text-white font-bold">0%</span>
         </button>
-        <button onclick="switchTab('sociedad')" id="tabBtn-sociedad" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-yellow-400/40">
+        <button onclick="switchTab('sociedad')" id="tabBtn-sociedad" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-yellow-400/50">
           <img id="tabIcon-sociedad" alt="JA" class="w-7 h-6 object-contain" />
           <span>Sociedad de Jóvenes</span>
-          <span id="tabScore-sociedad" class="text-[11px] px-2 py-0.5 rounded-full bg-yellow-400/25 text-yellow-100 font-extrabold">0 pts</span>
+          <span id="tabScore-sociedad" class="text-[11px] px-2.5 py-0.5 rounded-full bg-yellow-400 text-zinc-950 font-black shadow-2xs">0 pts</span>
         </button>
-        <button onclick="switchTab('embajadores')" id="tabBtn-embajadores" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-amber-400/40">
+        <button onclick="switchTab('embajadores')" id="tabBtn-embajadores" class="tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2.5 cursor-pointer border border-amber-400/50">
           <span class="w-6 h-6 rounded-full bg-amber-400 text-zinc-950 font-black text-xs flex items-center justify-center shadow-xs">★</span>
           <span>Embajadores de Esperanza</span>
-          <span id="tabScore-embajadores" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-100 font-extrabold">0/3</span>
+          <span id="tabScore-embajadores" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400 text-zinc-950 font-black shadow-2xs">0/3</span>
         </button>
       </div>
     </nav>
@@ -2799,38 +2799,57 @@
         logoImg.src = PROCESSED_LOGOS.general;
         secondaryNr.classList.add("hidden");
         secondaryNr.classList.remove("flex");
-        titleEl.textContent = "Nissim - Rod — Embajadores de Esperanza";
-        subEl.textContent = "Distinción Especial Una Voz 27 • 1,200 pts por separado (Págs. 19–20 Manual Club de Honor 2027)";
+        titleEl.textContent = "Club JA Nissim - Rod — Embajadores de Esperanza";
+        subEl.textContent = "Distinción Especial Una Voz 27 • 1,200 pts por separado (Discípulos Creativos + Cortometraje • Págs. 19–20)";
       } else if (activeTab === "sociedad") {
-        mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-md border-2 border-yellow-400 overflow-hidden transition-colors";
+        mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-md border border-yellow-400/60 overflow-hidden transition-colors";
         logoImg.src = PROCESSED_LOGOS.sociedad;
         secondaryNr.classList.remove("hidden");
         secondaryNr.classList.add("flex");
-        titleEl.textContent = "Sociedad de Jóvenes de Excelencia — Culto Joven";
-        subEl.textContent = "Evaluación Oficial Enero – Septiembre (9 Informes • Máx. 1,250 pts) • Manual Culto Joven UMN (Págs. 32–36)";
+        titleEl.textContent = "Sociedad de Jóvenes — Nissim - Rod";
+        subEl.textContent = "Sociedad de Jóvenes de Excelencia • Evaluación Enero–Septiembre (1,250 pts máx. • Págs. 32–36)";
       } else {
         const meta = DIVISION_META[activeTab];
-        mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/95 p-1.5 flex items-center justify-center shadow-md border border-white/30 overflow-hidden transition-colors";
+        mainLogoBox.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-md border border-white/30 overflow-hidden transition-colors";
         logoImg.src = PROCESSED_LOGOS[activeTab];
         secondaryNr.classList.remove("hidden");
         secondaryNr.classList.add("flex");
         titleEl.textContent = `Club Nissim - Rod — ${meta.name}`;
-        subEl.textContent = `Hoja de Control Club de Honor 2027 • Objetivo Mínimo 85%: ${meta.min85.toLocaleString()} de ${meta.maxPoints.toLocaleString()} pts`;
+        subEl.textContent = `Hoja de Control Anual MCH 2027 • Objetivo mínimo 85%: ${meta.min85.toLocaleString()} / ${meta.maxPoints.toLocaleString()} pts`;
       }
 
-      // Actualizar estilos activos de pestañas
+      // Actualizar estilos activos de pestañas y alto contraste en sus indicadores de puntaje
       ["general", "aventureros", "conquistadores", "guias", "sociedad", "embajadores"].forEach((t) => {
         const btn = document.getElementById(`tabBtn-${t}`);
+        const scorePill = document.getElementById(`tabScore-${t}`);
         if (!btn) return;
-        if (t === activeTab) {
+
+        const isActive = t === activeTab;
+        if (isActive) {
           btn.className = "tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2.5 bg-white text-zinc-950 shadow-sm cursor-pointer";
         } else {
           const extraBorder = t === "embajadores"
-            ? " border border-amber-400/40"
+            ? " border border-amber-400/50"
             : t === "sociedad"
-            ? " border border-yellow-400/40"
+            ? " border border-yellow-400/50"
             : "";
-          btn.className = "tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-white/85 hover:bg-white/15 cursor-pointer" + extraBorder;
+          btn.className = "tab-nav-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 text-white hover:bg-white/15 cursor-pointer" + extraBorder;
+        }
+
+        if (scorePill) {
+          if (t === "sociedad") {
+            scorePill.className = isActive
+              ? "text-[11px] px-2.5 py-0.5 rounded-full bg-[#0b2545] text-yellow-300 font-black shadow-2xs"
+              : "text-[11px] px-2.5 py-0.5 rounded-full bg-yellow-400 text-zinc-950 font-black shadow-2xs";
+          } else if (t === "embajadores") {
+            scorePill.className = isActive
+              ? "text-[11px] px-2.5 py-0.5 rounded-full bg-zinc-900 text-amber-300 font-black shadow-2xs"
+              : "text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400 text-zinc-950 font-black shadow-2xs";
+          } else {
+            scorePill.className = isActive
+              ? "text-[11px] px-2 py-0.5 rounded-full bg-zinc-900 text-white font-extrabold"
+              : "text-[11px] px-2 py-0.5 rounded-full bg-black/45 text-white font-bold border border-white/15";
+          }
         }
       });
     }
@@ -3071,17 +3090,24 @@
     }
 
     function renderAll() {
-      let accreditedEmbCount = 0;
+      let completedEmbDivs = 0;
+      let totalEmbPointsAll = 0;
       // Actualizar píldoras de porcentaje en las pestañas superiores
       ["aventureros", "conquistadores", "guias"].forEach((divKey) => {
         const totals = calculateDivisionTotals(divKey);
         const badge = document.getElementById(`tabScore-${divKey}`);
         if (badge) badge.textContent = `${totals.percentage.toFixed(1)}%`;
-        if (totals.embDistinctionEarned) accreditedEmbCount++;
+        if (totals.embCompleted === 2 && totals.embPoints === 1200) completedEmbDivs++;
+        totalEmbPointsAll += totals.embPoints;
       });
 
       const embTabBadge = document.getElementById("tabScore-embajadores");
-      if (embTabBadge) embTabBadge.textContent = `${accreditedEmbCount}/3`;
+      if (embTabBadge) {
+        const avgEmbPct = Math.round((totalEmbPointsAll / 3600) * 100);
+        embTabBadge.textContent = totalEmbPointsAll > 0
+          ? `${completedEmbDivs}/3 • ${avgEmbPct}%`
+          : `0/3`;
+      }
 
       const sjTotals = calculateSociedadTotals();
       const sjTabBadge = document.getElementById("tabScore-sociedad");
@@ -3616,8 +3642,14 @@
                 </div>
               </div>
 
-              <div class="p-2.5 rounded-xl text-xs font-bold ${t.embDistinctionEarned ? 'bg-amber-100 text-amber-950 border border-amber-400' : t.honorReached ? 'bg-emerald-50 text-emerald-900 border border-emerald-300' : 'bg-zinc-100 text-zinc-700'}">
-                ${t.embDistinctionEarned ? '★ ¡Distinción Embajadores de Esperanza Acreditada!' : t.honorReached ? '✓ Prerrequisito Club de Honor cumplido' : `• Prerrequisito Club de Honor pendiente (${t.percentage.toFixed(1)}% de 85%)`}
+              <div class="p-2.5 rounded-xl text-xs font-bold ${t.embDistinctionEarned ? 'bg-amber-100 text-amber-950 border border-amber-400' : (t.embCompleted === 2 && t.embPoints === 1200) ? 'bg-emerald-50 text-emerald-950 border border-emerald-400' : t.honorReached ? 'bg-emerald-50 text-emerald-900 border border-emerald-300' : 'bg-zinc-100 text-zinc-800 border border-zinc-200'}">
+                ${t.embDistinctionEarned
+                  ? '★ ¡Distinción Embajadores de Esperanza Acreditada!'
+                  : (t.embCompleted === 2 && t.embPoints === 1200)
+                  ? `✓ 1,200/1,200 pts listos • Falta prerrequisito Club de Honor (${t.percentage.toFixed(1)}% de 85%)`
+                  : t.honorReached
+                  ? '✓ Prerrequisito Club de Honor cumplido • Completa los 1,200 pts'
+                  : `• Prerrequisito Club de Honor pendiente (${t.percentage.toFixed(1)}% de 85%)`}
               </div>
 
               <button onclick="document.getElementById('embWorkspace-${divKey}').scrollIntoView({behavior:'smooth'})" class="w-full py-2.5 px-4 rounded-xl ${s.pillBg} text-xs font-extrabold uppercase tracking-wider hover:opacity-95 transition cursor-pointer">
